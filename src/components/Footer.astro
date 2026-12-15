@@ -1,0 +1,57 @@
+---
+import Logo from './Logo.astro';
+import { nav, site } from '../data/site';
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <Logo />
+        <p class="muted small">Premium nettsider for norske bedrifter. Personlig, raskt og uten byråprisene.</p>
+      </div>
+      <nav aria-label="Bunnmeny">
+        <h2 class="footer-h">Sider</h2>
+        <ul role="list">
+          {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          <li><a href="/start">Start prosjekt</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="footer-h">Kontakt</h2>
+        <ul role="list">
+          <li><a href={site.phoneHref}>{site.phone}</a></li>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li class="muted">{site.place}</li>
+          <li class="muted">{site.responseTime}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© {site.year} {site.name} · Org.nr: {site.orgnr}</p>
+      <a href="/personvern">Personvern</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { border-top: 1px solid var(--line); padding-block: clamp(3.5rem, 3rem + 3vw, 5.5rem) 2rem; }
+  .footer-grid { display: grid; gap: 2.75rem; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .footer-grid { grid-template-columns: 1.6fr 1fr 1.3fr; gap: 3rem; } }
+  .footer-brand p { margin-top: 1.25rem; max-width: 34ch; }
+  .footer-h { font-size: var(--fs-xs); font-weight: 500; color: var(--muted); margin-bottom: 1rem; }
+  ul { margin: 0; display: grid; gap: 0.55rem; font-size: var(--fs-sm); }
+  ul a { transition: color 200ms var(--ease); }
+  ul a:hover { color: var(--accent); }
+  .footer-bottom {
+    margin-top: clamp(3rem, 2.5rem + 3vw, 5rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: var(--fs-xs);
+    color: var(--muted);
+  }
+  .footer-bottom a:hover { color: var(--text); }
+</style>

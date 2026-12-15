@@ -1,0 +1,54 @@
+---
+import Icon from './Icon.astro';
+import { packages, kr } from '../data/site';
+interface Props { compact?: boolean; headingLevel?: 'h2' | 'h3' }
+const { compact = false, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+---
+<div class:list={['packages', { compact }]}>
+  {packages.map((p, i) => (
+    <article class:list={['pkg', { featured: p.featured }]} data-reveal style={`--delay:${i * 90}ms`} aria-labelledby={`pkg-${p.id}`}>
+      <div class="pkg-top">
+        <H id={`pkg-${p.id}`} class="pkg-name">{p.name}</H>
+        {p.featured && <span class="pill pill--accent">Mest valgt</span>}
+      </div>
+      <p class="pkg-price"><span class="from">fra</span> <span class="tabular">{kr(p.price)}</span></p>
+      <p class="xs muted">eks. mva · {p.pages} · {p.delivery}</p>
+      <p class="pkg-lead small muted">{p.lead}</p>
+      {!compact && (
+        <ul class="check-list" role="list">
+          {p.features.map((f) => <li><Icon name="check" />{f}</li>)}
+        </ul>
+      )}
+      <a href={`/start?pakke=${p.id}`} class:list={['btn', p.featured ? 'btn-primary' : 'btn-secondary', 'pkg-btn']}>
+        Velg {p.name} <Icon name="arrow-right" />
+      </a>
+    </article>
+  ))}
+</div>
+
+<style>
+  .packages { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .packages { grid-template-columns: repeat(3, 1fr); } }
+  .pkg {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    transition: border-color 300ms var(--ease);
+  }
+  .pkg:hover { border-color: var(--line-strong); }
+  .pkg.featured { border-color: rgba(201, 168, 106, 0.4); background: linear-gradient(180deg, rgba(201, 168, 106, 0.06), transparent 40%), var(--surface); }
+  .pkg-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2rem; }
+  .pkg-name { font-family: var(--sans); font-size: var(--fs-body); font-weight: 500; }
+  .pkg-price { font-family: var(--serif); font-size: clamp(2.5rem, 2rem + 1.6vw, 3.25rem); line-height: 1.05; margin-top: 1rem; letter-spacing: -0.01em; }
+  .from { font-size: 0.45em; color: var(--muted); font-family: var(--sans); letter-spacing: 0; vertical-align: 0.5em; }
+  .pkg-lead { margin-top: 1rem; }
+  .check-list { margin: 1.75rem 0 0; padding-top: 1.75rem; border-top: 1px solid var(--line); }
+  .pkg-btn { margin-top: auto; }
+  .pkg-lead + .pkg-btn, .check-list + .pkg-btn { margin-top: 2rem; }
+  .compact .pkg-btn { margin-top: 2rem; }
+</style>

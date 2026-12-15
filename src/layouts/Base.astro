@@ -1,0 +1,132 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  og?: string; // filnavn i /public/og uten .png
+  schema?: Record<string, unknown>[];
+  noindex?: boolean;
+  bare?: boolean; // skjul footer-CTA o.l.
+}
+const { title, description, og = 'forside', schema = [], noindex = false } = Astro.props;
+
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
+const canonical = path === '/' ? `${site.url}/` : `${site.url}${path}`;
+const ogImage = new URL(`/og/${og}.png`, site.url).href;
+const fullTitle = path === '/' ? title : `${title} | ${site.name}`;
+
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${site.url}/#business`,
+  name: site.name,
+  url: site.url,
+  logo: `${site.url}/icon-512.png`,
+  image: `${site.url}/og/forside.png`,
+  description: 'Premium nettsider for norske bedrifter. Ett-mannsstudio i Hof i Vestfold som jobber digitalt med kunder i hele Norge.',
+  telephone: site.phoneE164,
+  email: site.email,
+  founder: { '@type': 'Person', name: site.owner },
+  address: { '@type': 'PostalAddress', addressLocality: 'Hof', addressRegion: 'Vestfold', addressCountry: 'NO' },
+  areaServed: { '@type': 'Country', name: 'Norge' },
+  priceRange: 'kr 6 900–19 900',
+  knowsLanguage: ['nb', 'en'],
+};
+const jsonld = [business, ...schema];
+
+// Vercel Analytics (cookiefri). Lastes bare når siden bygges på Vercel.
+const analytics = process.env.VERCEL === '1';
+---
+<!doctype html>
+<html lang="nb">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#0B0B0C" />
+    <meta name="author" content={site.owner} />
+
+    <link rel="preload" href="/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="nb_NO" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}: ${title}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    {jsonld.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+    {analytics && <script is:inline defer src="/_vercel/insights/script.js"></script>}
+  </head>
+  <body>
+    <a class="skip-link" href="#innhold">Hopp til innhold</a>
+    <Header />
+    <main id="innhold" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      // Rolige inn-animasjoner ved scroll
+      const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-in');
+                io.unobserve(e.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+        );
+        els.forEach((el) => io.observe(el));
+      } else {
+        els.forEach((el) => el.classList.add('is-in'));
+      }
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  .skip-link {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 200;
+    padding: 0.75rem 1.1rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    transform: translateY(-160%);
+    transition: transform 200ms var(--ease);
+  }
+  .skip-link:focus { transform: none; }
+  main:focus { outline: none; }
+</style>
