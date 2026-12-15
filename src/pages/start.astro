@@ -1,0 +1,540 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { packages, addons, care, kr, site } from '../data/site';
+
+const steps = ['Pakke', 'Tillegg', 'Om bedriften', 'Kontakt'];
+const config = { packages, addons, care };
+---
+<Base
+  title="Start prosjekt: se estimert pris på nettsiden din"
+  description="Velg pakke og tillegg, og se estimert pris på nettsiden din med én gang. Fire korte steg, ingen betaling. Du får tilbud innen 24 timer på hverdager."
+  og="start"
+>
+  <section class="start">
+    <div class="container">
+      <header class="start-head">
+        <p class="eyebrow">Start prosjekt</p>
+        <h1 class="h1">Bygg din side, <em>steg for steg.</em></h1>
+        <p class="lead">Fire korte steg. Du ser estimert pris underveis, og får et endelig tilbud fra meg. Ingen betaling her.</p>
+      </header>
+
+      <noscript>
+        <p class="alert alert--error">Prosjektplanleggeren trenger JavaScript. Ring meg på {site.phone} eller send e-post til {site.email}, så hjelper jeg deg.</p>
+      </noscript>
+
+      <ol class="progress" role="list" aria-label="Fremdrift" data-progress>
+        {steps.map((s, i) => (
+          <li data-step-ind={i + 1} aria-current={i === 0 ? 'step' : undefined}>
+            <button type="button" data-goto={i + 1} disabled={i !== 0}>
+              <span class="p-num">{i + 1}</span>
+              <span class="p-label">{s}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+
+      <div class="start-grid">
+        <form class="wizard" novalidate data-wizard>
+          <!-- Steg 1: Pakke -->
+          <fieldset class="step" data-step="1">
+            <legend class="step-title" tabindex="-1">Hvilken pakke passer for deg?</legend>
+            <p class="step-sub muted">Usikker? Velg den som ligger nærmest. Vi justerer i samtalen.</p>
+            <div class="pkg-options">
+              {packages.map((p) => (
+                <label class:list={['opt', 'pkg-opt', { featured: p.featured }]}>
+                  <input type="radio" name="package" value={p.id} checked={p.featured} />
+                  <span class="opt-body">
+                    <span class="opt-top">
+                      <span class="opt-name">{p.name}</span>
+                      {p.featured && <span class="pill pill--accent">Mest valgt</span>}
+                    </span>
+                    <span class="opt-price"><span class="from">fra</span> {kr(p.price)}</span>
+                    <span class="opt-meta xs muted">{p.pages} · levering {p.delivery}</span>
+                    <span class="opt-lead small muted">{p.lead}</span>
+                  </span>
+                  <span class="radio-dot" aria-hidden="true"></span>
+                </label>
+              ))}
+            </div>
+            <p class="small muted compare-link">Vil du se alt som er inkludert? <a href="/priser" target="_blank" rel="noopener">Sammenlign pakkene<span class="visually-hidden"> (åpnes i ny fane)</span></a></p>
+          </fieldset>
+
+          <!-- Steg 2: Tillegg -->
+          <fieldset class="step" data-step="2" hidden>
+            <legend class="step-title" tabindex="-1">Vil du legge til noe?</legend>
+            <p class="step-sub muted">Alt er valgfritt. Prisen oppdateres med én gang.</p>
+            <ul class="addon-list" role="list">
+              {addons.map((a) => (
+                <li class="addon" data-addon={a.id}>
+                  <label class="checkbox addon-check">
+                    <input type="checkbox" name="addon" value={a.id} />
+                    <span class="addon-text">
+                      <span class="addon-name">{a.name}</span>
+                      <span class="xs muted addon-price" data-addon-price>{kr(a.price)}{a.unit ? ` ${a.unit}` : ''}</span>
+                    </span>
+                  </label>
+                  {a.perUnit && (
+                    <div class="qty" data-qty hidden>
+                      <button type="button" class="qty-btn" data-qty-dec aria-label={`Færre: ${a.name}`}><Icon name="minus" /></button>
+                      <input type="number" class="qty-input" name={`qty-${a.id}`} value="1" min="1" max="20" inputmode="numeric" aria-label={`Antall: ${a.name}`} />
+                      <button type="button" class="qty-btn" data-qty-inc aria-label={`Flere: ${a.name}`}><Icon name="plus" /></button>
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+
+            <div class="care-select">
+              <p class="label">Drift og vedlikehold etter lansering <span class="optional">(valgfritt, månedlig)</span></p>
+              <div class="care-options">
+                <label class="opt care-opt">
+                  <input type="radio" name="care" value="" checked />
+                  <span class="opt-body"><span class="opt-name">Ikke nå</span><span class="xs muted">Kan legges til senere</span></span>
+                  <span class="radio-dot" aria-hidden="true"></span>
+                </label>
+                {care.map((c) => (
+                  <label class="opt care-opt">
+                    <input type="radio" name="care" value={c.id} />
+                    <span class="opt-body"><span class="opt-name">{c.name} · {kr(c.price)}/mnd</span><span class="xs muted">{c.features.join(', ')}</span></span>
+                    <span class="radio-dot" aria-hidden="true"></span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Steg 3: Om bedriften -->
+          <fieldset class="step" data-step="3" hidden>
+            <legend class="step-title" tabindex="-1">Fortell litt om bedriften</legend>
+            <p class="step-sub muted">Stikkord holder. Jo mer jeg vet, desto mer treffsikkert blir tilbudet.</p>
+            <div class="fields two">
+              <div class="field">
+                <label for="s-firma">Bedriftens navn</label>
+                <input class="input" id="s-firma" name="company" type="text" autocomplete="organization" maxlength="120" required aria-describedby="s-firma-err" />
+                <p class="field-error" id="s-firma-err" data-error-for="company" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="s-bransje">Bransje</label>
+                <input class="input" id="s-bransje" name="industry" type="text" list="bransjer" maxlength="80" required placeholder="F.eks. rørlegger, frisør, regnskap" aria-describedby="s-bransje-err" />
+                <datalist id="bransjer">
+                  <option value="Håndverker / bygg" /><option value="Bilpleie / verksted" /><option value="Frisør / skjønnhet" />
+                  <option value="Restaurant / kafé" /><option value="Helse / klinikk" /><option value="Butikk / handel" />
+                  <option value="Rådgivning / konsulent" /><option value="Eiendom" />
+                </datalist>
+                <p class="field-error" id="s-bransje-err" data-error-for="industry" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="fields">
+              <div class="field">
+                <label for="s-nettside">Nåværende nettside <span class="optional">(valgfritt)</span></label>
+                <input class="input" id="s-nettside" name="currentSite" type="text" inputmode="url" autocomplete="url" maxlength="200" placeholder="dinbedrift.no" />
+              </div>
+              <div class="field">
+                <label for="s-beskrivelse">Hva skal nettsiden gjøre for deg?</label>
+                <textarea class="input" id="s-beskrivelse" name="description" rows="5" maxlength="4000" required placeholder="Hvem er kundene dine, hva tilbyr du, og hva er viktigst at siden får frem?" aria-describedby="s-beskrivelse-err"></textarea>
+                <p class="field-error" id="s-beskrivelse-err" data-error-for="description" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="s-oppstart">Ønsket oppstart</label>
+                <select class="input" id="s-oppstart" name="start">
+                  <option>Så snart som mulig</option>
+                  <option>I løpet av en måned</option>
+                  <option>Om 1–3 måneder</option>
+                  <option>Usikker / bare undersøker</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Steg 4: Kontakt og oppsummering -->
+          <fieldset class="step" data-step="4" hidden>
+            <legend class="step-title" tabindex="-1">Hvor kan jeg nå deg?</legend>
+            <p class="step-sub muted">Se over oppsummeringen, så sender du. Du får en bekreftelse på e-post.</p>
+            <div class="fields two">
+              <div class="field">
+                <label for="s-navn">Navn</label>
+                <input class="input" id="s-navn" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="s-navn-err" />
+                <p class="field-error" id="s-navn-err" data-error-for="name" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="s-epost">E-post</label>
+                <input class="input" id="s-epost" name="email" type="email" inputmode="email" autocomplete="email" maxlength="200" required aria-describedby="s-epost-err" />
+                <p class="field-error" id="s-epost-err" data-error-for="email" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="s-tlf">Telefon <span class="optional">(valgfritt)</span></label>
+                <input class="input" id="s-tlf" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" />
+              </div>
+            </div>
+
+            <div class="summary" aria-labelledby="sum-t">
+              <h2 id="sum-t" class="sum-title">Oppsummering</h2>
+              <dl data-summary></dl>
+            </div>
+
+            <div class="hp" aria-hidden="true">
+              <label for="s-web">Ikke fyll ut dette feltet</label>
+              <input id="s-web" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <div class="field consent">
+              <label class="checkbox">
+                <input type="checkbox" name="consent" required aria-describedby="s-samtykke-err" />
+                <span>Jeg har lest <a href="/personvern" target="_blank" rel="noopener">personvernerklæringen<span class="visually-hidden"> (åpnes i ny fane)</span></a> og godtar at opplysningene brukes til å gi meg et tilbud.</span>
+              </label>
+              <p class="field-error" id="s-samtykke-err" data-error-for="consent" aria-live="polite"></p>
+            </div>
+            <div class="alert alert--error" role="alert" hidden data-form-error tabindex="-1">
+              <Icon name="alert" />
+              <div><strong data-error-text>Forespørselen ble ikke sendt.</strong> Ingenting er tapt. Prøv igjen, eller ring meg på <a href={site.phoneHref}>{site.phone}</a>.</div>
+            </div>
+          </fieldset>
+
+          <div class="nav-row">
+            <button type="button" class="btn btn-secondary" data-prev hidden><Icon name="arrow-left" /> Tilbake</button>
+            <span class="step-count xs muted" data-count aria-live="polite">Steg 1 av 4</span>
+            <button type="button" class="btn btn-primary" data-next><span data-next-label>Neste</span> <Icon name="arrow-right" /></button>
+          </div>
+        </form>
+
+        <aside class="price-box" aria-label="Estimert pris" data-pricebox>
+          <div class="pb-inner">
+            <p class="pb-label xs muted">Estimert pris fra</p>
+            <p class="pb-price"><span class="tabular" data-total>{kr(12900)}</span> <span class="pb-vat">eks. mva</span></p>
+            <p class="pb-care xs muted" data-care-line hidden></p>
+            <ul class="pb-lines" role="list" data-lines></ul>
+            <p class="pb-note xs muted">Estimatet er veiledende. Du får fast pris i tilbudet før noe starter.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <script id="start-config" type="application/json" set:html={JSON.stringify(config)} />
+</Base>
+
+<style>
+  .start {
+    margin-top: calc(-1 * var(--header-h));
+    padding-top: calc(var(--header-h) + clamp(2.5rem, 1.5rem + 4vw, 5rem));
+    padding-bottom: clamp(7rem, 5rem + 6vw, 9rem);
+  }
+  .start-head { max-width: 760px; }
+  .start-head .lead { margin-top: 1.25rem; }
+
+  /* Fremdrift */
+  .progress { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin: clamp(2.5rem, 2rem + 2vw, 3.5rem) 0 2rem; padding: 0; list-style: none; }
+  .progress li { border-top: 2px solid var(--line-strong); transition: border-color 400ms var(--ease); }
+  .progress li.done, .progress li[aria-current='step'] { border-top-color: var(--accent); }
+  .progress button { display: flex; align-items: center; gap: 0.6rem; width: 100%; padding: 0.85rem 0 0; background: none; border: 0; color: var(--muted); font-size: var(--fs-xs); text-align: left; cursor: pointer; }
+  .progress button:disabled { cursor: default; }
+  .progress li[aria-current='step'] button { color: var(--text); }
+  .progress li.done button:hover { color: var(--accent); }
+  .p-num { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; border: 1px solid var(--line-strong); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+  .progress li[aria-current='step'] .p-num { border-color: var(--accent); color: var(--accent); }
+  .progress li.done .p-num { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  @media (max-width: 640px) { .p-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .progress li[aria-current='step'] .p-label { position: static; width: auto; height: auto; clip: auto; } }
+
+  .start-grid { display: grid; gap: 2rem; align-items: start; }
+  @media (min-width: 1000px) { .start-grid { grid-template-columns: 1fr 340px; gap: 3rem; } }
+
+  .wizard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.5rem, 1rem + 2.5vw, 3rem); }
+  .step { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .step-title { font-family: var(--serif); font-size: var(--fs-h3); line-height: 1.15; padding: 0; outline: none; }
+  .step-sub { margin-top: 0.5rem; margin-bottom: 2rem; font-size: var(--fs-sm); }
+  @media (prefers-reduced-motion: no-preference) { .step:not([hidden]) { animation: step-in 500ms var(--ease) both; } }
+  @keyframes step-in { from { opacity: 0; transform: translateY(8px); } }
+
+  /* Valgkort */
+  .opt { position: relative; display: flex; gap: 1rem; align-items: flex-start; padding: 1.25rem 1.25rem; border: 1px solid var(--line-strong); border-radius: 12px; cursor: pointer; transition: border-color 200ms var(--ease), background-color 200ms var(--ease); }
+  .opt:hover { border-color: rgba(244, 241, 234, 0.3); }
+  .opt:has(input:checked) { border-color: var(--accent); background: rgba(201, 168, 106, 0.06); }
+  .opt:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .opt input { position: absolute; opacity: 0; pointer-events: none; }
+  .opt-body { display: grid; gap: 0.3rem; flex: 1; }
+  .opt-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .opt-name { font-weight: 500; }
+  .opt-price { font-family: var(--serif); font-size: 1.75rem; line-height: 1.15; margin-top: 0.25rem; }
+  .from { font-family: var(--sans); font-size: var(--fs-xs); color: var(--muted); }
+  .opt-lead { margin-top: 0.4rem; }
+  .radio-dot { width: 1.25rem; height: 1.25rem; border-radius: 50%; border: 1px solid var(--line-strong); flex-shrink: 0; margin-top: 0.15rem; display: grid; place-items: center; transition: border-color 200ms var(--ease); }
+  .radio-dot::after { content: ''; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--accent); transform: scale(0); transition: transform 250ms var(--ease); }
+  .opt:has(input:checked) .radio-dot { border-color: var(--accent); }
+  .opt:has(input:checked) .radio-dot::after { transform: scale(1); }
+  .pkg-options { display: grid; gap: 0.75rem; }
+  .compare-link { margin-top: 1.5rem; }
+  .compare-link a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Tillegg */
+  .addon-list { margin: 0; border-top: 1px solid var(--line); }
+  .addon { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+  .addon-check { color: var(--text); flex: 1; min-width: 14rem; align-items: center; }
+  .addon-check input { margin-top: 0; }
+  .addon-text { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; width: 100%; }
+  .addon-name { font-size: 1rem; }
+  .addon.included .addon-check { cursor: default; }
+  .addon.included .addon-price { color: var(--accent); }
+  .qty { display: inline-flex; align-items: center; border: 1px solid var(--line-strong); border-radius: 999px; }
+  .qty-btn { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 0; background: none; color: var(--text); cursor: pointer; border-radius: 999px; }
+  .qty-btn:hover { color: var(--accent); }
+  .qty-btn :global(svg) { width: 1rem; height: 1rem; }
+  .qty-input { width: 2.5rem; text-align: center; border: 0; background: none; color: var(--text); -moz-appearance: textfield; }
+  .qty-input::-webkit-outer-spin-button, .qty-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .care-select { margin-top: 2.5rem; }
+  .care-select .label { font-size: var(--fs-sm); font-weight: 500; margin-bottom: 0.9rem; }
+  .care-select .optional { font-weight: 400; color: var(--muted); }
+  .care-options { display: grid; gap: 0.6rem; }
+  .care-opt { padding: 1rem 1.15rem; }
+
+  /* Felt */
+  .fields { display: grid; gap: 1.35rem; }
+  .fields + .fields { margin-top: 1.35rem; }
+  @media (min-width: 700px) { .fields.two { grid-template-columns: 1fr 1fr; } }
+
+  .summary { margin-top: 2.25rem; padding: 1.5rem; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
+  .sum-title { font-size: var(--fs-sm); font-weight: 500; margin-bottom: 1rem; }
+  .summary :global(dl) { margin: 0; display: grid; gap: 0; }
+  .summary :global(.sum-row) { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); font-size: var(--fs-sm); }
+  .summary :global(.sum-row dt) { color: var(--muted); }
+  .summary :global(.sum-row dd) { margin: 0; text-align: right; }
+  .summary :global(.sum-total) { border-bottom: 0; padding-top: 1rem; font-size: 1rem; }
+  .summary :global(.sum-total dd) { font-family: var(--serif); font-size: 1.6rem; color: var(--accent); }
+  .consent { margin-top: 1.75rem; }
+  [data-form-error] { margin-top: 1.25rem; }
+
+  .nav-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid var(--line); }
+  .nav-row [data-next] { margin-left: auto; }
+  .step-count { display: none; }
+  @media (min-width: 560px) { .step-count { display: block; } .nav-row [data-next] { margin-left: 0; } }
+  [data-next][aria-busy='true'] :global(svg) { animation: spin 900ms linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Prisboks: sticky på desktop, fast bunnlinje på mobil */
+  .price-box { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: rgba(20, 20, 22, 0.94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid var(--line-strong); }
+  .pb-inner { padding: 0.85rem var(--gutter) calc(0.85rem + env(safe-area-inset-bottom)); display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  .pb-price { font-family: var(--serif); font-size: 1.6rem; line-height: 1.1; white-space: nowrap; }
+  .pb-vat { font-family: var(--sans); font-size: var(--fs-xs); color: var(--muted); }
+  .pb-lines, .pb-note, .pb-care { display: none; }
+  @media (min-width: 1000px) {
+    .price-box { position: sticky; top: calc(var(--header-h) + 1.5rem); left: auto; right: auto; bottom: auto; background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; border: 1px solid var(--line); border-radius: var(--radius); }
+    .pb-inner { display: block; padding: 2rem; }
+    .pb-price { font-size: 2.75rem; margin-top: 0.4rem; }
+    .pb-care:not([hidden]) { display: block; margin-top: 0.5rem; }
+    .pb-lines { display: grid; gap: 0.5rem; margin: 1.5rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: var(--fs-sm); }
+    .pb-lines :global(li) { display: flex; justify-content: space-between; gap: 1rem; }
+    .pb-lines :global(li span:last-child) { color: var(--muted); white-space: nowrap; }
+    .pb-note { display: block; margin-top: 1.5rem; }
+  }
+</style>
+
+<script>
+  import { submitInquiry, showFieldErrors, emailOk } from '../scripts/submit';
+
+  type Pkg = { id: string; name: string; price: number; includes: string[] };
+  type Addon = { id: string; name: string; price: number; unit?: string; perUnit?: boolean };
+  type Care = { id: string; name: string; price: number };
+  const cfg = JSON.parse(document.getElementById('start-config')!.textContent!) as { packages: Pkg[]; addons: Addon[]; care: Care[] };
+  const kr = (n: number) => n.toLocaleString('nb-NO').replace(/ /g, ' ') + ' kr';
+
+  const form = document.querySelector<HTMLFormElement>('[data-wizard]')!;
+  const steps = [...form.querySelectorAll<HTMLFieldSetElement>('[data-step]')];
+  const inds = [...document.querySelectorAll<HTMLLIElement>('[data-step-ind]')];
+  const prevBtn = form.querySelector<HTMLButtonElement>('[data-prev]')!;
+  const nextBtn = form.querySelector<HTMLButtonElement>('[data-next]')!;
+  const nextLabel = nextBtn.querySelector<HTMLElement>('[data-next-label]')!;
+  const countEl = form.querySelector<HTMLElement>('[data-count]')!;
+  const errBox = form.querySelector<HTMLElement>('[data-form-error]')!;
+  const errText = form.querySelector<HTMLElement>('[data-error-text]')!;
+  const totalEl = document.querySelector<HTMLElement>('[data-total]')!;
+  const linesEl = document.querySelector<HTMLElement>('[data-lines]')!;
+  const careLine = document.querySelector<HTMLElement>('[data-care-line]')!;
+  const summaryEl = form.querySelector<HTMLElement>('[data-summary]')!;
+  let current = 1;
+  let maxReached = 1;
+
+  // Forhåndsvalg fra ?pakke=
+  const pre = new URLSearchParams(location.search).get('pakke');
+  if (pre && cfg.packages.some((p) => p.id === pre)) {
+    form.querySelector<HTMLInputElement>(`input[name="package"][value="${pre}"]`)!.checked = true;
+  }
+
+  const val = (n: string) => ((form.elements.namedItem(n) as HTMLInputElement | null)?.value ?? '').trim();
+  const pkg = () => cfg.packages.find((p) => p.id === (form.querySelector<HTMLInputElement>('input[name="package"]:checked')?.value))!;
+  const careSel = () => cfg.care.find((c) => c.id === form.querySelector<HTMLInputElement>('input[name="care"]:checked')?.value);
+
+  function selectedAddons() {
+    const p = pkg();
+    return cfg.addons
+      .filter((a) => form.querySelector<HTMLInputElement>(`input[name="addon"][value="${a.id}"]`)!.checked && !p.includes.includes(a.id))
+      .map((a) => {
+        const qty = a.perUnit ? Math.min(20, Math.max(1, parseInt(val(`qty-${a.id}`)) || 1)) : 1;
+        return { ...a, qty, sum: a.price * qty };
+      });
+  }
+
+  function syncIncluded() {
+    const p = pkg();
+    form.querySelectorAll<HTMLElement>('[data-addon]').forEach((li) => {
+      const id = li.dataset.addon!;
+      const a = cfg.addons.find((x) => x.id === id)!;
+      const cb = li.querySelector<HTMLInputElement>('input[type="checkbox"]')!;
+      const priceEl = li.querySelector<HTMLElement>('[data-addon-price]')!;
+      const inc = p.includes.includes(id);
+      li.classList.toggle('included', inc);
+      cb.disabled = inc;
+      if (inc) cb.checked = true;
+      priceEl.textContent = inc ? `Inkludert i ${p.name}` : kr(a.price) + (a.unit ? ` ${a.unit}` : '');
+      const q = li.querySelector<HTMLElement>('[data-qty]');
+      if (q) q.hidden = !cb.checked || inc;
+    });
+  }
+
+  function update() {
+    syncIncluded();
+    const p = pkg();
+    const ads = selectedAddons();
+    const total = p.price + ads.reduce((s, a) => s + a.sum, 0);
+    totalEl.textContent = kr(total);
+    linesEl.innerHTML = '';
+    const line = (l: string, r: string) => { const li = document.createElement('li'); const a = document.createElement('span'); const b = document.createElement('span'); a.textContent = l; b.textContent = r; li.append(a, b); linesEl.append(li); };
+    line(`Pakke ${p.name}`, kr(p.price));
+    ads.forEach((a) => line(a.perUnit ? `${a.name} × ${a.qty}` : a.name, kr(a.sum)));
+    const c = careSel();
+    careLine.hidden = !c;
+    if (c) careLine.textContent = `+ drift ${c.name}: ${kr(c.price)}/mnd`;
+    return { p, ads, total, c };
+  }
+
+  function buildSummary() {
+    const { p, ads, total, c } = update();
+    const rows: [string, string][] = [
+      ['Pakke', `${p.name} (fra ${kr(p.price)})`],
+      ...ads.map((a) => [a.perUnit ? `${a.name} × ${a.qty}` : a.name, kr(a.sum)] as [string, string]),
+      ...(p.includes.length ? [['Inkludert i ' + p.name, cfg.addons.filter((a) => p.includes.includes(a.id)).map((a) => a.name.replace(' (NO/EN)', '')).join(', ')] as [string, string]] : []),
+      ['Drift', c ? `${c.name}, ${kr(c.price)}/mnd` : 'Ikke valgt'],
+      ['Bedrift', `${val('company')} (${val('industry')})`],
+      ['Oppstart', val('start')],
+    ];
+    summaryEl.innerHTML = '';
+    for (const [k, v] of rows) {
+      const d = document.createElement('div'); d.className = 'sum-row';
+      const dt = document.createElement('dt'); dt.textContent = k;
+      const dd = document.createElement('dd'); dd.textContent = v;
+      d.append(dt, dd); summaryEl.append(d);
+    }
+    const d = document.createElement('div'); d.className = 'sum-row sum-total';
+    d.innerHTML = '<dt>Estimert pris fra</dt><dd></dd>';
+    d.querySelector('dd')!.textContent = `${kr(total)} eks. mva`;
+    summaryEl.append(d);
+  }
+
+  function validateStep(n: number) {
+    const f: Record<string, string> = {};
+    if (n === 3) {
+      if (val('company').length < 2) f.company = 'Skriv inn navnet på bedriften.';
+      if (val('industry').length < 2) f.industry = 'Skriv inn bransje.';
+      if (val('description').length < 10) f.description = 'Skriv noen ord om hva du trenger (minst 10 tegn).';
+    }
+    if (n === 4) {
+      if (val('name').length < 2) f.name = 'Skriv inn navnet ditt.';
+      if (!emailOk(val('email'))) f.email = 'Skriv inn en gyldig e-postadresse.';
+      if (!(form.elements.namedItem('consent') as HTMLInputElement).checked) f.consent = 'Du må godta personvernerklæringen før du sender.';
+    }
+    const first = showFieldErrors(form, f);
+    if (first) { first.focus(); return false; }
+    return true;
+  }
+
+  function go(n: number, focus = true) {
+    if (n < 1 || n > steps.length) return;
+    current = n;
+    maxReached = Math.max(maxReached, n);
+    steps.forEach((s, i) => (s.hidden = i + 1 !== n));
+    inds.forEach((li, i) => {
+      const k = i + 1;
+      li.classList.toggle('done', k < n);
+      if (k === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+      li.querySelector('button')!.disabled = k > maxReached || k === n;
+    });
+    prevBtn.hidden = n === 1;
+    nextLabel.textContent = n === steps.length ? 'Send forespørsel' : 'Neste';
+    countEl.textContent = `Steg ${n} av ${steps.length}`;
+    if (n === 4) buildSummary();
+    errBox.hidden = true;
+    if (focus) {
+      const top = form.getBoundingClientRect().top + scrollY - 110;
+      if (scrollY > top) scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      steps[n - 1].querySelector<HTMLElement>('.step-title')!.focus({ preventScroll: true });
+    }
+  }
+
+  async function send() {
+    if (!validateStep(4)) return;
+    const { p, ads, total, c } = update();
+    nextBtn.disabled = true;
+    nextBtn.setAttribute('aria-busy', 'true');
+    nextLabel.textContent = 'Sender …';
+    errBox.hidden = true;
+    const res = await submitInquiry({
+      type: 'start',
+      package: p.id,
+      addons: ads.map((a) => ({ id: a.id, qty: a.qty })),
+      care: c?.id || '',
+      company: val('company'),
+      industry: val('industry'),
+      currentSite: val('currentSite'),
+      description: val('description'),
+      start: val('start'),
+      name: val('name'),
+      email: val('email'),
+      phone: val('phone'),
+      consent: (form.elements.namedItem('consent') as HTMLInputElement).checked,
+      website: val('website'),
+      clientTotal: total,
+    });
+    if (res.ok) {
+      try { sessionStorage.setItem('lie-takk', JSON.stringify({ type: 'start', name: val('name'), pkg: `Pakke ${p.name}${ads.length ? ' + ' + ads.length + ' tillegg' : ''}`, price: `${kr(total)}` })); } catch {}
+      location.href = '/takk';
+      return;
+    }
+    nextBtn.disabled = false;
+    nextBtn.removeAttribute('aria-busy');
+    nextLabel.textContent = 'Send forespørsel';
+    if (res.fields) {
+      // Feltfeil kan høre til steg 3
+      const step3 = ['company', 'industry', 'description'];
+      if (Object.keys(res.fields).some((k) => step3.includes(k))) go(3);
+      showFieldErrors(form, res.fields)?.focus();
+    }
+    errText.textContent = res.message;
+    errBox.hidden = false;
+    if (!res.fields) errBox.focus();
+  }
+
+  nextBtn.addEventListener('click', () => {
+    if (current === steps.length) { send(); return; }
+    if (validateStep(current)) go(current + 1);
+  });
+  prevBtn.addEventListener('click', () => go(current - 1));
+  inds.forEach((li, i) => li.querySelector('button')!.addEventListener('click', () => go(i + 1)));
+  form.addEventListener('submit', (e) => { e.preventDefault(); nextBtn.click(); });
+  form.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && (e.target as HTMLElement).tagName === 'INPUT' && (e.target as HTMLInputElement).type !== 'checkbox' && (e.target as HTMLInputElement).type !== 'radio') {
+      e.preventDefault(); nextBtn.click();
+    }
+  });
+  form.addEventListener('change', update);
+  form.addEventListener('input', (e) => { if ((e.target as HTMLElement).classList.contains('qty-input')) update(); });
+  form.querySelectorAll<HTMLElement>('[data-qty]').forEach((q) => {
+    const input = q.querySelector<HTMLInputElement>('input')!;
+    q.querySelector('[data-qty-dec]')!.addEventListener('click', () => { input.value = String(Math.max(1, (parseInt(input.value) || 1) - 1)); update(); });
+    q.querySelector('[data-qty-inc]')!.addEventListener('click', () => { input.value = String(Math.min(20, (parseInt(input.value) || 1) + 1)); update(); });
+  });
+
+  update();
+  go(1, false);
+</script>
+
+<style is:global>
+  @media (max-width: 999px) { body:has([data-pricebox]) { padding-bottom: 4.5rem; } }
+</style>

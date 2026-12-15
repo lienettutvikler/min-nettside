@@ -18,7 +18,7 @@ export async function submitInquiry(payload: Record<string, unknown>): Promise<S
     if (res.ok && data?.ok) return { ok: true };
     return {
       ok: false,
-      message: data?.message || 'Meldingen kunne ikke sendes akkurat nå.',
+      message: data?.message || 'Noe gikk galt, og ingenting ble sendt.',
       fields: data?.fields,
     };
   } catch {
