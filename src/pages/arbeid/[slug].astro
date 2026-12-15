@@ -1,0 +1,143 @@
+---
+import Base from '../../layouts/Base.astro';
+import DeviceMockup from '../../components/DeviceMockup.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { Picture } from 'astro:assets';
+import { cases, type Case } from '../../data/cases';
+
+export function getStaticPaths() {
+  return cases.map((c, i) => ({ params: { slug: c.slug }, props: { c, next: cases[(i + 1) % cases.length] } }));
+}
+const { c, next } = Astro.props as { c: Case; next: Case };
+const isPlaceholder = (s: string) => s.startsWith('[');
+---
+<Base
+  title={`${c.name}: ${c.kind.toLowerCase()}`}
+  description={`${c.summary} Se utfordringen, løsningen og skjermbilder fra prosjektet.`}
+  og={`arbeid-${c.slug}`}
+>
+  <section class="case-hero">
+    <div class="container">
+      <a href="/arbeid" class="back xs"><Icon name="arrow-left" /> Alt arbeid</a>
+      <p class="eyebrow">{c.industry} · {c.place}</p>
+      <h1 class="h1">{c.name}</h1>
+      <p class="lead">{c.summary}</p>
+      <div class="facts">
+        <dl>
+          <div><dt>Leveranse</dt><dd>{c.kind}</dd></div>
+          <div><dt>År</dt><dd>{c.year}</dd></div>
+          <div><dt>Bransje</dt><dd>{c.industry}</dd></div>
+        </dl>
+        {c.live && (
+          <a href={c.live} class="btn btn-secondary" target="_blank" rel="noopener">Se live side <Icon name="arrow-up-right" /><span class="visually-hidden"> (åpnes i ny fane)</span></a>
+        )}
+      </div>
+      <div class="hero-mock">
+        <DeviceMockup
+          desktop={c.desktop}
+          mobile={c.mobile}
+          alt={c.gallery[0].alt}
+          mobileAlt={`${c.name} vist på mobil`}
+          eager
+          sizes="(min-width: 1240px) 1180px, 92vw"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Om prosjektet">
+    <div class="container story">
+      <div class="block" data-reveal>
+        <h2 class="h3"><span class="n">01</span> Utfordringen</h2>
+        <div class="prose">{c.challenge.map((p) => <p>{p}</p>)}</div>
+      </div>
+      <div class="block" data-reveal>
+        <h2 class="h3"><span class="n">02</span> Løsningen</h2>
+        <div class="prose">{c.solution.map((p) => <p>{p}</p>)}</div>
+        <ul class="delivered" role="list" aria-label="Leveranse">
+          {c.delivered.map((d) => <li class="pill">{d}</li>)}
+        </ul>
+      </div>
+      <div class="block" data-reveal>
+        <h2 class="h3"><span class="n">03</span> Resultatet</h2>
+        <p class:list={['result', { placeholder: isPlaceholder(c.result) }]}>{c.result}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="skjermbilder-t">
+    <div class="container">
+      <h2 id="skjermbilder-t" class="h2 gallery-title">Skjermbilder</h2>
+      <div class="gallery">
+        {c.gallery.map((g, i) => (
+          <figure data-reveal style={`--delay:${(i % 2) * 90}ms`}>
+            <div class="shot">
+              <Picture
+                src={g.src}
+                alt={g.alt}
+                formats={['avif', 'webp']}
+                fallbackFormat="webp"
+                widths={[480, 760, 1100]}
+                sizes="(min-width: 900px) 580px, 92vw"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption class="xs muted">{g.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section next" aria-label="Neste prosjekt">
+    <div class="container">
+      <a href={`/arbeid/${next.slug}`} class="next-link">
+        <span class="xs muted">Neste prosjekt</span>
+        <span class="h1">{next.name} <Icon name="arrow-right" /></span>
+      </a>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .case-hero {
+    margin-top: calc(-1 * var(--header-h));
+    padding-top: calc(var(--header-h) + clamp(2rem, 1rem + 4vw, 4.5rem));
+    padding-bottom: clamp(3rem, 2rem + 4vw, 6rem);
+  }
+  .back { display: flex; width: fit-content; align-items: center; gap: 0.4rem; color: var(--muted); margin-bottom: 2.5rem; }
+  .back:hover { color: var(--text); }
+  .back :global(svg) { width: 1rem; height: 1rem; }
+  .lead { margin-top: 1.5rem; }
+  .facts { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 2rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .facts dl { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; margin: 0; font-size: var(--fs-sm); }
+  dt { color: var(--muted); font-size: var(--fs-xs); margin-bottom: 0.25rem; }
+  dd { margin: 0; }
+  .hero-mock { margin-top: clamp(2.5rem, 2rem + 3vw, 4.5rem); }
+
+  .story { display: grid; gap: 3.5rem; max-width: 980px; }
+  .block { display: grid; gap: 1.25rem; }
+  @media (min-width: 860px) { .block { grid-template-columns: 16rem 1fr; gap: 3rem; } }
+  .n { display: block; font-family: var(--sans); font-size: var(--fs-xs); color: var(--accent); margin-bottom: 0.5rem; }
+  .delivered { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.75rem 0 0; grid-column: 2; }
+  @media (max-width: 859px) { .delivered { grid-column: auto; } }
+  .result { font-size: var(--fs-lead); }
+  .result.placeholder { color: var(--accent); font-family: ui-monospace, monospace; font-size: var(--fs-sm); }
+
+  .gallery-title { margin-bottom: 2.5rem; }
+  .gallery { display: grid; gap: 2rem 1.5rem; }
+  @media (min-width: 900px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+  .shot { border-radius: 12px; overflow: hidden; border: 1px solid var(--line-strong); background: var(--surface); }
+  .shot :global(img) { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+  figcaption { margin-top: 0.75rem; }
+
+  .next-link { display: grid; gap: 0.75rem; }
+  .next-link .h1 { display: inline-flex; align-items: center; gap: 1rem; transition: color 300ms var(--ease); }
+  .next-link .h1 :global(svg) { width: 0.6em; height: 0.6em; transition: transform 400ms var(--ease); }
+  .next-link:hover .h1 { color: var(--accent); }
+  .next-link:hover .h1 :global(svg) { transform: translateX(8px); }
+</style>

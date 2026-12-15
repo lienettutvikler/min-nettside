@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+<Base
+  title="Personvernerklæring"
+  description="Slik behandler Lie Nettutvikler personopplysninger fra kontaktskjema og prosjektplanlegger: hva som samles inn, hvorfor, hvor lenge og dine rettigheter."
+  og="forside"
+>
+  <section class="legal">
+    <div class="container-narrow">
+      <p class="eyebrow">Personvern</p>
+      <h1 class="h1">Personvern&shy;erklæring</h1>
+      <p class="lead">Kort fortalt: Jeg samler bare inn det du selv sender meg, bruker det bare til å svare deg, og nettsiden bruker ingen informasjonskapsler (cookies).</p>
+      <p class="xs muted updated">Sist oppdatert 15. desember 2026</p>
+
+      <div class="prose">
+        <h2>Behandlingsansvarlig</h2>
+        <p>{site.name} ved {site.owner}, {site.place}. Org.nr: {site.orgnr}.<br />
+        E-post: <a href={`mailto:${site.email}`}>{site.email}</a> · Telefon: <a href={site.phoneHref}>{site.phone}</a></p>
+
+        <h2>Hvilke opplysninger samles inn?</h2>
+        <p><strong>Kontaktskjemaet</strong> samler inn navn, e-postadresse, telefonnummer (valgfritt) og meldingen du skriver.</p>
+        <p><strong>Prosjektplanleggeren</strong> (/start) samler i tillegg inn bedriftsnavn, bransje, eventuell nåværende nettside, beskrivelse av prosjektet, ønsket oppstart og valgt pakke og tillegg.</p>
+        <p>Du trenger ikke oppgi andre personopplysninger enn det som skal til for at jeg kan svare deg. Ikke send sensitive opplysninger i skjemaene.</p>
+
+        <h2>Formål og rettslig grunnlag</h2>
+        <p>Opplysningene brukes til å svare på henvendelsen din, gi deg et tilbud og eventuelt gjennomføre oppdraget. Det rettslige grunnlaget er at behandlingen er nødvendig for å gjennomføre tiltak du ber om før en eventuell avtale inngås, og for å oppfylle avtalen (personvernforordningen artikkel 6 nr. 1 bokstav b).</p>
+        <p>Opplysningene brukes ikke til markedsføring, og de selges eller deles aldri med andre for deres formål.</p>
+
+        <h2>Hvem behandler opplysningene?</h2>
+        <p>Når du sender et skjema, overføres innholdet kryptert til en serverfunksjon hos <strong>Vercel</strong> (som drifter nettsiden), og sendes videre som e-post gjennom <strong>Resend</strong> til innboksen min hos <strong>Zoho Mail</strong>. Du får også en bekreftelse på e-post gjennom Resend.</p>
+        <p>Disse leverandørene er databehandlere og behandler opplysningene bare på mine vegne. Vercel og Resend er amerikanske selskaper. Overføring av personopplysninger ut av EØS skjer på grunnlag av EU-kommisjonens standardkontrakter og/eller EU–US Data Privacy Framework.</p>
+
+        <h2>Hvor lenge lagres opplysningene?</h2>
+        <p>Henvendelser som ikke fører til et oppdrag, slettes senest 12 måneder etter siste kontakt. Blir du kunde, lagres opplysningene så lenge kundeforholdet varer. Regnskapsmateriale, som fakturaer, oppbevares i fem år etter bokføringsloven.</p>
+        <p>For å beskytte skjemaene mot spam og misbruk kan IP-adressen din bli brukt kortvarig til å begrense antall innsendinger. Den lagres ikke sammen med henvendelsen.</p>
+
+        <h2>Informasjonskapsler og statistikk</h2>
+        <p>Nettsiden setter ingen informasjonskapsler (cookies). Jeg bruker Vercel Web Analytics for å se anonym, samlet statistikk over besøk, for eksempel hvilke sider som leses. Løsningen bruker ikke cookies og identifiserer ikke enkeltpersoner.</p>
+
+        <h2>Dine rettigheter</h2>
+        <p>Du har rett til å:</p>
+        <ul>
+          <li>få innsyn i hvilke opplysninger jeg har om deg</li>
+          <li>få rettet feil opplysninger</li>
+          <li>få opplysningene slettet</li>
+          <li>be om begrenset behandling, eller protestere mot behandlingen</li>
+          <li>få utlevert opplysningene du har gitt meg (dataportabilitet)</li>
+        </ul>
+        <p>Send en e-post til <a href={`mailto:${site.email}`}>{site.email}</a>, så svarer jeg innen 30 dager. Mener du at jeg behandler personopplysninger i strid med regelverket, kan du klage til <a href="https://www.datatilsynet.no" rel="noopener">Datatilsynet</a>.</p>
+
+        <h2>Sikkerhet</h2>
+        <p>Nettsiden bruker kryptert forbindelse (HTTPS). Skjemaene sendes kryptert, og API-nøkler lagres aldri i nettleseren.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .legal {
+    margin-top: calc(-1 * var(--header-h));
+    padding-top: calc(var(--header-h) + clamp(3rem, 2rem + 5vw, 6rem));
+    padding-bottom: var(--section);
+  }
+  .lead { margin-top: 1.5rem; }
+  .updated { margin-top: 1.25rem; margin-bottom: 1.5rem; }
+  .prose { color: var(--muted); }
+  .prose :global(strong) { color: var(--text); font-weight: 500; }
+</style>

@@ -1,0 +1,42 @@
+---
+interface Props { eyebrow: string; title: string; lead?: string; narrow?: boolean }
+const { eyebrow, title, lead, narrow = false } = Astro.props;
+---
+<section class="page-hero">
+  <div class:list={[narrow ? 'container-narrow' : 'container']}>
+    <p class="eyebrow ph-in" style="--d:0">{eyebrow}</p>
+    <h1 class="h1 ph-in" style="--d:1" set:html={title} />
+    {lead && <p class="lead ph-in" style="--d:2">{lead}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-top: calc(-1 * var(--header-h));
+    padding-top: calc(var(--header-h) + clamp(3rem, 2rem + 5vw, 6.5rem));
+    padding-bottom: clamp(3rem, 2rem + 4vw, 5.5rem);
+    border-bottom: 1px solid var(--line);
+  }
+  .page-hero::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: -40%;
+    left: 50%;
+    width: min(1000px, 140vw);
+    aspect-ratio: 1.5;
+    transform: translateX(-30%);
+    background: radial-gradient(closest-side, rgba(201, 168, 106, 0.1), transparent);
+    pointer-events: none;
+  }
+  .h1 { max-width: 18ch; }
+  .lead { margin-top: 1.75rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .ph-in { animation: ph-in 800ms var(--ease) both; animation-delay: calc(var(--d) * 80ms + 40ms); }
+  }
+  @keyframes ph-in { from { opacity: 0.001; transform: translateY(12px); } }
+</style>

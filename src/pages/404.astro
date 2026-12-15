@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Siden finnes ikke" description="Siden du lette etter finnes ikke. Gå til forsiden eller se tjenester og priser." og="forside" noindex>
+  <section class="nf">
+    <div class="container">
+      <p class="code" aria-hidden="true">404</p>
+      <h1 class="h1">Denne siden <em>finnes ikke.</em></h1>
+      <p class="lead">Lenken kan være gammel, eller adressen har en skrivefeil. Her er noen steder å fortsette:</p>
+      <ul class="links" role="list">
+        <li><a href="/">Forsiden <Icon name="arrow-right" /></a></li>
+        <li><a href="/tjenester">Tjenester <Icon name="arrow-right" /></a></li>
+        <li><a href="/priser">Priser <Icon name="arrow-right" /></a></li>
+        <li><a href="/kontakt">Kontakt <Icon name="arrow-right" /></a></li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    margin-top: calc(-1 * var(--header-h));
+    padding-top: calc(var(--header-h) + clamp(3rem, 2rem + 5vw, 6rem));
+    padding-bottom: var(--section);
+    min-height: 80vh;
+  }
+  .code { font-family: var(--serif); font-style: italic; font-size: clamp(6rem, 4rem + 12vw, 14rem); line-height: 0.9; color: var(--accent); opacity: 0.9; margin-bottom: 1.5rem; }
+  .lead { margin-top: 1.5rem; }
+  .links { margin: 2.5rem 0 0; max-width: 560px; border-top: 1px solid var(--line); }
+  .links a { display: flex; justify-content: space-between; align-items: center; padding: 1.15rem 0; border-bottom: 1px solid var(--line); font-size: 1.125rem; transition: color 200ms var(--ease); }
+  .links a:hover { color: var(--accent); }
+  .links :global(svg) { width: 1.1rem; height: 1.1rem; }
+</style>

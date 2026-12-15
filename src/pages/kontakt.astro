@@ -1,0 +1,176 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const contactSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: 'Kontakt Lie Nettutvikler',
+  url: `${site.url}/kontakt`,
+  mainEntity: { '@id': `${site.url}/#business` },
+};
+---
+<Base
+  title="Kontakt"
+  description={`Ta kontakt med Lie Nettutvikler. Ring ${site.phone} eller send en melding. ${site.responseTime}. Hof i Vestfold, kunder i hele Norge.`}
+  og="kontakt"
+  schema={[contactSchema]}
+>
+  <section class="contact">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <p class="eyebrow">Kontakt</p>
+        <h1 class="h1">La oss snakke om <em>nettsiden din.</em></h1>
+        <p class="lead">Send en kort melding eller ring meg direkte. Første samtale er gratis og uforpliktende.</p>
+
+        <ul class="channels" role="list">
+          <li>
+            <span class="icon-badge"><Icon name="phone" /></span>
+            <div><span class="xs muted">Telefon</span><a href={site.phoneHref}>{site.phone}</a></div>
+          </li>
+          <li>
+            <span class="icon-badge"><Icon name="mail" /></span>
+            <div><span class="xs muted">E-post</span><a href={`mailto:${site.email}`}>{site.email}</a></div>
+          </li>
+          <li>
+            <span class="icon-badge"><Icon name="map-pin" /></span>
+            <div><span class="xs muted">Sted</span><span>{site.place}, jobber med kunder i hele Norge</span></div>
+          </li>
+          <li>
+            <span class="icon-badge"><Icon name="clock" /></span>
+            <div><span class="xs muted">Svartid</span><span>{site.responseTime}</span></div>
+          </li>
+        </ul>
+        <p class="small muted alt">Vet du allerede omtrent hva du trenger? <a href="/start">Start et prosjekt</a> og se estimert pris med én gang.</p>
+      </div>
+
+      <div class="form-card card">
+        <form id="kontaktskjema" novalidate data-contact>
+          <h2 class="h3 form-title">Send en melding</h2>
+          <div class="fields">
+            <div class="field">
+              <label for="k-navn">Navn</label>
+              <input class="input" id="k-navn" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="k-navn-err" />
+              <p class="field-error" id="k-navn-err" data-error-for="name" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="k-epost">E-post</label>
+              <input class="input" id="k-epost" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200" aria-describedby="k-epost-err" />
+              <p class="field-error" id="k-epost-err" data-error-for="email" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="k-tlf">Telefon <span class="optional">(valgfritt)</span></label>
+              <input class="input" id="k-tlf" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" />
+            </div>
+            <div class="field">
+              <label for="k-melding">Melding</label>
+              <textarea class="input" id="k-melding" name="message" required maxlength="5000" rows="5" placeholder="Hva gjør bedriften din, og hva trenger du hjelp med?" aria-describedby="k-melding-err"></textarea>
+              <p class="field-error" id="k-melding-err" data-error-for="message" aria-live="polite"></p>
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="k-firma-web">Ikke fyll ut dette feltet</label>
+              <input id="k-firma-web" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label class="checkbox">
+                <input type="checkbox" name="consent" required aria-describedby="k-samtykke-err" />
+                <span>Jeg har lest <a href="/personvern">personvernerklæringen</a> og godtar at opplysningene brukes til å svare meg.</span>
+              </label>
+              <p class="field-error" id="k-samtykke-err" data-error-for="consent" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="alert alert--error" role="alert" hidden data-form-error>
+            <Icon name="alert" />
+            <div><strong data-error-text>Meldingen ble ikke sendt.</strong> Prøv igjen, eller ring meg på <a href={site.phoneHref}>{site.phone}</a>.</div>
+          </div>
+          <button type="submit" class="btn btn-primary submit">
+            <span data-label>Send melding</span>
+            <Icon name="arrow-right" />
+          </button>
+          <p class="xs muted">{site.responseTime}.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact {
+    margin-top: calc(-1 * var(--header-h));
+    padding-top: calc(var(--header-h) + clamp(3rem, 2rem + 5vw, 6rem));
+    padding-bottom: var(--section);
+  }
+  .contact-grid { display: grid; gap: 3.5rem; }
+  @media (min-width: 1000px) { .contact-grid { grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; } }
+  .lead { margin-top: 1.75rem; }
+  .channels { display: grid; gap: 1.5rem; margin: 3rem 0 0; }
+  .channels li { display: flex; gap: 1rem; align-items: center; }
+  .channels div { display: grid; gap: 0.1rem; }
+  .channels a { font-size: 1.0625rem; transition: color 200ms var(--ease); }
+  .channels a:hover { color: var(--accent); }
+  .alt { margin-top: 2.5rem; max-width: 42ch; }
+  .alt a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+  .alt a:hover { color: var(--accent); }
+  .form-card { padding: clamp(1.5rem, 1rem + 2vw, 2.75rem); }
+  .form-title { margin-bottom: 2rem; }
+  .fields { display: grid; gap: 1.35rem; }
+  [data-form-error] { margin-top: 1.5rem; }
+  .submit { width: 100%; margin-top: 1.75rem; margin-bottom: 1rem; }
+  .submit[aria-busy='true'] :global(svg) { animation: spin 900ms linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+
+<script>
+  import { submitInquiry, showFieldErrors, emailOk } from '../scripts/submit';
+
+  const form = document.querySelector<HTMLFormElement>('[data-contact]')!;
+  const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+  const label = btn.querySelector<HTMLElement>('[data-label]')!;
+  const errBox = form.querySelector<HTMLElement>('[data-form-error]')!;
+  const errText = form.querySelector<HTMLElement>('[data-error-text]')!;
+
+  function validate() {
+    const f: Record<string, string> = {};
+    const v = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value.trim();
+    if (v('name').length < 2) f.name = 'Skriv inn navnet ditt.';
+    if (!emailOk(v('email'))) f.email = 'Skriv inn en gyldig e-postadresse.';
+    if (v('message').length < 10) f.message = 'Skriv noen ord om hva du trenger (minst 10 tegn).';
+    if (!(form.elements.namedItem('consent') as HTMLInputElement).checked) f.consent = 'Du må godta personvernerklæringen for at jeg kan svare deg.';
+    return f;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errBox.hidden = true;
+    const fields = validate();
+    if (Object.keys(fields).length) { showFieldErrors(form, fields)?.focus(); return; }
+    showFieldErrors(form, {});
+
+    btn.setAttribute('aria-busy', 'true');
+    btn.disabled = true;
+    label.textContent = 'Sender …';
+    const fd = new FormData(form);
+    const res = await submitInquiry({
+      type: 'kontakt',
+      name: fd.get('name'),
+      email: fd.get('email'),
+      phone: fd.get('phone'),
+      message: fd.get('message'),
+      consent: fd.get('consent') === 'on',
+      website: fd.get('website'),
+    });
+    if (res.ok) {
+      try { sessionStorage.setItem('lie-takk', JSON.stringify({ type: 'kontakt', name: fd.get('name') })); } catch {}
+      location.href = '/takk';
+      return;
+    }
+    btn.removeAttribute('aria-busy');
+    btn.disabled = false;
+    label.textContent = 'Send melding';
+    if (res.fields) showFieldErrors(form, res.fields)?.focus();
+    errText.textContent = res.message;
+    errBox.hidden = false;
+    if (!res.fields) errBox.focus?.();
+  });
+</script>

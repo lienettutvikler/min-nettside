@@ -1,0 +1,209 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import PackageCards from '../components/PackageCards.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { packages, addons, care, notIncluded, paymentFaq, kr, site } from '../data/site';
+
+// Sammenligningstabell
+const rows: { label: string; v: (string | boolean)[] }[] = [
+  { label: 'Antall sider', v: ['1', 'Opptil 5', 'Opptil 10'] },
+  { label: 'Mobiltilpasset', v: [true, true, true] },
+  { label: 'Kontaktskjema', v: [true, true, true] },
+  { label: 'Grunnleggende SEO', v: [true, true, true] },
+  { label: 'Google Maps', v: [true, true, true] },
+  { label: 'Lokal SEO-oppsett', v: [false, true, true] },
+  { label: 'Google-bedriftsprofil', v: [false, true, true] },
+  { label: 'Animasjoner', v: [false, true, true] },
+  { label: 'Galleri', v: [false, true, true] },
+  { label: 'Hjelp med tekst', v: [false, true, true] },
+  { label: 'Skreddersydd design', v: [false, false, true] },
+  { label: 'Bookingsystem eller avansert funksjon', v: [false, false, true] },
+  { label: 'Tospråklig (NO/EN)', v: [false, false, true] },
+  { label: 'Logodesign', v: [false, false, true] },
+  { label: 'Prioritert support', v: [false, false, true] },
+  { label: 'Levering', v: ['ca. 1 uke', '1–2 uker', '2–3 uker'] },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'OfferCatalog',
+  name: 'Nettsidepakker fra Lie Nettutvikler',
+  itemListElement: packages.map((p) => ({
+    '@type': 'Offer',
+    name: `Nettside – ${p.name}`,
+    description: `${p.lead} ${p.features.join(', ')}.`,
+    priceSpecification: { '@type': 'PriceSpecification', minPrice: p.price, priceCurrency: 'NOK', valueAddedTaxIncluded: false },
+    itemOffered: { '@type': 'Service', name: `Nettside ${p.name}`, provider: { '@id': `${site.url}/#business` }, areaServed: { '@type': 'Country', name: 'Norge' } },
+  })),
+};
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: paymentFaq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base
+  title="Priser: hva koster det å lage en nettside?"
+  description={`Hva koster det å lage en nettside? Start fra ${kr(6900)}, Bedrift fra ${kr(12900)} og Premium fra ${kr(19900)} eks. mva. Fast pris, ingen bindingstid og drift fra ${kr(490)}/mnd.`}
+  og="priser"
+  schema={[schema, faqSchema]}
+>
+  <PageHero
+    eyebrow="Priser"
+    title="Tre pakker. <em>Fast pris</em> før vi begynner."
+    lead="Velg pakken som passer, og legg til det du trenger. Alle priser er oppgitt eks. mva."
+  />
+
+  <section class="section first" aria-label="Pakker">
+    <div class="container">
+      <PackageCards />
+      <p class="vat xs muted">Alle priser er eks. mva. 25 % mva. kommer i tillegg.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="sammenlign-t">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Sammenligning</p>
+        <h2 id="sammenlign-t" class="h2">Hva er <em>inkludert?</em></h2>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="sammenlign-t">
+        <table class="compare">
+          <caption class="visually-hidden">Sammenligning av pakkene Start, Bedrift og Premium</caption>
+          <thead>
+            <tr>
+              <th scope="col"><span class="visually-hidden">Funksjon</span></th>
+              {packages.map((p) => (
+                <th scope="col" class:list={{ featured: p.featured }}>
+                  <span class="th-name">{p.name}</span>
+                  <span class="th-price tabular">fra {kr(p.price)}</span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr>
+                <th scope="row">{r.label}</th>
+                {r.v.map((v, i) => (
+                  <td class:list={{ featured: packages[i].featured }}>
+                    {v === true ? <Icon name="check" class="icon yes" label="Inkludert" /> : v === false ? <span class="no"><span aria-hidden="true">–</span><span class="visually-hidden">Ikke inkludert</span></span> : v}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tillegg" aria-labelledby="tillegg-t">
+    <div class="container two-col">
+      <div>
+        <p class="eyebrow">Tillegg</p>
+        <h2 id="tillegg-t" class="h2">Legg til <em>det du trenger</em></h2>
+        <p class="lead side-lead">Tilleggene kan velges i alle pakker. Det som allerede er inkludert i Premium, koster ingenting ekstra der.</p>
+      </div>
+      <ul class="price-list" role="list">
+        {addons.map((a) => (
+          <li>
+            <span>{a.name}</span>
+            <span class="dots" aria-hidden="true"></span>
+            <span class="tabular">{kr(a.price)}{a.unit ? ` ${a.unit}` : ''}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="drift" aria-labelledby="drift-t">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">Drift og vedlikehold</p>
+          <h2 id="drift-t" class="h2">Etter lansering. <em>Valgfritt.</em></h2>
+        </div>
+        <p class="lead">En månedlig avtale for deg som vil at nettsiden skal være trygg og oppdatert, uten å tenke på det selv.</p>
+      </div>
+      <div class="care">
+        {care.map((c, i) => (
+          <article class="card care-card" data-reveal style={`--delay:${i * 90}ms`}>
+            <h3 class="care-name">{c.name}</h3>
+            <p class="care-price"><span class="tabular">{kr(c.price)}</span><span class="per">/mnd eks. mva</span></p>
+            <ul class="check-list" role="list">
+              {c.features.map((f) => <li><Icon name="check" />{f}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="ikke-t">
+    <div class="container two-col">
+      <div>
+        <p class="eyebrow">Ærlig om kostnader</p>
+        <h2 id="ikke-t" class="h2">Dette er <em>ikke</em> inkludert</h2>
+      </div>
+      <div>
+        <ul class="plain-list" role="list">
+          {notIncluded.map((n) => <li>{n}</li>)}
+        </ul>
+        <p class="muted small note">Domenet registreres på deg, så du eier det selv. Jeg hjelper deg gjerne med oppsettet.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="betaling-t">
+    <div class="container two-col">
+      <div>
+        <p class="eyebrow">Betaling</p>
+        <h2 id="betaling-t" class="h2">Spørsmål om <em>betaling</em></h2>
+        <p class="lead side-lead">Faktura, 50 % ved oppstart og 50 % ved lansering. Ingen betaling på nettsiden.</p>
+      </div>
+      <Faq items={paymentFaq} name="betaling" />
+    </div>
+  </section>
+
+  <CtaBand title="Finn din pris på <em>to minutter.</em>" text="Velg pakke og tillegg i prosjektplanleggeren, så ser du estimert pris med én gang. Du får et endelig tilbud innen 24 timer på hverdager." />
+</Base>
+
+<style>
+  .first { border-top: none !important; }
+  .vat { margin-top: 1.5rem; }
+  .two-col { display: grid; gap: 2.5rem; }
+  @media (min-width: 960px) { .two-col { grid-template-columns: 1fr 1.25fr; gap: 5rem; } }
+  .side-lead { margin-top: 1.5rem; max-width: 40ch; }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+  .compare { width: 100%; min-width: 640px; border-collapse: collapse; font-size: var(--fs-sm); }
+  .compare th, .compare td { padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); text-align: center; }
+  .compare tbody tr:last-child th, .compare tbody tr:last-child td { border-bottom: none; }
+  .compare th[scope='row'] { text-align: left; font-weight: 400; color: var(--muted); }
+  .compare thead th { vertical-align: bottom; padding-top: 1.5rem; padding-bottom: 1.25rem; }
+  .th-name { display: block; font-weight: 500; color: var(--text); font-size: var(--fs-body); }
+  .th-price { display: block; font-weight: 400; color: var(--muted); font-size: var(--fs-xs); margin-top: 0.2rem; }
+  .compare .featured { background: rgba(201, 168, 106, 0.05); }
+  .compare thead th.featured .th-name { color: var(--accent); }
+  .compare :global(.yes) { width: 1.15rem; height: 1.15rem; margin-inline: auto; color: var(--accent); stroke-width: 1.75; }
+  .no { color: #5d5a54; }
+
+  .price-list { margin: 0; border-top: 1px solid var(--line); }
+  .price-list li { display: flex; align-items: baseline; gap: 0.75rem; padding: 1.15rem 0; border-bottom: 1px solid var(--line); }
+  .price-list .dots { flex: 1; border-bottom: 1px dotted var(--line-strong); transform: translateY(-0.3rem); min-width: 1rem; }
+  .price-list li > span:last-child { white-space: nowrap; color: var(--text); }
+
+  .care { display: grid; gap: 1rem; }
+  @media (min-width: 760px) { .care { grid-template-columns: repeat(2, 1fr); } }
+  .care-name { font-size: var(--fs-body); font-weight: 500; }
+  .care-price { font-family: var(--serif); font-size: clamp(2.25rem, 2rem + 1vw, 2.75rem); margin: 0.75rem 0 1.75rem; line-height: 1.1; }
+  .per { font-family: var(--sans); font-size: var(--fs-xs); color: var(--muted); margin-left: 0.4rem; }
+
+  .plain-list { margin: 0; border-top: 1px solid var(--line); }
+  .plain-list li { padding: 1.15rem 0; border-bottom: 1px solid var(--line); }
+  .note { margin-top: 1.5rem; }
+</style>

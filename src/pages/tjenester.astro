@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { services } from '../data/services';
+import { site } from '../data/site';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Tjenester fra Lie Nettutvikler',
+  itemListElement: services.map((s, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'Service',
+      name: s.name,
+      description: s.what,
+      provider: { '@id': `${site.url}/#business` },
+      areaServed: { '@type': 'Country', name: 'Norge' },
+      url: `${site.url}/tjenester#${s.id}`,
+    },
+  })),
+};
+---
+<Base
+  title="Tjenester: ny nettside, redesign, lokal SEO og drift"
+  description="Ny nettside for bedrift, redesign av nettside, oppgradering, lokal SEO med Google-bedriftsprofil og drift. Webdesign fra Vestfold for bedrifter i hele Norge."
+  og="tjenester"
+  schema={[schema]}
+>
+  <PageHero
+    eyebrow="Tjenester"
+    title="Det du trenger for å bli <em>funnet og valgt.</em>"
+    lead="Fra en helt ny nettside til synlighet på Google og drift etter lansering. Her ser du hva hver tjeneste er, hvem den passer for og hva som er inkludert."
+  >
+    <nav class="jump" aria-label="Hopp til tjeneste">
+      <ul role="list">
+        {services.map((s) => <li><a href={`#${s.id}`} class="pill">{s.name}</a></li>)}
+      </ul>
+    </nav>
+  </PageHero>
+
+  {services.map((s, i) => (
+    <section class="section svc" id={s.id} aria-labelledby={`${s.id}-t`}>
+      <div class="container svc-grid">
+        <div class="svc-head" data-reveal>
+          <span class="num xs">0{i + 1}</span>
+          <span class="icon-badge"><Icon name={s.icon} /></span>
+          <h2 id={`${s.id}-t`} class="h2">{s.name}</h2>
+        </div>
+        <div class="svc-body" data-reveal style="--delay:90ms">
+          <p class="svc-what">{s.what}</p>
+          <dl class="svc-meta">
+            <div>
+              <dt>Passer for</dt>
+              <dd>{s.who}</dd>
+            </div>
+            <div>
+              <dt>Inkludert</dt>
+              <dd>
+                <ul class="check-list" role="list">
+                  {s.included.map((x) => <li><Icon name="check" />{x}</li>)}
+                </ul>
+              </dd>
+            </div>
+            <div>
+              <dt>Pris</dt>
+              <dd class="svc-price">{s.price}</dd>
+            </div>
+          </dl>
+          <a href={s.link} class="link-arrow">{s.link === '/kontakt' ? 'Be om en gjennomgang' : 'Se priser'} <Icon name="arrow-right" /></a>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <CtaBand title="Usikker på hva du <em>trenger?</em>" text="Fortell meg hvor du står i dag, så får du en ærlig anbefaling. Noen ganger er en oppgradering nok." />
+</Base>
+
+<style>
+  .jump ul { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 2.5rem 0 0; }
+  .jump a { transition: border-color 200ms var(--ease), color 200ms var(--ease); }
+  .jump a:hover { border-color: var(--accent); color: var(--text); }
+  .page-hero + .svc { border-top: none; }
+  .svc-grid { display: grid; gap: 2.5rem; }
+  @media (min-width: 960px) { .svc-grid { grid-template-columns: 1fr 1.25fr; gap: 5rem; } }
+  .svc-head { display: grid; gap: 1.25rem; align-content: start; justify-items: start; }
+  .svc-head .num { color: var(--accent); }
+  @media (min-width: 960px) { .svc-head { position: sticky; top: calc(var(--header-h) + 2rem); } }
+  .svc-what { font-size: var(--fs-lead); line-height: 1.55; max-width: 52ch; }
+  .svc-meta { display: grid; gap: 0; margin: 2.5rem 0; border-top: 1px solid var(--line); }
+  .svc-meta > div { display: grid; gap: 0.75rem; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+  @media (min-width: 640px) { .svc-meta > div { grid-template-columns: 9rem 1fr; gap: 2rem; } }
+  dt { font-size: var(--fs-xs); color: var(--muted); padding-top: 0.2rem; }
+  dd { margin: 0; color: var(--text); }
+  .svc-price { font-family: var(--serif); font-size: 1.5rem; line-height: 1.2; }
+</style>

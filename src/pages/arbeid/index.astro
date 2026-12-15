@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import DeviceMockup from '../../components/DeviceMockup.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { cases } from '../../data/cases';
+---
+<Base
+  title="Arbeid: nettsider jeg har laget"
+  description="Utvalgte nettsider fra Lie Nettutvikler: bilpleie med timebestilling og et nettsidekonsept for håndverkere. Se utfordring, løsning og skjermbilder."
+  og="arbeid"
+>
+  <PageHero
+    eyebrow="Arbeid"
+    title="Nettsider jeg har <em>laget.</em>"
+    lead="Et lite, ærlig utvalg. Hvert prosjekt er tegnet og bygget fra bunnen av, tilpasset bransjen og kundene."
+  />
+
+  <section class="section first" aria-label="Prosjekter">
+    <div class="container list">
+      {cases.map((c, i) => (
+        <article class="case" data-reveal>
+          <a href={`/arbeid/${c.slug}`} class="case-media" aria-hidden="true" tabindex="-1">
+            <DeviceMockup desktop={c.desktop} mobile={c.mobile} alt="" eager={i === 0} sizes="(min-width: 1240px) 1180px, 92vw" />
+          </a>
+          <div class="case-info">
+            <div>
+              <span class="num xs">0{i + 1}</span>
+              <h2 class="h2"><a href={`/arbeid/${c.slug}`}>{c.name}</a></h2>
+            </div>
+            <dl class="case-meta">
+              <div><dt>Bransje</dt><dd>{c.industry}</dd></div>
+              <div><dt>Sted</dt><dd>{c.place}</dd></div>
+              <div><dt>Leveranse</dt><dd>{c.kind}</dd></div>
+            </dl>
+            <p class="muted">{c.summary}</p>
+            <a href={`/arbeid/${c.slug}`} class="link-arrow">Les om prosjektet <Icon name="arrow-right" /></a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand title="Neste prosjekt kan <em>være ditt.</em>" />
+</Base>
+
+<style>
+  .first { border-top: none !important; }
+  .list { display: grid; gap: clamp(4.5rem, 3.5rem + 4vw, 8rem); }
+  .case { display: grid; gap: 2.5rem; }
+  .case-media { display: block; transition: transform 700ms var(--ease); }
+  .case:hover .case-media { transform: translateY(-6px); }
+  .case-info { display: grid; gap: 1.5rem; }
+  @media (min-width: 960px) {
+    .case-info { grid-template-columns: 1fr 1.2fr 1fr; gap: 3rem; align-items: start; }
+    .case-info .link-arrow { grid-column: 3; justify-self: start; }
+  }
+  .num { color: var(--accent); display: block; margin-bottom: 0.75rem; }
+  .h2 a:hover { color: var(--accent); }
+  .case-meta { display: grid; gap: 0.6rem; margin: 0; font-size: var(--fs-sm); }
+  .case-meta div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; }
+  dt { color: var(--muted); }
+  dd { margin: 0; }
+</style>

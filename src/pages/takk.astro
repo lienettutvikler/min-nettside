@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+---
+<Base title="Takk for henvendelsen" description="Takk for henvendelsen til Lie Nettutvikler." og="forside" noindex>
+  <section class="thanks">
+    <div class="container-narrow">
+      <span class="mark" aria-hidden="true"><Icon name="check" /></span>
+      <p class="eyebrow">Mottatt</p>
+      <h1 class="h1" data-title>Takk. Jeg har fått <em>henvendelsen din.</em></h1>
+      <p class="lead" data-lead>Du får en bekreftelse på e-post om et øyeblikk. Kommer den ikke, sjekk søppelpostmappen.</p>
+
+      <div class="summary card" hidden data-summary>
+        <p class="xs muted">Ditt estimat</p>
+        <p class="sum-pkg" data-sum-pkg></p>
+        <p class="sum-price" data-sum-price></p>
+        <p class="xs muted">Estimert pris eks. mva. Endelig pris får du i tilbudet.</p>
+      </div>
+
+      <h2 class="h3 next-title">Hva skjer nå?</h2>
+      <ol class="steps" role="list">
+        <li><span class="n">01</span><div><strong>Jeg leser gjennom</strong><p class="muted small">Jeg ser på det du har sendt, og eventuelt nettsiden du har i dag.</p></div></li>
+        <li><span class="n">02</span><div><strong>Du hører fra meg</strong><p class="muted small">{site.responseTime}, på e-post eller telefon, med forslag til en kort samtale.</p></div></li>
+        <li><span class="n">03</span><div><strong>Du får forslag og fast pris</strong><p class="muted small">Etter samtalen får du et konkret tilbud. Du bestemmer om du vil gå videre.</p></div></li>
+      </ol>
+
+      <div class="actions">
+        <a href="/arbeid" class="btn btn-secondary">Se arbeid mens du venter</a>
+        <a href="/" class="btn btn-secondary">Til forsiden</a>
+      </div>
+      <p class="small muted haster">Haster det? Ring meg på <a href={site.phoneHref}>{site.phone}</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .thanks {
+    margin-top: calc(-1 * var(--header-h));
+    padding-top: calc(var(--header-h) + clamp(3rem, 2rem + 5vw, 6rem));
+    padding-bottom: var(--section);
+  }
+  .mark { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; border: 1px solid var(--accent); color: var(--accent); margin-bottom: 2rem; }
+  .mark :global(svg) { width: 1.5rem; height: 1.5rem; }
+  .lead { margin-top: 1.5rem; }
+  .summary { margin-top: 2.5rem; display: grid; gap: 0.35rem; }
+  .sum-pkg { font-size: var(--fs-sm); }
+  .sum-price { font-family: var(--serif); font-size: 2.5rem; line-height: 1.1; }
+  .next-title { margin-top: 3.5rem; margin-bottom: 1.5rem; }
+  .steps { margin: 0; display: grid; border-top: 1px solid var(--line); }
+  .steps li { display: flex; gap: 1.5rem; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+  .n { color: var(--accent); font-size: var(--fs-xs); padding-top: 0.2rem; }
+  .steps strong { font-weight: 500; }
+  .steps p { margin-top: 0.3rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.5rem; }
+  .haster { margin-top: 1.5rem; }
+  .haster a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .mark { animation: pop 700ms var(--ease) both; }
+  }
+  @keyframes pop { from { opacity: 0; transform: scale(0.85); } }
+</style>
+
+<script>
+  try {
+    const raw = sessionStorage.getItem('lie-takk');
+    if (raw) {
+      const d = JSON.parse(raw);
+      const first = String(d.name || '').trim().split(/\s+/)[0];
+      if (first) {
+        const t = document.querySelector('[data-title]')!;
+        t.innerHTML = '';
+        t.append(`Takk, ${first}. `);
+        const em = document.createElement('em');
+        em.textContent = d.type === 'start' ? 'Prosjektet ditt er mottatt.' : 'Meldingen din er mottatt.';
+        t.append(em);
+      }
+      if (d.type === 'start' && d.pkg && d.price) {
+        document.querySelector<HTMLElement>('[data-summary]')!.hidden = false;
+        document.querySelector('[data-sum-pkg]')!.textContent = d.pkg;
+        document.querySelector('[data-sum-price]')!.textContent = d.price;
+      }
+    }
+  } catch {}
+</script>

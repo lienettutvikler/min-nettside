@@ -1,0 +1,119 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { Picture } from 'astro:assets';
+import portrait from '../assets/emilian-lie.jpg';
+import { site } from '../data/site';
+
+const values = [
+  { icon: 'message', t: 'Ærlighet', d: 'Jeg sier hva ting koster og hva jeg faktisk kan levere, også når det ikke er det du helst vil høre.' },
+  { icon: 'pen', t: 'Håndverk', d: 'Hvert element er valgt med vilje. Siden skal se bra ut, være rask og fungere på alle skjermer.' },
+  { icon: 'check', t: 'Levering', d: 'En avtale er en avtale. Du får det vi ble enige om, til avtalt tid og pris.' },
+] as const;
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.owner,
+  jobTitle: 'Webdesigner og utvikler',
+  worksFor: { '@id': `${site.url}/#business` },
+  address: { '@type': 'PostalAddress', addressLocality: 'Hof', addressRegion: 'Vestfold', addressCountry: 'NO' },
+  image: `${site.url}/og/om.png`,
+};
+---
+<Base
+  title="Om Emilian Lie"
+  description="Emilian Lie driver Lie Nettutvikler fra Hof i Vestfold. Du snakker direkte med den som designer og bygger nettsiden din, uten mellomledd."
+  og="om"
+  schema={[person]}
+>
+  <section class="about-hero">
+    <div class="container about-grid">
+      <div class="about-text">
+        <p class="eyebrow">Om</p>
+        <h1 class="h1">Hei, jeg er <em>Emilian.</em></h1>
+        <div class="prose lead-prose">
+          <p>Jeg er designeren og utvikleren bak Lie Nettutvikler. Jeg holder til i Hof i Vestfold og jobber digitalt med bedrifter i hele Norge.</p>
+          <p>Når du jobber med meg, er det meg du snakker med hele veien. Ingen prosjektleder i mellom, ingen overlevering til noen du aldri har møtt. Bare én person som er fullt fokusert på nettsiden din, fra første samtale til lansering.</p>
+        </div>
+      </div>
+      <figure class="about-photo">
+        <Picture
+          src={portrait}
+          alt="Portrett av Emilian Lie i mørk dress og hvit skjorte"
+          formats={['avif', 'webp']}
+          fallbackFormat="webp"
+          widths={[360, 540, 720, 960]}
+          sizes="(min-width: 960px) 440px, 92vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <figcaption class="xs muted">Emilian Lie · Hof, Vestfold</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="hvorfor-t">
+    <div class="container story">
+      <div>
+        <p class="eyebrow">Hvorfor</p>
+        <h2 id="hvorfor-t" class="h2">Gode bedrifter fortjener <em>gode nettsider.</em></h2>
+      </div>
+      <div class="prose" data-reveal>
+        <p>Jeg startet Lie Nettutvikler fordi jeg så mange lokale bedrifter med et godt tilbud, men en nettside som ikke viste det. Dyre byråer leverte ofte generiske maler. De billigste løsningene så billige ut. Ingen av delene hjelper deg å vinne kunder.</p>
+        <p>Jeg vil gi små og mellomstore bedrifter det samme som de store får: et gjennomtenkt design, en rask og trygg side og tekst som forklarer hva du gjør. Til en pris som gir mening for en norsk småbedrift.</p>
+        <p>Jeg er norsk, forstår norske bedrifter og vet at tillit bygges over tid. Derfor får du fast pris, tydelig plan og svar når du spør.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="verdier-t">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Verdier</p>
+        <h2 id="verdier-t" class="h2">Tre ting jeg <em>ikke går på akkord med</em></h2>
+      </div>
+      <div class="values">
+        {values.map((v, i) => (
+          <div class="value" data-reveal style={`--delay:${i * 90}ms`}>
+            <span class="icon-badge"><Icon name={v.icon} /></span>
+            <h3 class="h3">{v.t}</h3>
+            <p class="muted">{v.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="La oss ta <em>en prat.</em>" text="Fortell meg om bedriften din. Første samtale er gratis og uforpliktende." />
+</Base>
+
+<style>
+  .about-hero {
+    margin-top: calc(-1 * var(--header-h));
+    padding-top: calc(var(--header-h) + clamp(3rem, 2rem + 5vw, 6rem));
+    padding-bottom: var(--section);
+  }
+  .about-grid { display: grid; gap: 3rem; align-items: end; }
+  @media (min-width: 960px) { .about-grid { grid-template-columns: 1fr 440px; gap: 5rem; } }
+  .lead-prose { margin-top: 2rem; font-size: var(--fs-lead); color: var(--muted); }
+  .lead-prose p:first-child { color: var(--text); }
+  .about-photo :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 20%;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    filter: grayscale(0.35) contrast(1.02);
+  }
+  figcaption { margin-top: 0.9rem; }
+  .story { display: grid; gap: 2.5rem; }
+  @media (min-width: 960px) { .story { grid-template-columns: 1fr 1.25fr; gap: 5rem; } }
+  .story .prose { font-size: var(--fs-body); }
+  .values { display: grid; gap: 2.75rem; }
+  @media (min-width: 900px) { .values { grid-template-columns: repeat(3, 1fr); gap: 3rem; } }
+  .value { display: grid; gap: 1rem; align-content: start; }
+  .value .h3 { margin-top: 0.75rem; }
+</style>
