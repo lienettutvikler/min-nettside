@@ -1,0 +1,292 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import DeviceMockup from '../components/DeviceMockup.astro';
+import Process from '../components/Process.astro';
+import PackageCards from '../components/PackageCards.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { faq, site } from '../data/site';
+import { cases } from '../data/cases';
+import { services } from '../data/services';
+import { Picture } from 'astro:assets';
+import portrait from '../assets/emilian-lie.jpg';
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base
+  title="Lie Nettutvikler – nettside for bedrift, laget personlig og raskt"
+  description="Premium nettsider for norske bedrifter. Du snakker direkte med utvikleren, får fast pris og levering på 1–3 uker. Webdesign fra Hof i Vestfold, for hele Norge."
+  og="forside"
+  schema={[faqSchema]}
+>
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+    <div class="hero-inner">
+      <p class="eyebrow hero-in" style="--d:0">Webdesign og utvikling · {site.place}</p>
+      <h1 id="hero-title" class="display hero-in" style="--d:1">
+        Nettsider som får bedriften din til å se like god ut <em>som den er.</em>
+      </h1>
+      <p class="lead hero-in" style="--d:2">
+        Jeg designer og bygger nettsider for norske bedrifter. Du snakker direkte med meg, fra første samtale til lansering.
+      </p>
+      <div class="hero-actions hero-in" style="--d:3">
+        <a href="/start" class="btn btn-primary">Start prosjekt <Icon name="arrow-right" /></a>
+        <a href="/arbeid" class="btn btn-secondary">Se arbeid</a>
+      </div>
+      <ul class="trust hero-in" style="--d:4" role="list">
+        <li><Icon name="tag" /> Fast pris</li>
+        <li><Icon name="key" /> Du eier alt</li>
+        <li><Icon name="clock" /> Svar innen 24 timer</li>
+      </ul>
+    </div>
+    <figure class="hero-portrait hero-in" style="--d:3">
+      <Picture
+        src={portrait}
+        alt="Portrett av Emilian Lie i mørk dress"
+        formats={['avif', 'webp']}
+        fallbackFormat="webp"
+        widths={[280, 420, 560]}
+        sizes="(min-width: 1100px) 320px, 0px"
+        loading="lazy"
+        decoding="async"
+      />
+      <figcaption>
+        <span class="portrait-name">Emilian Lie</span>
+        <span class="xs muted">Designer og utvikler. Du snakker med meg, fra første samtale til lansering.</span>
+      </figcaption>
+    </figure>
+    </div>
+  </section>
+
+  <!-- Utvalgt arbeid -->
+  <section class="section work" aria-labelledby="arbeid-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">Utvalgt arbeid</p>
+          <h2 id="arbeid-title" class="h2">Nylige <em>prosjekter</em></h2>
+        </div>
+        <p class="lead">Hver nettside er tegnet for bedriften den skal representere. Ingen ferdigmaler.</p>
+      </div>
+      <div class="work-list">
+        {cases.map((c, i) => (
+          <a href={`/arbeid/${c.slug}`} class="work-card" data-reveal>
+            <div class="work-media">
+              <DeviceMockup desktop={c.desktop} mobile={c.mobile} alt="" sizes="(min-width: 1240px) 700px, 90vw" />
+            </div>
+            <div class="work-meta">
+              <span class="num xs">0{i + 1}</span>
+              <h3 class="h3">{c.name}</h3>
+              <p class="muted small">{c.industry} · {c.place}</p>
+              <p class="work-summary">{c.summary}</p>
+              <span class="link-arrow">Se prosjektet <Icon name="arrow-right" /></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Hvorfor -->
+  <section class="section" aria-labelledby="hvorfor-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Hvorfor Lie Nettutvikler</p>
+        <h2 id="hvorfor-title" class="h2">Byråkvalitet, <em>uten byrået.</em></h2>
+      </div>
+      <div class="why">
+        <div class="why-item" data-reveal>
+          <span class="icon-badge"><Icon name="user" /></span>
+          <h3 class="h3">Direkte kontakt med utvikleren</h3>
+          <p class="muted">Ingen prosjektledere og ingen mellomledd. Du snakker med den som faktisk designer og bygger siden din.</p>
+        </div>
+        <div class="why-item" data-reveal style="--delay:90ms">
+          <span class="icon-badge"><Icon name="tag" /></span>
+          <h3 class="h3">Fast pris uten overraskelser</h3>
+          <p class="muted">Du vet hva du betaler før vi starter. Prisen endrer seg ikke uten at du har sagt ja til det.</p>
+        </div>
+        <div class="why-item" data-reveal style="--delay:180ms">
+          <span class="icon-badge"><Icon name="rocket" /></span>
+          <h3 class="h3">Rask levering</h3>
+          <p class="muted">En landingsside er klar på omtrent en uke. Større nettsider tar 1–3 uker, avhengig av pakke.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tjenester -->
+  <section class="section" aria-labelledby="tjenester-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">Tjenester</p>
+          <h2 id="tjenester-title" class="h2">Alt du trenger <em>for å bli valgt</em></h2>
+        </div>
+        <p class="lead">Fra en helt ny nettside til lokal synlighet på Google, og drift når siden er lansert.</p>
+      </div>
+      <ul class="services" role="list">
+        {services.map((s, i) => (
+          <li data-reveal style={`--delay:${(i % 3) * 80}ms`}>
+            <a href={`/tjenester#${s.id}`} class="service">
+              <Icon name={s.icon} class="icon service-icon" />
+              <h3 class="service-title">{s.name}</h3>
+              <p class="muted small">{s.short}</p>
+              <span class="service-arrow" aria-hidden="true"><Icon name="arrow-up-right" /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="more"><a href="/tjenester" class="link-arrow">Se alle tjenester <Icon name="arrow-right" /></a></p>
+    </div>
+  </section>
+
+  <!-- Prosess -->
+  <section class="section" aria-labelledby="prosess-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Prosess</p>
+        <h2 id="prosess-title" class="h2">Fire steg <em>fra prat til lansering</em></h2>
+      </div>
+      <Process />
+    </div>
+  </section>
+
+  <!-- Pakker -->
+  <section class="section" aria-labelledby="pakker-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="eyebrow">Priser</p>
+          <h2 id="pakker-title" class="h2">Tre pakker. <em>Fast pris.</em></h2>
+        </div>
+        <p class="lead">Alle priser er eks. mva. Du får fast pris før jeg begynner, og betaler 50 % ved oppstart og 50 % ved lansering.</p>
+      </div>
+      <PackageCards compact />
+      <p class="more"><a href="/priser" class="link-arrow">Se hva som er inkludert <Icon name="arrow-right" /></a></p>
+    </div>
+  </section>
+
+  <Testimonials />
+
+  <!-- FAQ -->
+  <section class="section" aria-labelledby="faq-title">
+    <div class="container faq-wrap">
+      <div>
+        <p class="eyebrow">Spørsmål og svar</p>
+        <h2 id="faq-title" class="h2">Vanlige <em>spørsmål</em></h2>
+        <p class="muted faq-side">Finner du ikke svaret? Ring meg på <a href={site.phoneHref}>{site.phone}</a> eller send en <a href="/kontakt">melding</a>.</p>
+      </div>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  /* Hero */
+  .hero {
+    position: relative;
+    margin-top: calc(-1 * var(--header-h));
+    padding-block: calc(var(--header-h) + clamp(3.5rem, 2rem + 6vw, 7.5rem)) clamp(1rem, 0rem + 3vw, 3rem);
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .hero-grid { display: grid; gap: 4rem; align-items: end; }
+  .hero-portrait { display: none; }
+  @media (min-width: 1100px) {
+    .hero-grid { grid-template-columns: 1fr 320px; gap: 5rem; }
+    .hero-portrait { display: block; margin-bottom: 0.25rem; }
+  }
+  .hero-portrait :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 20%;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    filter: grayscale(0.35) contrast(1.02);
+  }
+  .hero-portrait figcaption { display: grid; gap: 0.3rem; margin-top: 1.1rem; padding-left: 1rem; border-left: 1px solid var(--accent); }
+  .portrait-name { font-family: var(--serif); font-size: 1.375rem; line-height: 1.1; }
+  .work { border-top: none !important; }
+  .hero::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: -20%;
+    left: 50%;
+    width: min(1100px, 140vw);
+    aspect-ratio: 1.4;
+    transform: translateX(-35%);
+    background: radial-gradient(closest-side, rgba(201, 168, 106, 0.13), rgba(201, 168, 106, 0.04) 55%, transparent);
+    pointer-events: none;
+  }
+  .hero-inner { display: grid; justify-items: start; }
+  .hero .display { max-width: 15ch; }
+  .hero .lead { margin-top: 2rem; max-width: 44ch; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.5rem; }
+  .trust { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin: 3.5rem 0 0; padding: 1.5rem 0 0; border-top: 1px solid var(--line); font-size: var(--fs-sm); color: var(--muted); }
+  .trust li { display: inline-flex; align-items: center; gap: 0.6rem; }
+  .trust :global(svg) { width: 1.15rem; height: 1.15rem; color: var(--accent); }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-in { animation: hero-in 900ms var(--ease) both; animation-delay: calc(var(--d) * 90ms + 60ms); }
+  }
+  @keyframes hero-in { from { opacity: 0; transform: translateY(16px); } }
+  /* Hold H1 synlig fra start for rask LCP */
+  .hero .display.hero-in { animation-name: hero-in-soft; }
+  @keyframes hero-in-soft { from { opacity: 0.001; transform: translateY(10px); } }
+
+  /* Arbeid */
+  .work-list { display: grid; gap: clamp(3.5rem, 3rem + 3vw, 6rem); }
+  .work-card { display: grid; gap: 2rem; align-items: center; }
+  @media (min-width: 900px) {
+    .work-card { grid-template-columns: 1.6fr 1fr; gap: 4rem; }
+    .work-card:nth-child(even) .work-media { order: 2; }
+  }
+  .work-media { transition: transform 700ms var(--ease); }
+  .work-card:hover .work-media { transform: translateY(-6px); }
+  .work-meta { display: grid; gap: 0.6rem; justify-items: start; }
+  .work-meta .num { color: var(--accent); }
+  .work-summary { margin: 0.75rem 0 1.25rem; max-width: 40ch; }
+  .work-card:hover .link-arrow { color: var(--accent); border-color: var(--accent); }
+
+  /* Hvorfor */
+  .why { display: grid; gap: 2.75rem; }
+  @media (min-width: 900px) { .why { grid-template-columns: repeat(3, 1fr); gap: 3rem; } }
+  .why-item { display: grid; gap: 1rem; align-content: start; }
+  .why-item .h3 { margin-top: 0.75rem; }
+  .why-item p { max-width: 36ch; }
+
+  /* Tjenester */
+  .services { display: grid; gap: 1px; margin: 0; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  @media (min-width: 640px) { .services { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .services { grid-template-columns: repeat(3, 1fr); } }
+  .services li { background: var(--bg); }
+  .service { position: relative; display: grid; gap: 0.75rem; align-content: start; height: 100%; padding: 2rem 1.75rem 2.25rem; transition: background-color 300ms var(--ease); }
+  .service:hover { background: var(--surface); }
+  .service-icon { color: var(--accent); margin-bottom: 1rem; }
+  .service-title { font-size: 1.125rem; font-weight: 500; }
+  .service-arrow { position: absolute; top: 1.75rem; right: 1.5rem; color: var(--muted); transition: color 250ms var(--ease), transform 300ms var(--ease); }
+  .service-arrow :global(svg) { width: 1.1rem; height: 1.1rem; }
+  .service:hover .service-arrow { color: var(--accent); transform: translate(2px, -2px); }
+  .services li:last-child:nth-child(3n + 2) { grid-column: span 2; }
+  @media (max-width: 999px) { .services li:last-child:nth-child(3n + 2) { grid-column: auto; } }
+  @media (min-width: 640px) and (max-width: 999px) { .services li:last-child:nth-child(odd) { grid-column: span 2; } }
+
+  .more { margin-top: 2.5rem; }
+
+  /* FAQ */
+  .faq-wrap { display: grid; gap: 2.5rem; }
+  @media (min-width: 900px) { .faq-wrap { grid-template-columns: 1fr 1.6fr; gap: 5rem; } }
+  .faq-side { margin-top: 1.5rem; max-width: 32ch; }
+  .faq-side a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+  .faq-side a:hover { color: var(--accent); }
+</style>
