@@ -59,7 +59,7 @@ const faqSchema = {
 
   <section class="section first" aria-label="Pakker">
     <div class="container">
-      <PackageCards />
+      <PackageCards headingLevel="h2" />
       <p class="vat xs muted">Alle priser er eks. mva. 25 % mva. kommer i tillegg.</p>
     </div>
   </section>
@@ -179,7 +179,7 @@ const faqSchema = {
   @media (min-width: 960px) { .two-col { grid-template-columns: 1fr 1.25fr; gap: 5rem; } }
   .side-lead { margin-top: 1.5rem; max-width: 40ch; }
 
-  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+  .table-wrap { position: relative; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
   .compare { width: 100%; min-width: 640px; border-collapse: collapse; font-size: var(--fs-sm); }
   .compare th, .compare td { padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); text-align: center; }
   .compare tbody tr:last-child th, .compare tbody tr:last-child td { border-bottom: none; }

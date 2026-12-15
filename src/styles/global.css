@@ -277,7 +277,7 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
   font-size: 1rem;
   transition: border-color 200ms var(--ease), background-color 200ms var(--ease);
 }
-.input::placeholder { color: #77736c; }
+.input::placeholder { color: #8c887f; }
 .input:hover { border-color: rgba(244, 241, 234, 0.26); }
 .input:focus { outline: none; border-color: var(--accent); background: var(--surface-2); }
 .input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -359,3 +359,4 @@ select.input {
 
 /* Første seksjon rett etter sideheader trenger mindre luft */
 .page-hero + .section { padding-top: clamp(3rem, 2rem + 4vw, 6rem); border-top: none; }
+a[href^='tel:'] { white-space: nowrap; }

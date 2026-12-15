@@ -3,8 +3,8 @@
 interface Props { class?: string }
 const { class: cls = '' } = Astro.props;
 ---
-<a href="/" class:list={['logo', cls]} aria-label="Lie Nettutvikler – til forsiden">
-  <span class="logo-lie">Lie</span><span class="logo-dot" aria-hidden="true"></span><span class="logo-sub">Nettutvikler</span>
+<a href="/" class:list={["logo", cls]}>
+  <span class="logo-lie">Lie</span><span class="logo-dot" aria-hidden="true"></span><span class="visually-hidden">&#32;</span><span class="logo-sub">Nettutvikler</span>
 </a>
 
 <style>

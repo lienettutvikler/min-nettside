@@ -5,6 +5,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import handler from '../api/inquiry.js';
 
 const root = path.resolve('dist');
@@ -24,7 +25,13 @@ http.createServer(async (req, res) => {
   for (const c of candidates) {
     const f = path.join(root, c);
     if (f.startsWith(root) && fs.existsSync(f) && fs.statSync(f).isFile()) {
-      res.writeHead(200, { 'Content-Type': types[path.extname(f)] || 'application/octet-stream' });
+      const type = types[path.extname(f)] || 'application/octet-stream';
+      // Brotli som på Vercel, for realistiske Lighthouse-målinger
+      if (/text|javascript|svg|json|xml/.test(type) && /br/.test(req.headers['accept-encoding'] || '')) {
+        res.writeHead(200, { 'Content-Type': type, 'Content-Encoding': 'br' });
+        return fs.createReadStream(f).pipe(zlib.createBrotliCompress()).pipe(res);
+      }
+      res.writeHead(200, { 'Content-Type': type });
       return fs.createReadStream(f).pipe(res);
     }
   }

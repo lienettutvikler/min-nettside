@@ -30,7 +30,7 @@ const faqSchema = {
     <div class="container hero-grid">
     <div class="hero-inner">
       <p class="eyebrow hero-in" style="--d:0">Webdesign og utvikling · {site.place}</p>
-      <h1 id="hero-title" class="display hero-in" style="--d:1">
+      <h1 id="hero-title" class="display">
         Nettsider som får bedriften din til å se like god ut <em>som den er.</em>
       </h1>
       <p class="lead hero-in" style="--d:2">
@@ -240,9 +240,7 @@ const faqSchema = {
     .hero-in { animation: hero-in 900ms var(--ease) both; animation-delay: calc(var(--d) * 90ms + 60ms); }
   }
   @keyframes hero-in { from { opacity: 0; transform: translateY(16px); } }
-  /* Hold H1 synlig fra start for rask LCP */
-  .hero .display.hero-in { animation-name: hero-in-soft; }
-  @keyframes hero-in-soft { from { opacity: 0.001; transform: translateY(10px); } }
+  /* H1 animeres ikke: den er LCP-elementet og skal males med en gang */
 
   /* Arbeid */
   .work-list { display: grid; gap: clamp(3.5rem, 3rem + 3vw, 6rem); }
