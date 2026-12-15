@@ -1,6 +1,6 @@
 // Én kilde for kontaktinfo, priser og FAQ. Endre her, så oppdateres
 // forside, prisside, konfigurator og strukturert data samtidig.
-// NB: api/_lib/pricing.js har en kopi av prisene for server-side validering.
+// Prisene ligger i ./pricing.js og deles med serverfunksjonen i /api.
 
 export const site = {
   name: 'Lie Nettutvikler',
@@ -25,102 +25,9 @@ export const nav = [
   { href: '/kontakt', label: 'Kontakt' },
 ];
 
-export const kr = (n: number) => n.toLocaleString('nb-NO').replace(/ /g, ' ') + ' kr';
-
+import { packages, addons, care, kr, estimate } from './pricing.js';
+export { packages, addons, care, kr, estimate };
 export type PackageId = 'start' | 'bedrift' | 'premium';
-
-export const packages: {
-  id: PackageId;
-  name: string;
-  price: number;
-  pages: string;
-  delivery: string;
-  lead: string;
-  featured?: boolean;
-  features: string[];
-  includes: string[]; // tillegg som allerede er inkludert
-}[] = [
-  {
-    id: 'start',
-    name: 'Start',
-    price: 6900,
-    pages: '1 side',
-    delivery: 'ca. 1 uke',
-    lead: 'En tydelig landingsside for deg som trenger å være på nett raskt og ordentlig.',
-    features: [
-      'Landingsside (1 side)',
-      'Mobiltilpasset',
-      'Kontaktskjema',
-      'Grunnleggende SEO',
-      'Google Maps',
-      'Levering ca. 1 uke',
-    ],
-    includes: [],
-  },
-  {
-    id: 'bedrift',
-    name: 'Bedrift',
-    price: 12900,
-    pages: 'Opptil 5 sider',
-    delivery: '1–2 uker',
-    lead: 'En komplett nettside for bedriften som vil bli funnet lokalt og fremstå solid.',
-    featured: true,
-    features: [
-      'Opptil 5 sider',
-      'Alt i Start',
-      'Lokal SEO-oppsett',
-      'Google-bedriftsprofil',
-      'Animasjoner',
-      'Galleri',
-      'Hjelp med tekst',
-      'Levering 1–2 uker',
-    ],
-    includes: [],
-  },
-  {
-    id: 'premium',
-    name: 'Premium',
-    price: 19900,
-    pages: 'Opptil 10 sider',
-    delivery: '2–3 uker',
-    lead: 'Skreddersydd design og ekstra funksjoner for deg som vil skille deg tydelig ut.',
-    features: [
-      'Opptil 10 sider',
-      'Skreddersydd design',
-      'Alt i Bedrift',
-      'Bookingsystem eller avansert funksjon',
-      'Tospråklig (NO/EN)',
-      'Logodesign',
-      'Prioritert support',
-      'Levering 2–3 uker',
-    ],
-    includes: ['booking', 'tosprak', 'logo'],
-  },
-];
-
-export const addons: { id: string; name: string; price: number; unit?: string; perUnit?: boolean; note?: string }[] = [
-  { id: 'side', name: 'Ekstra side', price: 900, unit: 'per side', perUnit: true },
-  { id: 'logo', name: 'Logodesign', price: 1900 },
-  { id: 'booking', name: 'Bookingsystem', price: 1900 },
-  { id: 'tosprak', name: 'Tospråklig nettside (NO/EN)', price: 2500 },
-  { id: 'epost', name: 'Oppsett av firma-e-post', price: 900 },
-  { id: 'tekst', name: 'Tekstforfatting', price: 600, unit: 'per side', perUnit: true },
-];
-
-export const care = [
-  {
-    id: 'basis',
-    name: 'Basis',
-    price: 490,
-    features: ['Hosting', 'Sikkerhetsoppdateringer og overvåking', 'Små endringer ved behov'],
-  },
-  {
-    id: 'pluss',
-    name: 'Pluss',
-    price: 990,
-    features: ['Alt i Basis', 'Innholdsoppdateringer', 'Månedlig rapport'],
-  },
-];
 
 export const notIncluded = [
   'Domene (ca. 150–200 kr/år, betales direkte til registrar)',

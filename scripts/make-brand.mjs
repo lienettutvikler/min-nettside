@@ -22,10 +22,12 @@ function pathOf(font, text, x, y, size, letterSpacing = 0) {
 // --- Ordmerke: «Lie» i serif + «Nettutvikler» i sans ---
 function wordmark(textColor, subColor) {
   const lie = pathOf(serif, 'Lie', 0, 40, 48, -0.01);
-  const gap = 10;
-  const net = pathOf(sans, 'Nettutvikler', lie.adv + gap, 40, 19, 0.02);
-  const width = Math.ceil(lie.adv + gap + net.adv + 2);
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} 52" width="${width}" height="52" role="img" aria-label="Lie Nettutvikler"><title>Lie Nettutvikler</title><path fill="${textColor}" d="${lie.d}"/><path fill="${subColor}" d="${net.d}"/></svg>`;
+  const dotR = 3.2;
+  const dotX = lie.adv + 4;
+  const gap = 12;
+  const net = pathOf(sans, 'Nettutvikler', dotX + dotR + gap, 40, 19, 0.02);
+  const width = Math.ceil(dotX + dotR + gap + net.adv + 2);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} 52" width="${width}" height="52" role="img" aria-label="Lie Nettutvikler"><title>Lie Nettutvikler</title><path fill="${textColor}" d="${lie.d}"/><circle cx="${dotX.toFixed(2)}" cy="37" r="${dotR}" fill="${ACCENT}"/><path fill="${subColor}" d="${net.d}"/></svg>`;
 }
 
 // --- Monogram: serif «L» med punktum i aksentfarge («L.») på mørk flate ---
