@@ -66,7 +66,7 @@ export const cases: Case[] = [
     kind: 'Konsept for håndverkere',
     year: '2026',
     live: 'https://hndverkernettside.netlify.app/',
-    summary: 'Et ferdig nettsidekonsept for håndverksbedrifter, med teknisk tegning som visuelt grep og tydelige tjenester.',
+    summary: 'Et ferdig konsept for nettside til håndverker- og byggefirma, med teknisk tegning som visuelt grep og tydelige tjenester.',
     challenge: [
       'Mange håndverksbedrifter har nettsider som ikke viser hvor solid arbeid de faktisk gjør. Det er vanskelig å skille seg ut når alle bruker de samme malene.',
       'Konseptet skulle være lett å tilpasse til en ekte bedrift og gjøre det enkelt for kunden å ta kontakt.',

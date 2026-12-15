@@ -65,7 +65,7 @@ export const faq = [
   },
   {
     q: 'Jobber du bare med bedrifter i Vestfold?',
-    a: 'Nei. Jeg holder til i Hof i Vestfold, men jobber digitalt med kunder i hele Norge over telefon, video og e-post.',
+    a: 'Nei. Jeg holder til i Hof og tar gjerne oppdrag på webdesign i Vestfold, men jobber digitalt med kunder i hele Norge over telefon, video og e-post.',
   },
 ];
 

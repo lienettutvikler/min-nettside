@@ -10,7 +10,8 @@
     "test:api": "node scripts/test-api.mjs",
     "serve:local": "node scripts/serve-local.mjs",
     "brand": "node scripts/make-brand.mjs",
-    "og": "node scripts/make-og.mjs"
+    "og": "node scripts/make-og.mjs",
+    "check": "node scripts/check-site.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
