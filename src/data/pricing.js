@@ -7,7 +7,7 @@ export const packages = [
   {
     id: 'start',
     name: 'Start',
-    price: 6900,
+    price: 3900,
     pages: '1 side',
     delivery: 'ca. 1 uke',
     lead: 'En tydelig landingsside for deg som trenger å være på nett raskt og ordentlig.',
@@ -17,7 +17,7 @@ export const packages = [
   {
     id: 'bedrift',
     name: 'Bedrift',
-    price: 12900,
+    price: 6900,
     pages: 'Opptil 5 sider',
     delivery: '1–2 uker',
     lead: 'En komplett nettside for bedriften som vil bli funnet lokalt og fremstå solid.',
@@ -28,7 +28,7 @@ export const packages = [
   {
     id: 'premium',
     name: 'Premium',
-    price: 19900,
+    price: 11900,
     pages: 'Opptil 10 sider',
     delivery: '2–3 uker',
     lead: 'Skreddersydd design og ekstra funksjoner for deg som vil skille deg tydelig ut.',
@@ -39,17 +39,17 @@ export const packages = [
 
 /** @type {{id:string,name:string,price:number,unit?:string,perUnit?:boolean}[]} */
 export const addons = [
-  { id: 'side', name: 'Ekstra side', price: 900, unit: 'per side', perUnit: true },
-  { id: 'logo', name: 'Logodesign', price: 1900 },
-  { id: 'booking', name: 'Bookingsystem', price: 1900 },
-  { id: 'tosprak', name: 'Tospråklig nettside (NO/EN)', price: 2500 },
-  { id: 'epost', name: 'Oppsett av firma-e-post', price: 900 },
-  { id: 'tekst', name: 'Tekstforfatting', price: 600, unit: 'per side', perUnit: true },
+  { id: 'side', name: 'Ekstra side', price: 500, unit: 'per side', perUnit: true },
+  { id: 'logo', name: 'Logodesign', price: 990 },
+  { id: 'booking', name: 'Bookingsystem', price: 990 },
+  { id: 'tosprak', name: 'Tospråklig nettside (NO/EN)', price: 1490 },
+  { id: 'epost', name: 'Oppsett av firma-e-post', price: 490 },
+  { id: 'tekst', name: 'Tekstforfatting', price: 350, unit: 'per side', perUnit: true },
 ];
 
 export const care = [
-  { id: 'basis', name: 'Basis', price: 490, features: ['Hosting', 'Sikkerhetsoppdateringer og overvåking', 'Små endringer ved behov'] },
-  { id: 'pluss', name: 'Pluss', price: 990, features: ['Alt i Basis', 'Innholdsoppdateringer', 'Månedlig rapport'] },
+  { id: 'basis', name: 'Basis', price: 290, features: ['Hosting', 'Sikkerhetsoppdateringer og overvåking', 'Små endringer ved behov'] },
+  { id: 'pluss', name: 'Pluss', price: 590, features: ['Alt i Basis', 'Innholdsoppdateringer', 'Månedlig rapport'] },
 ];
 
 export const kr = (n) => n.toLocaleString('nb-NO').replace(/ | /g, ' ') + ' kr';

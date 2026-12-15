@@ -47,7 +47,7 @@ const faqSchema = {
 ---
 <Base
   title="Priser: hva koster det å lage en nettside?"
-  description={`Hva koster det å lage en nettside? Start fra ${kr(6900)}, Bedrift fra ${kr(12900)} og Premium fra ${kr(19900)} eks. mva. Fast pris, ingen bindingstid og drift fra ${kr(490)}/mnd.`}
+  description={`Hva koster det å lage en nettside? Start fra ${kr(packages[0].price)}, Bedrift fra ${kr(packages[1].price)} og Premium fra ${kr(packages[2].price)} eks. mva. Fast pris, ingen bindingstid og drift fra ${kr(care[0].price)}/mnd.`}
   og="priser"
   schema={[schema, faqSchema]}
 >

@@ -3,11 +3,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
+import { packages, kr } from '../src/data/pricing.js';
 
 const pages = [
   { slug: 'forside', eyebrow: 'Webdesign · Hof, Vestfold', title: 'Nettsider som får bedriften din til å se like god ut <em>som den er.</em>' },
   { slug: 'tjenester', eyebrow: 'Tjenester', title: 'Ny nettside, redesign, lokal SEO <em>og drift.</em>' },
-  { slug: 'priser', eyebrow: 'Priser eks. mva', title: 'Tre pakker. <em>Fast pris.</em><br><span class="sub">Fra 6 900 kr · 12 900 kr · 19 900 kr</span>' },
+  { slug: 'priser', eyebrow: 'Priser eks. mva', title: `Tre pakker. <em>Fast pris.</em><br><span class="sub">Fra ${packages.map((p) => kr(p.price)).join(' · ')}</span>` },
   { slug: 'arbeid', eyebrow: 'Arbeid', title: 'Nettsider jeg har <em>laget.</em>' },
   { slug: 'arbeid-clean-carz', eyebrow: 'Case · Bilpleie', title: 'Clean Carz: <em>ny nettside med booking.</em>' },
   { slug: 'arbeid-handverker', eyebrow: 'Case · Bygg og anlegg', title: 'Konsept for <em>håndverkere.</em>' },

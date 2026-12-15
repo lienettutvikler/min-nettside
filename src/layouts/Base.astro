@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { site } from '../data/site';
+import { site, packages } from '../data/site';
 
 interface Props {
   title: string;
@@ -33,7 +33,7 @@ const business = {
   founder: { '@type': 'Person', name: site.owner },
   address: { '@type': 'PostalAddress', addressLocality: 'Hof', addressRegion: 'Vestfold', addressCountry: 'NO' },
   areaServed: { '@type': 'Country', name: 'Norge' },
-  priceRange: 'kr 6 900–19 900',
+  priceRange: `kr ${packages[0].price}–${packages[packages.length - 1].price}`,
   knowsLanguage: ['nb', 'en'],
 };
 const jsonld = [business, ...schema];

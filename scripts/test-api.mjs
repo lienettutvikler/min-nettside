@@ -40,7 +40,9 @@ check('konfigurator sendes', r.status === 200 && r.json.ok, JSON.stringify(r.jso
 
 if (!live) {
   const e = estimate('premium', start.addons, 'pluss');
-  check('server regner ut pris selv (ignorerer klientpris, logo inkl. i Premium)', e.total === 19900 + 1800 + 900, String(e.total));
+  const { packages, addons } = await import('../src/data/pricing.js');
+  const pk = Object.fromEntries(packages.map((p) => [p.id, p.price])); const ad = Object.fromEntries(addons.map((a) => [a.id, a.price]));
+  check('server regner ut pris selv (ignorerer klientpris, logo inkl. i Premium)', e.total === pk.premium + 2 * ad.side + ad.epost, String(e.total));
   r = await call({ ...kontakt, email: 'ikke-en-epost', message: 'kort', consent: false });
   check('validering avviser ugyldige felt', r.status === 422 && r.json.fields.email && r.json.fields.message && r.json.fields.consent, JSON.stringify(r.json.fields));
   r = await call({ ...start, company: '', description: '' });

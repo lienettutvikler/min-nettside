@@ -200,7 +200,7 @@ const config = { packages, addons, care };
         <aside class="price-box" aria-label="Estimert pris" data-pricebox>
           <div class="pb-inner">
             <p class="pb-label xs muted">Estimert pris fra</p>
-            <p class="pb-price"><span class="tabular" data-total>{kr(12900)}</span> <span class="pb-vat">eks. mva</span></p>
+            <p class="pb-price"><span class="tabular" data-total>{kr(packages.find((p) => p.featured)!.price)}</span> <span class="pb-vat">eks. mva</span></p>
             <p class="pb-care xs muted" data-care-line hidden></p>
             <ul class="pb-lines" role="list" data-lines></ul>
             <p class="pb-note xs muted">Estimatet er veiledende. Du får fast pris i tilbudet før noe starter.</p>

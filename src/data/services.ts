@@ -1,3 +1,5 @@
+import { packages, care, kr } from './pricing.js';
+
 export const services = [
   {
     id: 'ny-nettside',
@@ -7,7 +9,7 @@ export const services = [
     what: 'En helt ny nettside, designet for bedriften din og bygget for fart, mobil og Google. Du får en side som forklarer hva du tilbyr og gjør det enkelt for kunder å ta kontakt.',
     who: 'Bedrifter som ikke har nettside, eller som har en side de ikke vil bygge videre på.',
     included: ['Design tilpasset bedriften din', 'Mobiltilpasset og rask', 'Kontaktskjema og kart', 'Grunnleggende SEO', 'Opplæring ved lansering'],
-    price: 'Fra 6 900 kr eks. mva',
+    price: `Fra ${kr(packages[0].price)} eks. mva`,
     link: '/priser',
   },
   {
@@ -18,7 +20,7 @@ export const services = [
     what: 'Et redesign gir nettsiden et helt nytt uttrykk. Jeg går gjennom innholdet ditt, rydder i strukturen og bygger siden på nytt med moderne design og bedre brukeropplevelse.',
     who: 'Bedrifter med en utdatert nettside som ikke lenger gir riktig førsteinntrykk.',
     included: ['Gjennomgang av dagens side', 'Ny struktur og nytt design', 'Flytting av innhold', 'Omdirigering av gamle adresser, så du ikke mister Google-synlighet'],
-    price: 'Prises som en ny pakke, fra 6 900 kr eks. mva',
+    price: `Prises som en ny pakke, fra ${kr(packages[0].price)} eks. mva`,
     link: '/priser',
   },
   {
@@ -51,7 +53,7 @@ export const services = [
     what: 'Med en driftsavtale tar jeg meg av hosting, sikkerhetsoppdateringer og små endringer. Du sender en melding når noe skal oppdateres, så ordner jeg det.',
     who: 'Deg som vil ha en nettside som alltid er oppdatert, uten å tenke på det selv.',
     included: ['Hosting og overvåking', 'Sikkerhetsoppdateringer', 'Små endringer (Basis)', 'Innholdsoppdateringer og månedlig rapport (Pluss)'],
-    price: 'Fra 490 kr/mnd eks. mva',
+    price: `Fra ${kr(care[0].price)}/mnd eks. mva`,
     link: '/priser#drift',
   },
 ] as const;

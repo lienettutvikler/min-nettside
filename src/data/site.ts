@@ -37,7 +37,7 @@ export const notIncluded = [
 export const faq = [
   {
     q: 'Hva koster en nettside?',
-    a: `Pakkene starter på ${kr(6900)} for en landingsside, ${kr(12900)} for en nettside med opptil 5 sider og ${kr(19900)} for Premium. Alle priser er eks. mva. Du får fast pris før jeg begynner, så du vet hva du betaler.`,
+    a: `Pakkene starter på ${kr(packages[0].price)} for en landingsside, ${kr(packages[1].price)} for en nettside med opptil 5 sider og ${kr(packages[2].price)} for Premium. Alle priser er eks. mva. Du får fast pris før jeg begynner, så du vet hva du betaler.`,
   },
   {
     q: 'Hvor lang tid tar det?',
@@ -49,11 +49,11 @@ export const faq = [
   },
   {
     q: 'Må jeg skrive tekstene selv?',
-    a: 'Du kjenner bedriften best, så det er fint om du sender stikkord eller utkast. I Bedrift og Premium hjelper jeg deg å forme teksten. Vil du at jeg skriver alt, legger du til tekstforfatting for 600 kr per side.',
+    a: `Du kjenner bedriften best, så det er fint om du sender stikkord eller utkast. I Bedrift og Premium hjelper jeg deg å forme teksten. Vil du at jeg skriver alt, legger du til tekstforfatting for ${kr(addons.find((a) => a.id === 'tekst')!.price)} per side.`,
   },
   {
     q: 'Hva skjer etter lansering?',
-    a: `Du får en kort opplæring i hvordan siden fungerer. Vil du ha hosting, oppdateringer og hjelp løpende, kan du velge drift fra ${kr(490)}/mnd. Det er valgfritt.`,
+    a: `Du får en kort opplæring i hvordan siden fungerer. Vil du ha hosting, oppdateringer og hjelp løpende, kan du velge drift fra ${kr(care[0].price)}/mnd. Det er valgfritt.`,
   },
   {
     q: 'Hvordan betaler jeg?',

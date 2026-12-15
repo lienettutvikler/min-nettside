@@ -71,7 +71,7 @@ De gamle filene (skjermbilder med lokale Windows-stier og andre selskapers navn,
 |---|---|
 | `/` | Hero med portrett og tillitspunkter, utvalgt arbeid i laptop-/mobilrammer, hvorfor, tjenester, prosess (4 steg), pakketeaser, FAQ (8 spørsmål), avsluttende CTA. Kundeuttalelser er klargjort, men skjult. |
 | `/tjenester` | Ny nettside, redesign, oppgradering, lokal SEO og Google-bedriftsprofil, drift. Hver med *hva*, *passer for*, *inkludert* og *pris*. |
-| `/priser` | Tre pakker eks. mva, sammenligningstabell, tillegg, drift (490 og 990 kr/mnd), hva som *ikke* er inkludert, og FAQ om betaling (50/50). |
+| `/priser` | Tre pakker eks. mva, sammenligningstabell, tillegg, drift (290 og 590 kr/mnd), hva som *ikke* er inkludert, og FAQ om betaling (50/50). |
 | `/arbeid` + `/arbeid/clean-carz` + `/arbeid/handverker` | Utfordring → løsning → resultat, skjermbilder og «neste prosjekt». |
 | `/om` | Personlig tekst, portrett og verdier (ærlighet, håndverk, levering). |
 | `/kontakt` | Telefon, e-post, sted, svartid og et kort skjema med samtykke. |
