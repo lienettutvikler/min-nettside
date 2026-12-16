@@ -10,8 +10,6 @@ import CtaBand from '../components/CtaBand.astro';
 import { faq, site } from '../data/site';
 import { cases } from '../data/cases';
 import { services } from '../data/services';
-import { Picture } from 'astro:assets';
-import portrait from '../assets/emilian-lie.jpg';
 import ScrollGradientReveal from '@/components/ui/scroll-gradient-reveal';
 import SnowOverlay from '../components/SnowOverlay';
 
@@ -49,22 +47,6 @@ const faqSchema = {
         <li><Icon name="clock" /> Svar innen 24 timer</li>
       </ul>
     </div>
-    <figure class="hero-portrait hero-in" style="--d:3">
-      <Picture
-        src={portrait}
-        alt="Portrett av Emilian Lie i mørk dress"
-        formats={['avif', 'webp']}
-        fallbackFormat="webp"
-        widths={[280, 420, 560]}
-        sizes="(min-width: 1100px) 320px, 0px"
-        loading="lazy"
-        decoding="async"
-      />
-      <figcaption>
-        <span class="portrait-name">Emilian Lie</span>
-        <span class="xs muted">Designer og utvikler. Du snakker med meg, fra første samtale til lansering.</span>
-      </figcaption>
-    </figure>
     </div>
   </section>
 
@@ -233,23 +215,7 @@ const faqSchema = {
     isolation: isolate;
     overflow: hidden;
   }
-  .hero-grid { position: relative; z-index: 1; display: grid; gap: 4rem; align-items: end; }
-  .hero-portrait { display: none; }
-  @media (min-width: 1100px) {
-    .hero-grid { grid-template-columns: 1fr 320px; gap: 5rem; }
-    .hero-portrait { display: block; margin-bottom: 0.25rem; }
-  }
-  .hero-portrait :global(img) {
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    object-position: 50% 20%;
-    border-radius: var(--radius);
-    border: 1px solid var(--line);
-    filter: grayscale(0.35) contrast(1.02);
-  }
-  .hero-portrait figcaption { display: grid; gap: 0.3rem; margin-top: 1.1rem; padding-left: 1rem; border-left: 1px solid var(--accent); }
-  .portrait-name { font-family: var(--serif); font-size: 1.375rem; line-height: 1.1; }
+  .hero-grid { position: relative; z-index: 1; }
   .work { border-top: none !important; }
   .hero::before {
     content: '';
@@ -269,7 +235,7 @@ const faqSchema = {
   .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.5rem; }
   .trust { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin: 3.5rem 0 0; padding: 1.5rem 0 0; border-top: 1px solid var(--line); font-size: var(--fs-sm); color: var(--muted); }
   .trust li { display: inline-flex; align-items: center; gap: 0.6rem; }
-  .trust :global(svg) { width: 1.15rem; height: 1.15rem; color: var(--accent); }
+  .trust :global(svg) { width: 1.05rem; height: 1.05rem; color: var(--text); opacity: 0.7; }
   @media (prefers-reduced-motion: no-preference) {
     .hero-in { animation: hero-in 900ms var(--ease) both; animation-delay: calc(var(--d) * 90ms + 60ms); }
   }
@@ -286,7 +252,7 @@ const faqSchema = {
   .work-media { transition: transform 700ms var(--ease); }
   .work-card:hover .work-media { transform: translateY(-6px); }
   .work-meta { display: grid; gap: 0.6rem; justify-items: start; }
-  .work-meta .num { color: var(--accent); }
+  .work-meta .num { color: var(--muted); }
   .work-summary { margin: 0.75rem 0 1.25rem; max-width: 40ch; }
   .work-card:hover .link-arrow { color: var(--accent); border-color: var(--accent); }
 
@@ -323,11 +289,11 @@ const faqSchema = {
   .services li { background: var(--bg); }
   .service { position: relative; display: grid; gap: 0.75rem; align-content: start; height: 100%; padding: 2rem 1.75rem 2.25rem; transition: background-color 300ms var(--ease); }
   .service:hover { background: var(--surface); }
-  .service-icon { color: var(--accent); margin-bottom: 1rem; }
+  .service-icon { color: var(--text); opacity: 0.75; margin-bottom: 1rem; }
   .service-title { font-size: 1.125rem; font-weight: 500; }
-  .service-arrow { position: absolute; top: 1.75rem; right: 1.5rem; color: var(--muted); transition: color 250ms var(--ease), transform 300ms var(--ease); }
+  .service-arrow { position: absolute; top: 1.75rem; right: 1.5rem; color: var(--muted); opacity: 0; transition: opacity 250ms var(--ease), color 250ms var(--ease), transform 300ms var(--ease); }
   .service-arrow :global(svg) { width: 1.1rem; height: 1.1rem; }
-  .service:hover .service-arrow { color: var(--accent); transform: translate(2px, -2px); }
+  .service:hover .service-arrow { color: var(--accent); transform: translate(2px, -2px); opacity: 1; }
   .services li:last-child:nth-child(3n + 2) { grid-column: span 2; }
   @media (max-width: 999px) { .services li:last-child:nth-child(3n + 2) { grid-column: auto; } }
   @media (min-width: 640px) and (max-width: 999px) { .services li:last-child:nth-child(odd) { grid-column: span 2; } }
