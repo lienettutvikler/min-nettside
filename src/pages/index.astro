@@ -101,22 +101,24 @@ const faqSchema = {
         <p class="eyebrow">Hvorfor Lie Nettutvikler</p>
         <h2 id="hvorfor-title" class="h2">Byråkvalitet, <em>uten byrået.</em></h2>
       </div>
-      <div class="why">
-        <div class="why-item" data-reveal>
-          <span class="icon-badge"><Icon name="user" /></span>
-          <h3 class="h3">Direkte kontakt med utvikleren</h3>
-          <p class="muted">Ingen prosjektledere og ingen mellomledd. Du snakker med den som faktisk designer og bygger siden din.</p>
+      <div class="vs" role="table" aria-label="Sammenligning: typisk byrå og Lie Nettutvikler">
+        <div class="vs-row vs-head" role="row">
+          <span role="columnheader"><span class="visually-hidden">Tema</span></span>
+          <span role="columnheader" class="vs-them">Typisk hos større byråer</span>
+          <span role="columnheader" class="vs-me">Med meg</span>
         </div>
-        <div class="why-item" data-reveal style="--delay:90ms">
-          <span class="icon-badge"><Icon name="tag" /></span>
-          <h3 class="h3">Fast pris uten overraskelser</h3>
-          <p class="muted">Du vet hva du betaler før vi starter. Prisen endrer seg ikke uten at du har sagt ja til det.</p>
-        </div>
-        <div class="why-item" data-reveal style="--delay:180ms">
-          <span class="icon-badge"><Icon name="rocket" /></span>
-          <h3 class="h3">Rask levering</h3>
-          <p class="muted">En landingsside er klar på omtrent en uke. Større nettsider tar 1–3 uker, avhengig av pakke.</p>
-        </div>
+        {[
+          ['Kontakt', 'En prosjektleder mellom deg og den som bygger.', 'Du snakker direkte med den som designer og bygger siden din.'],
+          ['Pris', 'Ofte timepris, med tillegg som dukker opp underveis.', 'Fast pris, skriftlig, før noe starter.'],
+          ['Tid', 'Ofte uker i kø før arbeidet kommer i gang.', 'Levering på 1–3 uker, avhengig av pakke.'],
+          ['Eierskap', 'Siden kan være låst til byråets plattform eller avtale.', 'Du eier domene, design, tekst og kode.'],
+        ].map(([k, them, me], i) => (
+          <div class="vs-row" role="row" data-reveal style={`--delay:${i * 70}ms`}>
+            <span role="rowheader" class="vs-k">{k}</span>
+            <span role="cell" class="vs-them"><Icon name="minus" class="icon vs-ico" /><span>{them}</span></span>
+            <span role="cell" class="vs-me"><Icon name="check" class="icon vs-ico" /><span>{me}</span></span>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -176,7 +178,7 @@ const faqSchema = {
   <Testimonials />
 
   <!-- FAQ -->
-  <section class="section" aria-labelledby="faq-title">
+  <section class="section section--light" aria-labelledby="faq-title">
     <div class="container faq-wrap">
       <div>
         <p class="eyebrow">Spørsmål og svar</p>
@@ -257,11 +259,30 @@ const faqSchema = {
   .work-card:hover .link-arrow { color: var(--accent); border-color: var(--accent); }
 
   /* Hvorfor */
-  .why { display: grid; gap: 2.75rem; }
-  @media (min-width: 900px) { .why { grid-template-columns: repeat(3, 1fr); gap: 3rem; } }
-  .why-item { display: grid; gap: 1rem; align-content: start; }
-  .why-item .h3 { margin-top: 0.75rem; }
-  .why-item p { max-width: 36ch; }
+  .vs { border-top: 1px solid var(--line-strong); }
+  .vs-row { display: grid; grid-template-columns: 1fr; gap: 0.6rem; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+  .vs-head { display: none; }
+  .vs-k { font-family: var(--serif); font-size: var(--fs-h3); line-height: 1.1; }
+  .vs-them, .vs-me { display: flex; gap: 0.7rem; align-items: flex-start; }
+  .vs-them { color: var(--muted); }
+  .vs-me { color: var(--text); font-weight: 500; }
+  .vs :global(.vs-ico) { width: 1.1rem; height: 1.1rem; margin-top: 0.2rem; flex-shrink: 0; stroke-width: 1.75; }
+  .vs-them :global(.vs-ico) { opacity: 0.6; }
+  .vs-me :global(.vs-ico) { color: var(--accent); }
+  @media (min-width: 900px) {
+    .vs-row { grid-template-columns: 11rem 1fr 1fr; gap: 3rem; align-items: baseline; padding: 1.75rem 0; }
+    .vs-head { display: grid; padding: 0 0 1rem; border-bottom: 1px solid var(--line-strong); font-size: var(--fs-xs); }
+    .vs-head .vs-them, .vs-head .vs-me { font-weight: 500; }
+    .vs-head .vs-me { color: var(--accent); }
+  }
+  @media (max-width: 899px) {
+    .vs-row:not(.vs-head) .vs-them, .vs-row:not(.vs-head) .vs-me { display: grid; grid-template-columns: auto 1fr; column-gap: 0.7rem; }
+    .vs-row:not(.vs-head) .vs-them::before, .vs-row:not(.vs-head) .vs-me::before {
+      grid-column: 1 / -1; font-size: var(--fs-xs); font-weight: 500; margin: 0.5rem 0 0.25rem;
+    }
+    .vs-row:not(.vs-head) .vs-them::before { content: 'Typisk byrå'; color: var(--muted); }
+    .vs-row:not(.vs-head) .vs-me::before { content: 'Med meg'; color: var(--accent); }
+  }
 
   /* Tjenester */
   .services { display: grid; gap: 1px; margin: 0; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }

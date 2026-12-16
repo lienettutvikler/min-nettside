@@ -16,7 +16,7 @@ const isActive = (href: string) => current === href || current.startsWith(href +
       </ul>
     </nav>
     <div class="header-actions">
-      <a href="/start" class="btn btn-primary btn-sm header-cta">Start prosjekt</a>
+      <a href="/start" class="btn btn-primary btn-sm header-cta"><span class="cta-long">Start prosjekt</span><span class="cta-short" aria-hidden="true">Start</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobilmeny" data-menu-open>
         <span class="visually-hidden">Åpne meny</span>
         <Icon name="menu" />
@@ -88,7 +88,12 @@ const isActive = (href: string) => current === href || current.startsWith(href +
     background: var(--accent);
   }
   .header-actions { display: flex; align-items: center; gap: 0.5rem; }
-  .header-cta { display: none; }
+  .header-cta { display: inline-flex; padding: 0 1rem; }
+  .cta-short { display: none; }
+  @media (max-width: 439px) {
+    .cta-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .cta-short { display: inline; }
+  }
   .menu-toggle {
     display: inline-grid;
     place-items: center;
@@ -101,7 +106,6 @@ const isActive = (href: string) => current === href || current.startsWith(href +
     color: var(--text);
   }
   .menu-toggle .icon { width: 1.25rem; height: 1.25rem; }
-  @media (min-width: 560px) { .header-cta { display: inline-flex; } }
   @media (min-width: 960px) {
     .nav-desktop { display: block; }
     .header-actions .menu-toggle { display: none; }
