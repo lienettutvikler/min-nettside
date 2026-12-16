@@ -1,16 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { Picture } from 'astro:assets';
 import portrait from '../assets/emilian-lie.jpg';
 import { site } from '../data/site';
 
-const values = [
-  { icon: 'message', t: 'Ærlighet', d: 'Jeg sier hva ting koster og hva jeg faktisk kan levere, også når det ikke er det du helst vil høre.' },
-  { icon: 'pen', t: 'Håndverk', d: 'Hvert element er valgt med vilje. Siden skal se bra ut, være rask og fungere på alle skjermer.' },
-  { icon: 'check', t: 'Levering', d: 'En avtale er en avtale. Du får det vi ble enige om, til avtalt tid og pris.' },
-] as const;
+// Konkrete løfter kunden kan holde meg til, i stedet for abstrakte verdier.
+const promises = [
+  { t: 'Prisen står skriftlig før jeg starter', d: 'Du får et tilbud med fast pris og en liste over hva som er med. Kommer det noe nytt underveis, får du prisen på det først, og du bestemmer.' },
+  { t: 'Du ser siden mens den blir til', d: 'Du får en egen testlenke der du kan følge arbeidet og si fra underveis, ikke bare se resultatet til slutt.' },
+  { t: 'Du eier alt', d: 'Domenet står på deg, og design, tekst og kode er dine når prosjektet er betalt. Du er aldri låst til meg.' },
+  { t: 'Du får svar', d: 'Innen 24 timer på hverdager, fra meg, ikke fra en kundeservice. Også etter at siden er lansert.' },
+];
 
 const person = {
   '@context': 'https://schema.org',
@@ -54,7 +55,7 @@ const person = {
     </div>
   </section>
 
-  <section class="section" aria-labelledby="hvorfor-t">
+  <section class="section section--light" aria-labelledby="hvorfor-t">
     <div class="container story">
       <div>
         <p class="eyebrow">Hvorfor</p>
@@ -68,21 +69,24 @@ const person = {
     </div>
   </section>
 
-  <section class="section" aria-labelledby="verdier-t">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Verdier</p>
-        <h2 id="verdier-t" class="h2">Tre ting jeg <em>ikke går på akkord med</em></h2>
+  <section class="section" aria-labelledby="lofter-t">
+    <div class="container promises-grid">
+      <div class="promises-head">
+        <p class="eyebrow">Det du kan regne med</p>
+        <h2 id="lofter-t" class="h2">Fire løfter. <em>Ingen floskler.</em></h2>
+        <p class="muted promises-sub">Konkrete ting du kan holde meg til.</p>
       </div>
-      <div class="values">
-        {values.map((v, i) => (
-          <div class="value" data-reveal style={`--delay:${i * 90}ms`}>
-            <span class="icon-badge"><Icon name={v.icon} /></span>
-            <h3 class="h3">{v.t}</h3>
-            <p class="muted">{v.d}</p>
-          </div>
+      <ol class="promises" role="list">
+        {promises.map((v, i) => (
+          <li data-reveal style={`--delay:${i * 70}ms`}>
+            <span class="p-num" aria-hidden="true">0{i + 1}</span>
+            <div>
+              <h3 class="p-title">{v.t}</h3>
+              <p class="muted">{v.d}</p>
+            </div>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   </section>
 
@@ -112,8 +116,12 @@ const person = {
   .story { display: grid; gap: 2.5rem; }
   @media (min-width: 960px) { .story { grid-template-columns: 1fr 1.25fr; gap: 5rem; } }
   .story .prose { font-size: var(--fs-body); }
-  .values { display: grid; gap: 2.75rem; }
-  @media (min-width: 900px) { .values { grid-template-columns: repeat(3, 1fr); gap: 3rem; } }
-  .value { display: grid; gap: 1rem; align-content: start; }
-  .value .h3 { margin-top: 0.75rem; }
+  .promises-grid { display: grid; gap: 3rem; }
+  @media (min-width: 960px) { .promises-grid { grid-template-columns: 1fr 1.35fr; gap: 5rem; } .promises-head { position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; } }
+  .promises-sub { margin-top: 1.5rem; max-width: 34ch; }
+  .promises { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  .promises li { display: grid; grid-template-columns: 3.5rem 1fr; gap: 1rem; padding: 2rem 0; border-bottom: 1px solid var(--line); }
+  .p-num { font-family: var(--serif); font-style: italic; font-size: 2rem; line-height: 1; color: var(--accent); }
+  .p-title { font-family: var(--serif); font-weight: 400; font-size: var(--fs-h3); line-height: 1.15; margin-bottom: 0.6rem; }
+  .promises p { max-width: 52ch; }
 </style>

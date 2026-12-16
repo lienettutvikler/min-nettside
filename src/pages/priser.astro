@@ -64,7 +64,7 @@ const faqSchema = {
     </div>
   </section>
 
-  <section class="section" aria-labelledby="sammenlign-t">
+  <section class="section section--light" aria-labelledby="sammenlign-t">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Sammenligning</p>
@@ -120,7 +120,7 @@ const faqSchema = {
     </div>
   </section>
 
-  <section class="section" id="drift" aria-labelledby="drift-t">
+  <section class="section section--light" id="drift" aria-labelledby="drift-t">
     <div class="container">
       <div class="section-head section-head--split">
         <div>
@@ -187,10 +187,10 @@ const faqSchema = {
   .compare thead th { vertical-align: bottom; padding-top: 1.5rem; padding-bottom: 1.25rem; }
   .th-name { display: block; font-weight: 500; color: var(--text); font-size: var(--fs-body); }
   .th-price { display: block; font-weight: 400; color: var(--muted); font-size: var(--fs-xs); margin-top: 0.2rem; }
-  .compare .featured { background: rgba(201, 168, 106, 0.05); }
+  .compare .featured { background: rgba(var(--accent-rgb), 0.05); }
   .compare thead th.featured .th-name { color: var(--accent); }
   .compare :global(.yes) { width: 1.15rem; height: 1.15rem; margin-inline: auto; color: var(--accent); stroke-width: 1.75; }
-  .no { color: #5d5a54; }
+  .no { color: var(--muted); opacity: 0.6; }
 
   .price-list { margin: 0; border-top: 1px solid var(--line); }
   .price-list li { display: flex; align-items: baseline; gap: 0.75rem; padding: 1.15rem 0; border-bottom: 1px solid var(--line); }

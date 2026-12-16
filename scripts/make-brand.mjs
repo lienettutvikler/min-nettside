@@ -9,9 +9,9 @@ const loadFont = (f) => { const b = fs.readFileSync(f); return opentype.parse(b.
 const serif = loadFont('node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff');
 const sans = loadFont('node_modules/@fontsource/geist/files/geist-latin-500-normal.woff');
 
-const TEXT = '#F4F1EA';
-const MUTED = '#A19D94';
-const ACCENT = '#C9A86A';
+const TEXT = '#F5F5F4';
+const MUTED = '#A3A3A1';
+const ACCENT = '#FF3D3D';
 const BG = '#0B0B0C';
 
 function pathOf(font, text, x, y, size, letterSpacing = 0) {
@@ -48,7 +48,7 @@ function monogram(size = 64, radius = 14, bg = BG) {
 
 fs.mkdirSync('public/og', { recursive: true });
 fs.writeFileSync('public/logo.svg', wordmark(TEXT, MUTED));
-fs.writeFileSync('public/logo-dark.svg', wordmark(BG, '#5c5850'));
+fs.writeFileSync('public/logo-dark.svg', wordmark(BG, '#5A5A57'));
 fs.writeFileSync('public/favicon.svg', monogram(64, 14));
 fs.writeFileSync('public/monogram.svg', monogram(64, 0, null));
 

@@ -95,7 +95,7 @@ const faqSchema = {
   </section>
 
   <!-- Hvorfor -->
-  <section class="section" aria-labelledby="hvorfor-title">
+  <section class="section section--light" aria-labelledby="hvorfor-title">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Hvorfor Lie Nettutvikler</p>
@@ -148,7 +148,7 @@ const faqSchema = {
   </section>
 
   <!-- Prosess -->
-  <section class="section" aria-labelledby="prosess-title">
+  <section class="section section--light" aria-labelledby="prosess-title">
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Prosess</p>
@@ -226,7 +226,7 @@ const faqSchema = {
     width: min(1100px, 140vw);
     aspect-ratio: 1.4;
     transform: translateX(-35%);
-    background: radial-gradient(closest-side, rgba(201, 168, 106, 0.13), rgba(201, 168, 106, 0.04) 55%, transparent);
+    background: radial-gradient(closest-side, rgba(var(--glow), 0.075), rgba(var(--glow), 0.02) 55%, transparent);
     pointer-events: none;
   }
   .hero-inner { display: grid; justify-items: start; }

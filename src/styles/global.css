@@ -28,16 +28,21 @@
 :root {
   /* Farger */
   --bg: #0b0b0c;
-  --surface: #141416;
-  --surface-2: #1c1c1f;
-  --text: #f4f1ea;
-  --muted: #a19d94; /* 7.4:1 mot --bg */
-  --line: rgba(244, 241, 234, 0.08);
-  --line-strong: rgba(244, 241, 234, 0.16);
-  --accent: #c9a86a; /* 8.9:1 mot --bg */
-  --accent-ink: #0b0b0c;
-  --danger: #e8a598;
+  --surface: #141415;
+  --surface-2: #1c1c1d;
+  --text: #f5f5f4;          /* hvit */
+  --muted: #a3a3a1;         /* grå, 7.8:1 mot --bg */
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --accent: #ff3d3d;        /* neonrød signalfarge, 5.6:1 mot --bg */
+  --accent-rgb: 255, 61, 61;
+  --accent-ink: #0b0b0c;    /* tekst på rød flate */
+  --btn-bg: var(--text);    /* primærknapp: hvit */
+  --btn-fg: var(--bg);
+  --placeholder: #8c8c8a;
+  --danger: #ff8a80;
   --success: #b8c9a0;
+  --glow: 255, 255, 255;    /* mykt lys bak overskrifter */
 
   /* Typografi */
   --serif: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
@@ -203,8 +208,8 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
 .btn svg { width: 1.05em; height: 1.05em; transition: transform 300ms var(--ease); }
 .btn:hover svg { transform: translateX(3px); }
 .btn:active { transform: translateY(1px); }
-.btn-primary { background: var(--accent); color: var(--accent-ink); }
-.btn-primary:hover { background: #d8bb82; }
+.btn-primary { background: var(--btn-bg); color: var(--btn-fg); }
+.btn-primary:hover { background: var(--accent); color: var(--accent-ink); }
 .btn-secondary { border-color: var(--line-strong); color: var(--text); background: transparent; }
 .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
 .btn-sm { --h: 2.6rem; padding: 0 1.15rem; font-size: var(--fs-xs); }
@@ -259,7 +264,7 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
   color: var(--muted);
   white-space: nowrap;
 }
-.pill--accent { border-color: rgba(201, 168, 106, 0.45); color: var(--accent); }
+.pill--accent { border-color: rgba(var(--accent-rgb), 0.5); color: var(--accent); }
 
 /* ---------- Skjema ---------- */
 .field { display: grid; gap: 0.5rem; }
@@ -277,8 +282,8 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
   font-size: 1rem;
   transition: border-color 200ms var(--ease), background-color 200ms var(--ease);
 }
-.input::placeholder { color: #8c887f; }
-.input:hover { border-color: rgba(244, 241, 234, 0.26); }
+.input::placeholder { color: var(--placeholder); }
+.input:hover { border-color: color-mix(in srgb, var(--text) 26%, transparent); }
 .input:focus { outline: none; border-color: var(--accent); background: var(--surface-2); }
 .input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .input[aria-invalid='true'] { border-color: var(--danger); }
@@ -286,7 +291,7 @@ textarea.input { min-height: 8.5rem; resize: vertical; line-height: 1.55; }
 select.input {
   appearance: none;
   padding-right: 2.75rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%23A19D94' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%23A3A3A1' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 1rem center;
   background-size: 1.1rem;
@@ -334,7 +339,7 @@ select.input {
   line-height: 1.5;
 }
 .alert svg { width: 1.2rem; height: 1.2rem; flex-shrink: 0; margin-top: 0.1rem; }
-.alert--error { background: rgba(232, 165, 152, 0.08); border: 1px solid rgba(232, 165, 152, 0.3); color: var(--text); }
+.alert--error { background: rgba(var(--accent-rgb), 0.08); border: 1px solid rgba(var(--accent-rgb), 0.35); color: var(--text); }
 .alert--error svg { color: var(--danger); }
 .alert a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 
@@ -360,3 +365,31 @@ select.input {
 /* Første seksjon rett etter sideheader trenger mindre luft */
 .page-hero + .section { padding-top: clamp(3rem, 2rem + 4vw, 6rem); border-top: none; }
 a[href^='tel:'] { white-space: nowrap; }
+
+/* ---------- Lyse paneler ----------
+   Legg .section--light på en seksjon (eller .panel-light på et kort) for hvit
+   bakgrunn med svart tekst. Alle komponenter bruker variablene og tilpasser seg. */
+.section--light,
+.panel-light {
+  --bg: #f4f4f2;
+  --surface: #ffffff;
+  --surface-2: #fafaf9;
+  --text: #0b0b0c;
+  --muted: #5a5a57;         /* 6.4:1 mot lys bakgrunn */
+  --line: rgba(0, 0, 0, 0.09);
+  --line-strong: rgba(0, 0, 0, 0.16);
+  --accent: #c81818;        /* dypere rød for kontrast på lyst (5.8:1 mot hvitt) */
+  --accent-rgb: 200, 24, 24;
+  --accent-ink: #ffffff;
+  --btn-bg: #0b0b0c;
+  --btn-fg: #f5f5f4;
+  --placeholder: #74746f;
+  --danger: #b3261e;
+  --glow: 0, 0, 0;
+  color-scheme: light;
+  background: var(--bg);
+  color: var(--text);
+}
+.section--light + .section,
+.section + .section--light { border-top-color: transparent; }
+.section--light ::selection { background: var(--text); color: var(--bg); }

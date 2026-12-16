@@ -12,14 +12,14 @@ export const esc = (s = '') =>
 const nl2br = (s = '') => esc(s).replace(/\r?\n/g, '<br>');
 
 const C = {
-  bg: '#EFEBE3',
+  bg: '#EDEDEB',
   card: '#FFFFFF',
   dark: '#0B0B0C',
-  text: '#1A1917',
-  muted: '#6B675F',
-  line: '#E4DFD5',
-  accent: '#9A7B3F', // mørkere champagne for kontrast på lys bakgrunn
-  accentLight: '#C9A86A',
+  text: '#111111',
+  muted: '#5A5A57',
+  line: '#E5E5E2',
+  accent: '#C81818', // dyp rød for kontrast på lys bakgrunn
+  accentLight: '#FF3D3D',
 };
 const serif = "Georgia, 'Times New Roman', serif";
 const sans = "-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif";
@@ -40,7 +40,7 @@ function layout({ preheader, title, body }) {
 <tr><td align="center" style="padding:32px 16px;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;">
     <tr><td style="background:${C.dark};border-radius:14px 14px 0 0;padding:28px 36px;">
-      <a href="${SITE}" style="text-decoration:none;"><img src="${SITE}/logo-email.png" width="168" height="49" alt="Lie Nettutvikler" style="display:block;border:0;width:168px;height:auto;color:#F4F1EA;font-family:${serif};font-size:22px;"></a>
+      <a href="${SITE}" style="text-decoration:none;"><img src="${SITE}/logo-email.png" width="168" height="49" alt="Lie Nettutvikler" style="display:block;border:0;width:168px;height:auto;color:#F5F5F4;font-family:${serif};font-size:22px;"></a>
     </td></tr>
     <tr><td style="background:${C.card};padding:40px 36px 36px;border-radius:0 0 14px 14px;font-family:${sans};font-size:16px;line-height:1.6;color:${C.text};">
       ${body}
@@ -132,7 +132,7 @@ export function ownerEmail(d) {
     rows(contact.map(([k, v]) => [k, v])),
     isStart ? h2('Om bedriften') + rows(company) : '',
     h2(isStart ? 'Beskrivelse' : 'Melding'),
-    `<div style="padding:16px 18px;background:#F7F5F0;border-radius:10px;font-size:15px;">${nl2br(isStart ? d.description : d.message)}</div>`,
+    `<div style="padding:16px 18px;background:#F4F4F2;border-radius:10px;font-size:15px;">${nl2br(isStart ? d.description : d.message)}</div>`,
     `<p style="margin:28px 0 0;font-size:13px;color:${C.muted};">Sendt ${esc(d.receivedAt)} fra ${isStart ? 'prosjektplanleggeren (/start)' : 'kontaktskjemaet (/kontakt)'}.</p>`,
   ].join('');
 
@@ -175,7 +175,7 @@ export function customerEmail(d) {
       ) +
       p('Estimatet er veiledende. Du får fast pris i tilbudet før noe starter.', `margin-top:12px;color:${C.muted};font-size:13px;`)
     : h2('Meldingen din') +
-      `<div style="padding:16px 18px;background:#F7F5F0;border-radius:10px;font-size:15px;color:${C.text};">${nl2br(d.message)}</div>`;
+      `<div style="padding:16px 18px;background:#F4F4F2;border-radius:10px;font-size:15px;color:${C.text};">${nl2br(d.message)}</div>`;
 
   const body = [
     h1(`Takk, ${esc(first)}.`),
@@ -188,7 +188,7 @@ export function customerEmail(d) {
     h2('Hva skjer nå?'),
     steps(),
     `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:28px;"><tr><td style="background:${C.dark};border-radius:999px;">
-      <a href="${SITE}/arbeid" style="display:inline-block;padding:13px 26px;font-family:${sans};font-size:14px;font-weight:600;color:#F4F1EA;text-decoration:none;">Se tidligere arbeid</a>
+      <a href="${SITE}/arbeid" style="display:inline-block;padding:13px 26px;font-family:${sans};font-size:14px;font-weight:600;color:#F5F5F4;text-decoration:none;">Se tidligere arbeid</a>
     </td></tr></table>`,
     p(
       `Haster det, eller vil du legge til noe? Svar på denne e-posten eller ring meg på <a href="${PHONE_HREF}" style="color:${C.accent};">${PHONE}</a>.`,

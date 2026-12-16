@@ -43,7 +43,7 @@ const schema = {
   </PageHero>
 
   {services.map((s, i) => (
-    <section class="section svc" id={s.id} aria-labelledby={`${s.id}-t`}>
+    <section class:list={["section", "svc", { "section--light": i % 2 === 1 }]} id={s.id} aria-labelledby={`${s.id}-t`}>
       <div class="container svc-grid">
         <div class="svc-head" data-reveal>
           <span class="num xs">0{i + 1}</span>
