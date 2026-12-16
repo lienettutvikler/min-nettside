@@ -1,16 +1,26 @@
 ---
-// Ordmerke: «Lie» i serif + «Nettutvikler» i sans. Lenker alltid til forsiden.
+// Logo (mørk versjon, til mørke flater). Kilde: src/assets/brand/logo-original.png,
+// generert med scripts/make-logo.mjs. Lenker alltid til forsiden.
+import { Image } from 'astro:assets';
+import logoDark from '../assets/brand/logo-dark.png';
 interface Props { class?: string }
 const { class: cls = '' } = Astro.props;
 ---
 <a href="/" class:list={["logo", cls]}>
-  <span class="logo-lie">Lie</span><span class="logo-dot" aria-hidden="true"></span><span class="visually-hidden">&#32;</span><span class="logo-sub">Nettutvikler</span>
+  <Image
+    src={logoDark}
+    alt="Lie Nettutvikler"
+    widths={[140, 280, 420]}
+    sizes="(min-width: 900px) 131px, 114px"
+    format="webp"
+    loading="eager"
+    decoding="async"
+  />
 </a>
 
 <style>
-  .logo { display: inline-flex; align-items: baseline; gap: 0.1rem; line-height: 1; white-space: nowrap; }
-  .logo-lie { font-family: var(--serif); font-size: 1.85rem; letter-spacing: -0.01em; color: var(--text); }
-  .logo-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); margin: 0 0.5rem 0 0.12rem; transform: translateY(-1px); }
-  .logo-sub { font-size: 0.875rem; font-weight: 500; letter-spacing: 0.02em; color: var(--muted); transition: color 250ms var(--ease); }
-  .logo:hover .logo-sub { color: var(--text); }
+  .logo { display: inline-flex; align-items: center; line-height: 0; }
+  .logo :global(img) { display: block; height: 40px; width: auto; transition: opacity 250ms var(--ease); }
+  @media (min-width: 900px) { .logo :global(img) { height: 46px; } }
+  .logo:hover :global(img) { opacity: 0.85; }
 </style>

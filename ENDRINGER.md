@@ -61,7 +61,8 @@ De gamle filene (skjermbilder med lokale Windows-stier og andre selskapers navn,
 
 - Mørk, varm palett (`--bg #0B0B0C`, `--text #F4F1EA`, `--accent #C9A86A`) som CSS-variabler i `src/styles/global.css`. Gamle farger (#C0392B, #1A1A2E) er fjernet overalt.
 - Kontrast: `--muted` gir 7,4:1 og `--accent` gir 8,9:1 mot bakgrunnen (WCAG AA krever 4,5:1).
-- Nytt ordmerke **«Lie. Nettutvikler»** og monogram **«L.»** som SVG. Favicon-sett, apple-touch-icon og manifest er laget med `npm run brand`. `logo.svg.svg` finnes ikke lenger, og logoen lenker alltid til `/`.
+- Logoen er din egen (`src/assets/brand/logo-original.png`). `npm run brand` lager en mørk versjon (svart blir hvitt, rødt beholdes) til header og bunntekst, en lys versjon med originalfarger, favicon, app-ikoner, e-postlogo og logoen i OG-bildene. Logoen lenker alltid til `/`.
+- Logoen er et bilde (PNG). Har du en vektorversjon (SVG/AI/PDF), blir den skarpere: legg den inn, så bytter vi.
 - Alle emojier er byttet med tynne linje-ikoner (Lucide, stroke 1,5).
 - Rolige inn-animasjoner (600 ms, `cubic-bezier(.2,.7,.2,1)`) som slås av ved `prefers-reduced-motion`.
 

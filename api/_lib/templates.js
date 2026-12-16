@@ -40,7 +40,7 @@ function layout({ preheader, title, body }) {
 <tr><td align="center" style="padding:32px 16px;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;">
     <tr><td style="background:${C.dark};border-radius:14px 14px 0 0;padding:28px 36px;">
-      <a href="${SITE}" style="text-decoration:none;"><img src="${SITE}/logo-email.png" width="168" height="49" alt="Lie Nettutvikler" style="display:block;border:0;width:168px;height:auto;color:#F5F5F4;font-family:${serif};font-size:22px;"></a>
+      <a href="${SITE}" style="text-decoration:none;"><img src="${SITE}/logo-email.png" width="168" height="60" alt="Lie Nettutvikler" style="display:block;border:0;width:168px;height:auto;color:#F5F5F4;font-family:${serif};font-size:22px;"></a>
     </td></tr>
     <tr><td style="background:${C.card};padding:40px 36px 36px;border-radius:0 0 14px 14px;font-family:${sans};font-size:16px;line-height:1.6;color:${C.text};">
       ${body}

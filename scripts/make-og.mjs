@@ -18,7 +18,7 @@ const pages = [
 ];
 
 const font = (f) => `data:font/woff2;base64,${fs.readFileSync(path.join('public/fonts', f)).toString('base64')}`;
-const logo = fs.readFileSync('public/logo.svg', 'utf8').replace(/width="\d+" height="52"/, 'height="44"');
+const logo = '<img src="data:image/png;base64,' + fs.readFileSync('public/logo-dark.png').toString('base64') + '" style="height:60px;width:auto" alt="">';
 
 const html = (p) => `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:IS;src:url(${font('instrument-serif-400.woff2')})}
