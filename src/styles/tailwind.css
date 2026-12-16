@@ -1,0 +1,11 @@
+/*
+  Tailwind v4 for shadcn-komponenter i src/components/ui.
+  - Uten preflight (Tailwinds CSS-reset), så designsystemet i global.css ikke overskrives.
+  - Lagt i egne @layer, så globale stiler alltid vinner ved konflikt.
+  - Skanner bare src/components/ui, så klassenavn som «container» andre steder ikke
+    blir tolket som Tailwind-klasser.
+*/
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme) source(none);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@source '../components/ui';

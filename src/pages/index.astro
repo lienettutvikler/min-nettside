@@ -12,6 +12,7 @@ import { cases } from '../data/cases';
 import { services } from '../data/services';
 import { Picture } from 'astro:assets';
 import portrait from '../assets/emilian-lie.jpg';
+import ScrollGradientReveal from '@/components/ui/scroll-gradient-reveal';
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -188,6 +189,35 @@ const faqSchema = {
       <Faq items={faq} />
     </div>
   </section>
+
+  <ScrollGradientReveal
+    client:visible
+    label="Fra første samtale til ferdig nettside"
+    beforeColor="#f4f4f2"
+    gradient={['#f7dcd9', '#ff8a80', '#ff3d3d', '#7a0d0d']}
+    afterColor="#0b0b0c"
+    scrollLength={2.5}
+    waveHeight={0.55}
+    waveWidth={0.28}
+    softness={0.4}
+    grain={5}
+    smoothness={0.12}
+    beforeText="Fra første samtale"
+    beforeText2="til ferdig nettside."
+    beforeTextColor="#0b0b0c"
+    beforeTextColor2="rgba(11, 11, 12, 0.45)"
+    afterText="Klar når du er."
+    afterText2="La oss ta en prat."
+    afterTextColor="#f5f5f4"
+    afterTextColor2="rgba(245, 245, 244, 0.55)"
+    fontSize={84}
+    tabletFontSize={64}
+    phoneFontSize={44}
+    fontWeight={400}
+    fontFamily="var(--serif)"
+    letterSpacing="-0.02em"
+    lineHeight={1.02}
+  />
 
   <CtaBand />
 </Base>

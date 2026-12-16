@@ -191,3 +191,14 @@ Jeg har ikke tilgang til en Resend-konto. Derfor er e-postene testet i tørrkjø
 ```powershell
 $env:RESEND_API_KEY="re_..."; $env:TEST_TO="din.private@epost.no"; node scripts/test-api.mjs --live
 ```
+
+## React-komponenter (shadcn-struktur)
+
+Prosjektet støtter nå React-komponenter i shadcn-stil, ved siden av Astro:
+
+- **`src/components/ui/`** er standardmappen for shadcn-komponenter. Importer dem med `@/components/ui/...`. Aliaset `@` peker til `src/` (se `tsconfig.json`).
+- **Tailwind v4** lastes fra `src/styles/tailwind.css`, **uten** preflight (CSS-reset) og bare for filer i `src/components/ui`. Dermed kan det ikke endre designsystemet i `global.css`.
+- **`components.json`** gjør at `npx shadcn@latest add <komponent>` legger nye komponenter på riktig sted. Ikke kjør `shadcn init`: den skriver om CSS-filene.
+- React-komponenter brukes som «øyer» i `.astro`-filer, for eksempel `<Komponent client:visible />`. JavaScript lastes bare der en øy er brukt.
+
+**I bruk nå:** `ScrollGradientReveal` (Cycloto) på forsiden, mellom FAQ og den avsluttende oppfordringen. Farger og tekst stilles inn i `src/pages/index.astro`.
