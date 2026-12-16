@@ -21,17 +21,16 @@ const font = (f) => `data:font/woff2;base64,${fs.readFileSync(path.join('public/
 const logo = '<img src="data:image/png;base64,' + fs.readFileSync('public/logo-dark.png').toString('base64') + '" style="height:60px;width:auto" alt="">';
 
 const html = (p) => `<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:IS;src:url(${font('instrument-serif-400.woff2')})}
-@font-face{font-family:IS;font-style:italic;src:url(${font('instrument-serif-400-italic.woff2')})}
+@font-face{font-family:AR;font-weight:100 900;font-stretch:62% 125%;src:url(${font('archivo-variable.woff2')})}
 @font-face{font-family:G;font-weight:100 900;src:url(${font('geist-variable.woff2')})}
 *{margin:0;box-sizing:border-box}
 body{width:1200px;height:630px;background:#0B0B0C;color:#F5F5F4;font-family:G;position:relative;overflow:hidden;padding:72px 80px;display:flex;flex-direction:column;justify-content:space-between}
-body::before{content:'';position:absolute;top:-320px;right:-200px;width:900px;height:900px;background:radial-gradient(closest-side,rgba(255,61,61,.16),rgba(255,61,61,.04) 55%,transparent)}
+body::before{content:'';position:absolute;top:-320px;right:-200px;width:900px;height:900px;background:radial-gradient(closest-side,rgba(240,42,36,.16),rgba(240,42,36,.04) 55%,transparent)}
 .top,.bottom{position:relative;display:flex;justify-content:space-between;align-items:center}
-.eyebrow{display:flex;align-items:center;gap:16px;font-size:22px;color:#A3A3A1}
-.eyebrow::before{content:'';width:40px;height:1px;background:#FF3D3D}
-h1{position:relative;font-family:IS;font-weight:400;font-size:76px;line-height:1.02;letter-spacing:-.02em;max-width:980px}
-h1 em{color:#FF3D3D}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:17px;font-weight:550;letter-spacing:.14em;text-transform:uppercase;color:#A3A3A1}
+.eyebrow::before{content:'';width:10px;height:10px;background:#F02A24}
+h1{position:relative;font-family:AR;font-weight:700;font-stretch:112%;font-size:64px;line-height:1;letter-spacing:-.035em;max-width:1000px}
+h1 em{font-style:normal;color:#F02A24}
 .sub{display:block;font-family:G;font-size:26px;letter-spacing:0;color:#A3A3A1;margin-top:26px;line-height:1.3}
 .url{font-size:22px;color:#A3A3A1}
 .line{position:absolute;left:80px;right:80px;bottom:150px;height:1px;background:rgba(255,255,255,.08)}

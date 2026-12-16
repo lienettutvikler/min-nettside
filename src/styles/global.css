@@ -1,20 +1,14 @@
 /* ==========================================================
    Lie Nettutvikler – designsystem
-   Mørkt, varmt og redaksjonelt. Aksentfargen brukes sparsomt.
+   Mørkt, stramt og teknisk – i samme familie som logoen. Aksentfargen brukes sparsomt.
    ========================================================== */
 
 @font-face {
-  font-family: 'Instrument Serif';
-  src: url('/fonts/instrument-serif-400.woff2') format('woff2');
-  font-weight: 400;
+  font-family: 'Archivo';
+  src: url('/fonts/archivo-variable.woff2') format('woff2');
+  font-weight: 500 800;
+  font-stretch: 62% 125%;
   font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Instrument Serif';
-  src: url('/fonts/instrument-serif-400-italic.woff2') format('woff2');
-  font-weight: 400;
-  font-style: italic;
   font-display: swap;
 }
 @font-face {
@@ -34,8 +28,8 @@
   --muted: #a3a3a1;         /* grå, 7.8:1 mot --bg */
   --line: rgba(255, 255, 255, 0.08);
   --line-strong: rgba(255, 255, 255, 0.16);
-  --accent: #ff3d3d;        /* neonrød signalfarge, 5.6:1 mot --bg */
-  --accent-rgb: 255, 61, 61;
+  --accent: #f02a24;        /* logorød, 4.7:1 mot --bg */
+  --accent-rgb: 240, 42, 36;
   --accent-ink: #0b0b0c;    /* tekst på rød flate */
   --btn-bg: var(--text);    /* primærknapp: hvit */
   --btn-fg: var(--bg);
@@ -45,12 +39,14 @@
   --glow: 255, 255, 255;    /* mykt lys bak overskrifter */
 
   /* Typografi */
-  --serif: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --display: 'Archivo', 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
+  --display-w: 700;         /* tung, som «LIE» i logoen */
+  --display-wd: 112%;       /* litt bred, som logoen */
   --sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --fs-display: clamp(3.5rem, 2.1rem + 5.6vw, 6rem);
-  --fs-h1: clamp(3rem, 2rem + 4vw, 5rem);
-  --fs-h2: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
-  --fs-h3: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  --fs-display: clamp(2.6rem, 1.55rem + 4.6vw, 5.25rem);
+  --fs-h1: clamp(2.4rem, 1.6rem + 3.4vw, 4.25rem);
+  --fs-h2: clamp(1.9rem, 1.35rem + 2.3vw, 3.25rem);
+  --fs-h3: clamp(1.2rem, 1.08rem + 0.5vw, 1.5rem);
   --fs-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
   --fs-body: clamp(1.0625rem, 1.03rem + 0.15vw, 1.125rem);
   --fs-sm: 0.9375rem;
@@ -130,17 +126,17 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
 .h1,
 .h2,
 .h3 {
-  font-family: var(--serif);
-  font-weight: 400;
+  font-family: var(--display); font-weight: var(--display-w); font-stretch: var(--display-wd);
+  font-kerning: normal;
   color: var(--text);
   text-wrap: balance;
 }
-.display { font-size: var(--fs-display); line-height: 0.98; letter-spacing: -0.025em; }
-.h1 { font-size: var(--fs-h1); line-height: 1; letter-spacing: -0.022em; }
-.h2 { font-size: var(--fs-h2); line-height: 1.04; letter-spacing: -0.018em; }
-.h3 { font-size: var(--fs-h3); line-height: 1.15; letter-spacing: -0.01em; }
-.display em { font-style: italic; color: var(--accent); }
-.h1 em, .h2 em, .h3 em { font-style: italic; color: var(--muted); }
+.display { font-size: var(--fs-display); line-height: 0.96; letter-spacing: -0.038em; }
+.h1 { font-size: var(--fs-h1); line-height: 0.98; letter-spacing: -0.035em; }
+.h2 { font-size: var(--fs-h2); line-height: 1.02; letter-spacing: -0.03em; }
+.h3 { font-size: var(--fs-h3); line-height: 1.2; letter-spacing: -0.015em; font-weight: 650; }
+.display em { font-style: normal; color: var(--accent); }
+.h1 em, .h2 em, .h3 em { font-style: normal; color: var(--muted); }
 .page-hero .h1 em { color: var(--accent); }
 
 .lead { font-size: var(--fs-lead); line-height: 1.55; color: var(--muted); max-width: 52ch; text-wrap: pretty; }
@@ -149,7 +145,7 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
 .xs { font-size: var(--fs-xs); }
 .prose { max-width: 65ch; }
 .prose p + p { margin-top: 1.1em; }
-.prose h2 { font-family: var(--serif); font-weight: 400; font-size: var(--fs-h3); line-height: 1.2; margin: 2.2em 0 0.6em; }
+.prose h2 { font-family: var(--display); font-weight: var(--display-w); font-stretch: var(--display-wd); letter-spacing: -0.02em; font-size: var(--fs-h3); line-height: 1.2; margin: 2.2em 0 0.6em; }
 .prose ul { padding-left: 1.2em; margin-top: 0.8em; }
 .prose li + li { margin-top: 0.35em; }
 .prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
@@ -159,16 +155,20 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-  font-size: var(--fs-xs);
+  gap: 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 550;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--muted);
   margin-bottom: 1.5rem;
 }
 .eyebrow::before {
   content: '';
-  width: 1.75rem;
-  height: 1px;
-  background: var(--line-strong);
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  background: var(--accent);
 }
 
 /* ---------- Layout ---------- */

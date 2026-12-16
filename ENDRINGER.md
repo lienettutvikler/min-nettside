@@ -54,7 +54,12 @@ De gamle filene (skjermbilder med lokale Windows-stier og andre selskapers navn,
 
 - **Astro** (statisk HTML, nesten null JavaScript) i stedet for én stor `index.html` på 5 000 linjer. Felles header og footer, rene URL-er uten `.html` (`cleanUrls` i `vercel.json`), sikkerhetsheadere og lang cache for fonter og bilder.
 - Bilder optimaliseres automatisk til **AVIF/WebP** med riktige `width`/`height` og lazy loading under folden.
-- Fontene er **self-hostet** (Instrument Serif + Geist, woff2, `font-display: swap`, preload).
+- Fontene er **self-hostet** (woff2, `font-display: swap`, preload):
+  - **Archivo** (variabel, vekt 700, bredde 112 %) til overskrifter og priser. Den er valgt fordi den er bred og tung som «LIE» i logoen, så logo og overskrifter blir én familie. Testet mot Instrument Serif, Bricolage Grotesque, Space Grotesk og Inter Tight.
+  - Archivo-filen er slanket fra 90 til 28 KB: bredden er låst til 112 %, vekten er begrenset til 500–800, og bare latinske tegn med æøå er med. Lisens: SIL OFL (`public/fonts/archivo-OFL.txt`).
+  - **Geist** til brødtekst.
+  - Etiketter over overskrifter: store bokstaver, 0,14em sperring og en rød firkant som tar opp de firkantede punktene i logoen.
+- Rødfargen er hentet fra logoen: **#F02A24** på mørk bakgrunn (4,7:1), **#C81818** på lyse paneler. Rødt brukes som signal: hovedoverskrift, logo, hover og «Mest valgt».
 - Ingen eksterne skript. **fangst-skriptet og Web3Forms er fjernet.** Cookie-banneret er også fjernet, fordi siden ikke setter noen cookies.
 
 ### Designsystem

@@ -19,9 +19,9 @@ const C = {
   muted: '#5A5A57',
   line: '#E5E5E2',
   accent: '#C81818', // dyp rød for kontrast på lys bakgrunn
-  accentLight: '#FF3D3D',
+  accentLight: '#F02A24',
 };
-const serif = "Georgia, 'Times New Roman', serif";
+const serif = "'Arial Black', 'Helvetica Neue', Arial, sans-serif"; // tung overskrift, nærmest Archivo i e-postklienter
 const sans = "-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif";
 
 function layout({ preheader, title, body }) {
@@ -56,7 +56,7 @@ function layout({ preheader, title, body }) {
 </html>`;
 }
 
-const h1 = (t) => `<h1 style="margin:0 0 16px;font-family:${serif};font-weight:400;font-size:30px;line-height:1.2;color:${C.text};">${t}</h1>`;
+const h1 = (t) => `<h1 style="margin:0 0 16px;font-family:${serif};font-weight:800;font-size:26px;line-height:1.15;letter-spacing:-0.02em;color:${C.text};">${t}</h1>`;
 const h2 = (t) => `<h2 style="margin:32px 0 12px;font-family:${sans};font-weight:600;font-size:13px;letter-spacing:.02em;color:${C.muted};">${t}</h2>`;
 const p = (t, extra = '') => `<p style="margin:0 0 14px;${extra}">${t}</p>`;
 
@@ -70,7 +70,7 @@ function rows(list, totalLabel, totalValue) {
     )
     .join('');
   const total = totalLabel
-    ? `<tr><td style="padding:16px 0 0;font-size:15px;">${esc(totalLabel)}</td><td style="padding:16px 0 0;text-align:right;font-family:${serif};font-size:24px;color:${C.accent};">${esc(totalValue)}</td></tr>`
+    ? `<tr><td style="padding:16px 0 0;font-size:15px;">${esc(totalLabel)}</td><td style="padding:16px 0 0;text-align:right;font-family:${serif};font-weight:800;font-size:22px;color:${C.accent};">${esc(totalValue)}</td></tr>`
     : '';
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${r}${total}</table>`;
 }
@@ -194,7 +194,7 @@ export function customerEmail(d) {
       `Haster det, eller vil du legge til noe? Svar på denne e-posten eller ring meg på <a href="${PHONE_HREF}" style="color:${C.accent};">${PHONE}</a>.`,
       'margin-top:28px;',
     ),
-    p(`Vennlig hilsen<br><span style="font-family:${serif};font-size:20px;">Emilian Lie</span><br><span style="color:${C.muted};font-size:14px;">Lie Nettutvikler</span>`, 'margin-top:24px;margin-bottom:0;'),
+    p(`Vennlig hilsen<br><span style="font-family:${serif};font-weight:800;font-size:17px;">Emilian Lie</span><br><span style="color:${C.muted};font-size:14px;">Lie Nettutvikler</span>`, 'margin-top:24px;margin-bottom:0;'),
   ].join('');
 
   const text = [

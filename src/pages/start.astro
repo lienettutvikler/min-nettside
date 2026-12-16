@@ -240,7 +240,7 @@ const config = { packages, addons, care };
 
   .wizard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.5rem, 1rem + 2.5vw, 3rem); }
   .step { border: 0; margin: 0; padding: 0; min-width: 0; }
-  .step-title { font-family: var(--serif); font-size: var(--fs-h3); line-height: 1.15; padding: 0; outline: none; }
+  .step-title { font-family: var(--display); font-weight: var(--display-w); font-stretch: var(--display-wd); font-size: var(--fs-h3); line-height: 1.15; padding: 0; outline: none; }
   .step-sub { margin-top: 0.5rem; margin-bottom: 2rem; font-size: var(--fs-sm); }
   @media (prefers-reduced-motion: no-preference) { .step:not([hidden]) { animation: step-in 500ms var(--ease) both; } }
   @keyframes step-in { from { opacity: 0; transform: translateY(8px); } }
@@ -254,7 +254,7 @@ const config = { packages, addons, care };
   .opt-body { display: grid; gap: 0.3rem; flex: 1; }
   .opt-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
   .opt-name { font-weight: 500; }
-  .opt-price { font-family: var(--serif); font-size: 1.75rem; line-height: 1.15; margin-top: 0.25rem; }
+  .opt-price { font-family: var(--display); font-weight: var(--display-w); font-stretch: var(--display-wd); font-size: 1.75rem; line-height: 1.15; margin-top: 0.25rem; }
   .from { font-family: var(--sans); font-size: var(--fs-xs); color: var(--muted); }
   .opt-lead { margin-top: 0.4rem; }
   .radio-dot { width: 1.25rem; height: 1.25rem; border-radius: 50%; border: 1px solid var(--line-strong); flex-shrink: 0; margin-top: 0.15rem; display: grid; place-items: center; transition: border-color 200ms var(--ease); }
@@ -298,7 +298,7 @@ const config = { packages, addons, care };
   .summary :global(.sum-row dt) { color: var(--muted); }
   .summary :global(.sum-row dd) { margin: 0; text-align: right; }
   .summary :global(.sum-total) { border-bottom: 0; padding-top: 1rem; font-size: 1rem; }
-  .summary :global(.sum-total dd) { font-family: var(--serif); font-size: 1.6rem; color: var(--accent); }
+  .summary :global(.sum-total dd) { font-family: var(--display); font-weight: var(--display-w); font-stretch: var(--display-wd); font-size: 1.6rem; color: var(--accent); }
   .consent { margin-top: 1.75rem; }
   [data-form-error] { margin-top: 1.25rem; }
 
@@ -312,7 +312,7 @@ const config = { packages, addons, care };
   /* Prisboks: sticky på desktop, fast bunnlinje på mobil */
   .price-box { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: rgba(20, 20, 22, 0.94); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid var(--line-strong); }
   .pb-inner { padding: 0.85rem var(--gutter) calc(0.85rem + env(safe-area-inset-bottom)); display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
-  .pb-price { font-family: var(--serif); font-size: 1.6rem; line-height: 1.1; white-space: nowrap; }
+  .pb-price { font-family: var(--display); font-weight: var(--display-w); font-stretch: var(--display-wd); font-size: 1.6rem; line-height: 1.1; white-space: nowrap; }
   .pb-vat { font-family: var(--sans); font-size: var(--fs-xs); color: var(--muted); }
   .pb-lines, .pb-note, .pb-care { display: none; }
   @media (min-width: 1000px) {
