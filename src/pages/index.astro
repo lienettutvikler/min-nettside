@@ -13,6 +13,7 @@ import { services } from '../data/services';
 import { Picture } from 'astro:assets';
 import portrait from '../assets/emilian-lie.jpg';
 import ScrollGradientReveal from '@/components/ui/scroll-gradient-reveal';
+import SnowOverlay from '../components/SnowOverlay';
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -28,6 +29,7 @@ const faqSchema = {
 >
   <!-- Hero -->
   <section class="hero" aria-labelledby="hero-title">
+    {site.snow && <SnowOverlay client:afterload />}
     <div class="container hero-grid">
     <div class="hero-inner">
       <p class="eyebrow hero-in" style="--d:0">Webdesign og utvikling · {site.place}</p>
@@ -231,7 +233,7 @@ const faqSchema = {
     isolation: isolate;
     overflow: hidden;
   }
-  .hero-grid { display: grid; gap: 4rem; align-items: end; }
+  .hero-grid { position: relative; z-index: 1; display: grid; gap: 4rem; align-items: end; }
   .hero-portrait { display: none; }
   @media (min-width: 1100px) {
     .hero-grid { grid-template-columns: 1fr 320px; gap: 5rem; }

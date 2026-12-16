@@ -10,6 +10,13 @@ export default defineConfig({
   compressHTML: true,
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   integrations: [
+    {
+      name: 'client-afterload',
+      hooks: {
+        'astro:config:setup': ({ addClientDirective }) =>
+          addClientDirective({ name: 'afterload', entrypoint: './src/directives/afterload.js' }),
+      },
+    },
     // React brukes bare til interaktive «øyer» (shadcn-komponenter i src/components/ui)
     react(),
     sitemap({

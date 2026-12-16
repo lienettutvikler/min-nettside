@@ -15,6 +15,8 @@ export const site = {
   responseTime: 'Svar innen 24 timer på hverdager',
   orgnr: '[ORG.NR – fylles inn]',
   year: 2026,
+  /** Sesongsnø i hero på forsiden. Sett til false når vinteren er over. */
+  snow: true,
 };
 
 export const nav = [

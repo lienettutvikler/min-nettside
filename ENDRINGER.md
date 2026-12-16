@@ -202,3 +202,5 @@ Prosjektet støtter nå React-komponenter i shadcn-stil, ved siden av Astro:
 - React-komponenter brukes som «øyer» i `.astro`-filer, for eksempel `<Komponent client:visible />`. JavaScript lastes bare der en øy er brukt.
 
 **I bruk nå:** `ScrollGradientReveal` (Cycloto) på forsiden, mellom FAQ og den avsluttende oppfordringen. Farger og tekst stilles inn i `src/pages/index.astro`.
+
+**Sesongsnø:** `SnowKenBurns` (`src/components/ui/snow-effect-hero-section.tsx`) er lagt inn, men bare snølaget brukes, via `src/components/SnowOverlay.tsx`, i hero på forsiden. Snøen lastes med `client:afterload`, først etter at siden er ferdig lastet, så den ikke påvirker hastigheten. Den vises ikke for besøkende som har slått på «redusert bevegelse». **Slå av når vinteren er over:** sett `snow: false` i `src/data/site.ts`.
