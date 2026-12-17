@@ -12,6 +12,10 @@ import { cases } from '../data/cases';
 import { services } from '../data/services';
 import ScrollGradientReveal from '@/components/ui/scroll-gradient-reveal';
 import SnowOverlay from '../components/SnowOverlay';
+import IndustryShowcase from '../components/IndustryShowcase';
+
+// Teknikk og standarder som faktisk brukes på denne siden
+const stack = ['Astro', 'React', 'TypeScript', 'Tailwind CSS', 'Universell utforming (WCAG AA)', 'Lighthouse 100', 'Selvhostede fonter', 'Ingen sporingscookies', 'Mobil først', 'Teknisk SEO'];
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -36,7 +40,7 @@ const faqSchema = {
       <div class="hero-foot">
         <div class="hero-copy">
           <p class="lead hero-in" style="--d:2">
-            Jeg designer og bygger nettsider for norske bedrifter. Du snakker direkte med meg, fra første samtale til lansering.
+            Jeg heter Emilian, er 17 år og har nettopp startet Lie Nettutvikler. Jeg designer og bygger nettsider for norske bedrifter, og du snakker direkte med meg fra første samtale til lansering.
           </p>
           <div class="hero-actions hero-in" style="--d:3">
             <a href="/start" class="btn btn-primary">Start prosjekt <Icon name="arrow-right" /></a>
@@ -49,6 +53,17 @@ const faqSchema = {
           <li><Icon name="clock" /><span><strong>Svar innen 24 timer</strong><span>På hverdager.</span></span></li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <!-- Teknikkbånd -->
+  <section class="ticker" aria-label="Teknikk og standarder jeg bygger med">
+    <div class="ticker-viewport">
+      {[0, 1].map((n) => (
+        <ul class="ticker-track" role="list" aria-hidden={n === 1 ? 'true' : undefined}>
+          {stack.map((t) => <li>{t}</li>)}
+        </ul>
+      ))}
     </div>
   </section>
 
@@ -78,6 +93,14 @@ const faqSchema = {
           </a>
         ))}
       </div>
+    </div>
+  </section>
+
+  <!-- Bransjeviser -->
+  <section class="section showcase" aria-label="Eksempler på nettsider for ulike bransjer">
+    <div class="container">
+      <p class="eyebrow">Prøv selv</p>
+      <IndustryShowcase client:visible />
     </div>
   </section>
 
@@ -123,7 +146,7 @@ const faqSchema = {
       <ul class="services" role="list">
         {services.map((s, i) => (
           <li data-reveal style={`--delay:${(i % 3) * 80}ms`}>
-            <a href={`/tjenester#${s.id}`} class="service">
+            <a href={`/tjenester#${s.id}`} class="service" data-spotlight>
               <Icon name={s.icon} class="icon service-icon" />
               <h3 class="service-title">{s.name}</h3>
               <p class="muted small">{s.short}</p>
@@ -254,6 +277,31 @@ const faqSchema = {
   @keyframes hero-in { from { opacity: 0; transform: translateY(16px); } }
   /* H1 animeres ikke: den er LCP-elementet og skal males med en gang */
 
+  /* Teknikkbånd */
+  .ticker {
+    border-block: 1px solid var(--line); padding-block: 1.15rem; overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .ticker-viewport { display: flex; width: max-content; }
+  .ticker-track { display: flex; flex-shrink: 0; margin: 0; padding: 0; }
+  .ticker-track li {
+    display: inline-flex; align-items: center; gap: 2.25rem; padding-right: 2.25rem;
+    font-size: var(--fs-sm); color: var(--muted); white-space: nowrap;
+  }
+  .ticker-track li::after { content: ''; width: 5px; height: 5px; background: var(--accent); opacity: 0.85; }
+  @media (prefers-reduced-motion: no-preference) {
+    .ticker-viewport { animation: ticker 42s linear infinite; }
+    .ticker:hover .ticker-viewport { animation-play-state: paused; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker { -webkit-mask-image: none; mask-image: none; }
+    .ticker-viewport { width: auto; flex-wrap: wrap; justify-content: center; }
+    .ticker-track[aria-hidden] { display: none; }
+    .ticker-track { flex-wrap: wrap; justify-content: center; row-gap: 0.5rem; }
+  }
+  @keyframes ticker { to { transform: translateX(-50%); } }
+
   /* Arbeid */
   .work-list { display: grid; gap: clamp(3.5rem, 3rem + 3vw, 6rem); }
   .work-card { display: grid; gap: 2rem; align-items: center; }
@@ -267,6 +315,8 @@ const faqSchema = {
   .work-meta .num { color: var(--muted); }
   .work-summary { margin: 0.75rem 0 1.25rem; max-width: 40ch; }
   .work-card:hover .link-arrow { color: var(--accent); border-color: var(--accent); }
+
+  .showcase { padding-top: 0; }
 
   /* Hvorfor */
   .vs { border-top: 1px solid var(--line-strong); }

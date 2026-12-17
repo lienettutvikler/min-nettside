@@ -7,7 +7,7 @@ const H = headingLevel;
 ---
 <div class:list={['packages', { compact }]}>
   {packages.map((p, i) => (
-    <article class:list={['pkg', { featured: p.featured }]} data-reveal style={`--delay:${i * 90}ms`} aria-labelledby={`pkg-${p.id}`}>
+    <article class:list={['pkg', { featured: p.featured }]} data-reveal data-spotlight style={`--delay:${i * 90}ms`} aria-labelledby={`pkg-${p.id}`}>
       <div class="pkg-top">
         <H id={`pkg-${p.id}`} class="pkg-name">{p.name}</H>
         {p.featured && <span class="pill pill--accent">Mest valgt</span>}

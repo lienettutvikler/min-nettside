@@ -90,6 +90,17 @@ const analytics = process.env.VERCEL === '1';
     <Footer />
 
     <script>
+      // Lys som følger pekeren på kort (bare med mus, og bare når bevegelse er ok)
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.addEventListener('pointermove', (e) => {
+          const el = (e.target as Element | null)?.closest<HTMLElement>('[data-spotlight]');
+          if (!el) return;
+          const r = el.getBoundingClientRect();
+          el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+          el.style.setProperty('--my', `${e.clientY - r.top}px`);
+        }, { passive: true });
+      }
+
       // Rolige inn-animasjoner ved scroll
       const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
       if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {

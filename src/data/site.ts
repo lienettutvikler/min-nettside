@@ -42,6 +42,10 @@ export const faq = [
     a: `Pakkene starter på ${kr(packages[0].price)} for en landingsside, ${kr(packages[1].price)} for en nettside med opptil 5 sider og ${kr(packages[2].price)} for Premium. Alle priser er eks. mva. Du får fast pris før jeg begynner, så du vet hva du betaler.`,
   },
   {
+    q: 'Du er 17 år. Kan jeg stole på at jobben blir gjort?',
+    a: 'Ja. Jeg er ny som bedrift, men alt avtales skriftlig: fast pris, hva som er med og når siden leveres. Du følger arbeidet på en egen testlenke underveis, og du betaler bare halvparten før jeg starter. Resten betaler du ved lansering. Som nyoppstartet er hver kunde viktig for meg, og prosjektet ditt får full oppmerksomhet.',
+  },
+  {
     q: 'Hvor lang tid tar det?',
     a: 'Start leveres på ca. 1 uke, Bedrift på 1–2 uker og Premium på 2–3 uker. Tiden regnes fra vi har avtalt innhold og du har sendt tekst og bilder.',
   },

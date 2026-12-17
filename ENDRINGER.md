@@ -210,3 +210,11 @@ Prosjektet støtter nå React-komponenter i shadcn-stil, ved siden av Astro:
 **I bruk nå:** `ScrollGradientReveal` (Cycloto) på forsiden, mellom FAQ og den avsluttende oppfordringen. Farger og tekst stilles inn i `src/pages/index.astro`.
 
 **Sesongsnø:** `SnowKenBurns` (`src/components/ui/snow-effect-hero-section.tsx`) er lagt inn, men bare snølaget brukes, via `src/components/SnowOverlay.tsx`, i hero på forsiden. Snøen lastes med `client:afterload`, først etter at siden er ferdig lastet, så den ikke påvirker hastigheten. Den vises ikke for besøkende som har slått på «redusert bevegelse». **Slå av når vinteren er over:** sett `snow: false` i `src/data/site.ts`.
+
+## Desember 2026: detaljer og interaktivitet
+
+- **Bransjeviser** (`src/components/IndustryShowcase.tsx`) på forsiden. Besøkende velger bransje, og en miniatyr-nettside i ekte HTML bytter farger, skrift og innhold. Fargene glir via registrerte CSS-egenskaper (`@property`), miniatyren skalerer med containerbredden (`cqi`), og dokken er en tilgjengelig fanegruppe med piltaster. Den bytter automatisk til noen trykker, og stopper ved redusert bevegelse. Bedriftsnavnene er oppdiktet, og det står på siden. Pakkeforslaget henter pris fra `pricing.js`.
+- **Sideoverganger** mellom sidene med View Transitions (bare CSS, ingen JavaScript). Headeren står stille under overgangen.
+- **Lys som følger pekeren** på tjeneste- og pakkekort (`data-spotlight`). Bare med mus, og ikke ved redusert bevegelse.
+- **Teknikkbånd** under hero med det siden faktisk er bygget med. Pauser ved hover og blir statisk ved redusert bevegelse.
+- **Tekst om alder:** 17 år og nyoppstartet, i hero, på Om og som et nytt spørsmål med svar: «Du er 17 år. Kan jeg stole på at jobben blir gjort?»

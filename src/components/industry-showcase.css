@@ -1,0 +1,189 @@
+/* Bransjeviser. Fargene i miniatyrsiden er registrerte egenskaper (@property),
+   så de glir mykt mellom bransjer i stedet for å hoppe. */
+@property --m-bg { syntax: '<color>'; inherits: true; initial-value: #0e1621; }
+@property --m-fg { syntax: '<color>'; inherits: true; initial-value: #e9eef5; }
+@property --m-accent { syntax: '<color>'; inherits: true; initial-value: #f2b705; }
+@property --m-surface { syntax: '<color>'; inherits: true; initial-value: #16212f; }
+
+.isc { display: grid; grid-template-columns: minmax(0, 1fr); }
+.isc > * { min-width: 0; }
+
+/* Overskrift med byttbart ord */
+.isc-title { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.28em; }
+.isc-word-wrap { display: inline-grid; overflow: hidden; padding-block: 0.06em; margin-block: -0.06em; }
+.isc-word { color: var(--muted); animation: isc-word 650ms var(--ease) both; }
+.isc-dot { color: var(--accent); margin-left: -0.28em; }
+@keyframes isc-word {
+  from { opacity: 0; transform: translateY(0.55em); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* Ramme med fane */
+.isc-frame {
+  position: relative;
+  margin-top: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  padding: clamp(2.25rem, 1.6rem + 2vw, 3.25rem) clamp(0.75rem, 0.2rem + 2.4vw, 2.25rem) clamp(0.75rem, 0.4rem + 1.4vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: clamp(20px, 1rem + 1vw, 32px);
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 255, 255, 0.045), transparent 60%),
+    var(--surface);
+}
+.isc-notch {
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-start;
+  color: var(--bg);
+}
+.isc-wing { width: 14px; height: 14px; fill: currentColor; }
+.isc-wing:first-child { margin-right: -1px; }
+.isc-wing:last-child { margin-left: -1px; }
+.isc-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 1.1rem 0.6rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+  font-size: 0.6875rem;
+  font-weight: 550;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.isc-live { width: 7px; height: 7px; background: var(--accent); position: relative; }
+.isc-live::after { content: ''; position: absolute; inset: -4px; border: 1px solid var(--accent); opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .isc-live::after { animation: isc-ping 2.4s var(--ease) infinite; }
+}
+@keyframes isc-ping { 0% { opacity: 0.8; transform: scale(0.6); } 80%, 100% { opacity: 0; transform: scale(1.6); } }
+
+/* Miniatyrsiden skaleres med containerbredden (cqi), som et bilde, men er ekte HTML */
+.isc-stage { container-type: inline-size; max-width: 980px; margin-inline: auto; }
+.mini {
+  --r: 1.1cqi;
+  border-radius: calc(var(--r) * 1.4);
+  overflow: hidden;
+  background: var(--m-bg);
+  color: var(--m-fg);
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  transition: --m-bg 700ms var(--ease), --m-fg 700ms var(--ease), --m-accent 700ms var(--ease), --m-surface 700ms var(--ease);
+  font-family: var(--sans);
+}
+.mini-chrome {
+  display: flex; align-items: center; gap: 0.6cqi;
+  padding: 1.1cqi 1.6cqi;
+  background: color-mix(in srgb, var(--m-surface) 80%, black 20%);
+  border-bottom: 1px solid color-mix(in srgb, var(--m-fg) 8%, transparent);
+}
+.mini-chrome > span { width: 0.9cqi; height: 0.9cqi; border-radius: 50%; background: color-mix(in srgb, var(--m-fg) 22%, transparent); }
+.mini-url {
+  margin-inline: auto; padding: 0.35cqi 3cqi; border-radius: 99px;
+  font-size: 1.05cqi; color: color-mix(in srgb, var(--m-fg) 55%, transparent);
+  background: color-mix(in srgb, var(--m-fg) 7%, transparent);
+}
+.mini-page { padding: 2.2cqi 3.4cqi 3.4cqi; }
+.mini-nav { display: flex; align-items: center; gap: 2cqi; font-size: 1.3cqi; }
+.mini-nav strong { font-weight: 700; letter-spacing: -0.01em; font-size: 1.55cqi; }
+.mini-links { display: flex; gap: 2cqi; margin-left: auto; opacity: 0.7; }
+.mini-links i { font-style: normal; }
+.mini-pill { padding: 0.7cqi 1.6cqi; border-radius: 99px; background: var(--m-accent); color: var(--m-bg); font-weight: 600; }
+
+.mini-hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3cqi; align-items: center; padding: 4cqi 0 3.5cqi; }
+.mini-copy small { display: block; font-size: 1.2cqi; letter-spacing: 0.14em; text-transform: uppercase; color: var(--m-accent); font-weight: 600; }
+.mini-copy h3 { margin: 1.4cqi 0 2.4cqi; font-size: 4.6cqi; line-height: 1; letter-spacing: -0.035em; font-weight: 800; text-wrap: balance; }
+.mini--serif .mini-copy h3 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; font-style: italic; letter-spacing: -0.02em; line-height: 1.05; }
+.mini--soft .mini-copy h3 { font-weight: 650; letter-spacing: -0.03em; }
+.mini-actions { display: flex; gap: 1cqi; font-size: 1.3cqi; }
+.mini-actions b { padding: 1cqi 2.2cqi; border-radius: 99px; background: var(--m-accent); color: var(--m-bg); font-weight: 600; }
+.mini-actions em { padding: 1cqi 2.2cqi; border-radius: 99px; font-style: normal; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--m-fg) 25%, transparent); }
+.mini--bold .mini-pill, .mini--bold .mini-actions b, .mini--bold .mini-actions em { border-radius: 0.4cqi; }
+
+.mini-art {
+  position: relative; aspect-ratio: 16 / 11; border-radius: calc(var(--r) * 1.2); overflow: hidden;
+  background: var(--m-surface);
+  display: grid; place-items: center;
+}
+.mini-orb {
+  position: absolute; width: 70%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--m-accent), transparent 65%);
+  opacity: 0.55; top: -15%; right: -10%; filter: blur(2cqi);
+}
+.mini-orb--2 { width: 55%; top: auto; right: auto; bottom: -20%; left: -10%; opacity: 0.3; }
+.mini-icon { position: relative; width: 26%; height: auto; color: var(--m-fg); stroke-width: 1.25; }
+@media (prefers-reduced-motion: no-preference) {
+  .mini-orb { animation: isc-float 9s ease-in-out infinite alternate; }
+  .mini-orb--2 { animation-duration: 12s; animation-direction: alternate-reverse; }
+}
+@keyframes isc-float { to { transform: translate(-12%, 10%) scale(1.1); } }
+
+.mini-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6cqi; }
+.mini-card {
+  display: grid; gap: 0.9cqi; padding: 2cqi; border-radius: var(--r);
+  background: var(--m-surface); font-size: 1.4cqi;
+}
+.mini-card-dot { width: 2.4cqi; height: 2.4cqi; border-radius: 0.6cqi; background: color-mix(in srgb, var(--m-accent) 30%, transparent); box-shadow: inset 0 0 0 1px var(--m-accent); }
+.mini-card strong { font-weight: 650; margin-top: 0.6cqi; }
+.mini-card i { display: block; height: 0.8cqi; border-radius: 99px; background: color-mix(in srgb, var(--m-fg) 12%, transparent); }
+.mini-card i:last-child { width: 65%; }
+
+/* Inngang ved bytte: hele siden og kortene i trinn */
+@media (prefers-reduced-motion: no-preference) {
+  .mini-page { animation: isc-page 600ms var(--ease) both; }
+  .mini-copy h3 { animation: isc-rise 700ms var(--ease) 60ms both; }
+  .mini-card { animation: isc-rise 600ms var(--ease) both; }
+}
+@keyframes isc-page { from { opacity: 0.2; filter: blur(4px); } to { opacity: 1; filter: none; } }
+@keyframes isc-rise { from { opacity: 0; transform: translateY(1.5cqi); } to { opacity: 1; transform: none; } }
+
+/* Dokk */
+.isc-dock {
+  position: relative;
+  display: flex; gap: 0.5rem; margin-top: clamp(1rem, 0.6rem + 1.4vw, 1.5rem);
+  overflow-x: auto; scrollbar-width: none; padding: 0.25rem; margin-inline: -0.25rem;
+}
+.isc-dock::-webkit-scrollbar { display: none; }
+.isc-chip {
+  position: relative; flex: 0 0 auto;
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  height: 2.75rem; padding: 0 1.1rem;
+  border: 1px solid var(--line); border-radius: 999px; background: transparent;
+  font-size: var(--fs-sm); font-weight: 500; color: var(--muted);
+  cursor: pointer; overflow: hidden;
+  transition: color 250ms var(--ease), background-color 250ms var(--ease), border-color 250ms var(--ease), padding 400ms var(--ease);
+}
+.isc-chip:hover { color: var(--text); border-color: var(--line-strong); }
+.isc-chip.is-on { color: var(--bg); background: var(--text); border-color: var(--text); padding-inline: 1.35rem; }
+.isc-chip-icon { width: 1.05rem; height: 1.05rem; }
+.isc-progress {
+  position: absolute; left: 0; bottom: 0; height: 2px; width: 100%;
+  background: var(--accent); transform-origin: left; transform: scaleX(0);
+  animation: isc-progress linear forwards;
+}
+@keyframes isc-progress { to { transform: scaleX(1); } }
+@media (min-width: 900px) { .isc-dock { justify-content: center; } }
+
+.isc-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 1.75rem; }
+.isc-pkg { font-size: var(--fs-sm); color: var(--text); }
+.isc-pkg strong { font-weight: 600; }
+.isc-note { margin-top: 0.75rem; }
+
+/* Mobil: skjul nav-lenker og to-kolonne-hero i miniatyren, så den holder seg lesbar */
+@container (max-width: 520px) {
+  .mini-links { display: none; }
+  .mini-pill { margin-left: auto; }
+  .mini-hero { grid-template-columns: 1fr; padding: 6cqi 0 5cqi; }
+  .mini-art { display: none; }
+  .mini-copy h3 { font-size: 8.5cqi; }
+  .mini-copy small, .mini-nav, .mini-actions, .mini-card { font-size: 2.6cqi; }
+  .mini-nav strong { font-size: 3cqi; }
+  .mini-url { font-size: 2.2cqi; }
+  .mini-cards { grid-template-columns: 1fr 1fr; }
+  .mini-card:last-child { display: none; }
+}
