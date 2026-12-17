@@ -29,24 +29,26 @@ const faqSchema = {
   <section class="hero" aria-labelledby="hero-title">
     {site.snow && <SnowOverlay client:afterload />}
     <div class="container hero-grid">
-    <div class="hero-inner">
       <p class="eyebrow hero-in" style="--d:0">Webdesign og utvikling · {site.place}</p>
-      <h1 id="hero-title" class="display">
+      <h1 id="hero-title" class="display hero-title">
         Nettsider som får bedriften din til å se like god ut <em>som den er.</em>
       </h1>
-      <p class="lead hero-in" style="--d:2">
-        Jeg designer og bygger nettsider for norske bedrifter. Du snakker direkte med meg, fra første samtale til lansering.
-      </p>
-      <div class="hero-actions hero-in" style="--d:3">
-        <a href="/start" class="btn btn-primary">Start prosjekt <Icon name="arrow-right" /></a>
-        <a href="/arbeid" class="btn btn-secondary">Se arbeid</a>
+      <div class="hero-foot">
+        <div class="hero-copy">
+          <p class="lead hero-in" style="--d:2">
+            Jeg designer og bygger nettsider for norske bedrifter. Du snakker direkte med meg, fra første samtale til lansering.
+          </p>
+          <div class="hero-actions hero-in" style="--d:3">
+            <a href="/start" class="btn btn-primary">Start prosjekt <Icon name="arrow-right" /></a>
+            <a href="/arbeid" class="btn btn-secondary">Se arbeid</a>
+          </div>
+        </div>
+        <ul class="trust hero-in" style="--d:4" role="list">
+          <li><Icon name="tag" /><span><strong>Fast pris</strong><span>Skriftlig, før noe starter.</span></span></li>
+          <li><Icon name="key" /><span><strong>Du eier alt</strong><span>Domene, design, tekst og kode.</span></span></li>
+          <li><Icon name="clock" /><span><strong>Svar innen 24 timer</strong><span>På hverdager.</span></span></li>
+        </ul>
       </div>
-      <ul class="trust hero-in" style="--d:4" role="list">
-        <li><Icon name="tag" /> Fast pris</li>
-        <li><Icon name="key" /> Du eier alt</li>
-        <li><Icon name="clock" /> Svar innen 24 timer</li>
-      </ul>
-    </div>
     </div>
   </section>
 
@@ -180,7 +182,7 @@ const faqSchema = {
     beforeColor="#f4f4f2"
     gradient={['#f6dcd9', '#f7847c', '#f02a24', '#6e0b09']}
     afterColor="#0b0b0c"
-    scrollLength={2.5}
+    scrollLength={1.6}
     waveHeight={0.55}
     waveWidth={0.28}
     softness={0.4}
@@ -229,13 +231,23 @@ const faqSchema = {
     background: radial-gradient(closest-side, rgba(var(--glow), 0.075), rgba(var(--glow), 0.02) 55%, transparent);
     pointer-events: none;
   }
-  .hero-inner { display: grid; justify-items: start; }
-  .hero .display { max-width: 15ch; }
-  .hero .lead { margin-top: 2rem; max-width: 44ch; }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.5rem; }
-  .trust { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; margin: 3.5rem 0 0; padding: 1.5rem 0 0; border-top: 1px solid var(--line); font-size: var(--fs-sm); color: var(--muted); }
-  .trust li { display: inline-flex; align-items: center; gap: 0.6rem; }
-  .trust :global(svg) { width: 1.05rem; height: 1.05rem; color: var(--text); opacity: 0.7; }
+  .hero-title { font-size: clamp(2.6rem, 1.1rem + 6.4vw, 6.4rem); line-height: 0.94; letter-spacing: -0.042em; max-width: 16ch; }
+  .hero-foot {
+    display: grid; gap: 2.75rem;
+    margin-top: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+    padding-top: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+    border-top: 1px solid var(--line);
+  }
+  @media (min-width: 960px) { .hero-foot { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 4rem; align-items: start; } }
+  .hero .lead { max-width: 44ch; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .trust { display: grid; gap: 1.25rem; margin: 0; padding: 0; }
+  @media (min-width: 960px) { .trust { justify-self: end; width: min(100%, 22rem); } }
+  .trust li { display: grid; grid-template-columns: auto 1fr; gap: 0.9rem; align-items: start; }
+  .trust li > span { display: grid; gap: 0.1rem; }
+  .trust strong { font-weight: 550; font-size: var(--fs-sm); color: var(--text); }
+  .trust li > span > span { font-size: var(--fs-sm); color: var(--muted); }
+  .trust :global(svg) { width: 1.1rem; height: 1.1rem; margin-top: 0.2rem; color: var(--text); opacity: 0.7; }
   @media (prefers-reduced-motion: no-preference) {
     .hero-in { animation: hero-in 900ms var(--ease) both; animation-delay: calc(var(--d) * 90ms + 60ms); }
   }
