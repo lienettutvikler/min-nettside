@@ -12,7 +12,7 @@ const pages = [
   { slug: 'arbeid', eyebrow: 'Arbeid', title: 'Nettsider jeg har <em>laget.</em>' },
   { slug: 'arbeid-clean-carz', eyebrow: 'Case · Bilpleie', title: 'Clean Carz: <em>ny nettside med booking.</em>' },
   { slug: 'arbeid-handverker', eyebrow: 'Case · Bygg og anlegg', title: 'Konsept for <em>håndverkere.</em>' },
-  { slug: 'om', eyebrow: 'Om', title: 'Hei, jeg er <em>Emilian.</em><br><span class="sub">Du snakker direkte med den som bygger siden.</span>' },
+  { slug: 'om', eyebrow: 'Om', title: 'Hei, jeg er <em>Emilian.</em><br><span class="sub">Du snakker direkte med meg, hele veien.</span>' },
   { slug: 'kontakt', eyebrow: 'Kontakt', title: 'La oss snakke om <em>nettsiden din.</em><br><span class="sub">921 35 516 · emilian@lienettutvikler.no</span>' },
   { slug: 'start', eyebrow: 'Start prosjekt', title: 'Se estimert pris på <em>to minutter.</em>' },
 ];
