@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { nav, site } from '../data/site';
+import { nav, site, filled } from '../data/site';
 ---
 <footer class="site-footer">
   <div class="container">
@@ -27,7 +27,7 @@ import { nav, site } from '../data/site';
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© {site.year} {site.name} · Org.nr: {site.orgnr}</p>
+      <p>© {site.year} {site.name}{filled(site.orgnr) && ` · Org.nr: ${site.orgnr}`}</p>
       <a href="/personvern">Personvern</a>
     </div>
   </div>

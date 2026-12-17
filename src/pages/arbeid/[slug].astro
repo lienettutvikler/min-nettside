@@ -5,12 +5,12 @@ import Icon from '../../components/Icon.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { Picture } from 'astro:assets';
 import { cases, type Case } from '../../data/cases';
+import { filled } from '../../data/site';
 
 export function getStaticPaths() {
   return cases.map((c, i) => ({ params: { slug: c.slug }, props: { c, next: cases[(i + 1) % cases.length] } }));
 }
 const { c, next } = Astro.props as { c: Case; next: Case };
-const isPlaceholder = (s: string) => s.startsWith('[');
 ---
 <Base
   title={`${c.name}: ${c.kind.toLowerCase()}`}
@@ -59,10 +59,12 @@ const isPlaceholder = (s: string) => s.startsWith('[');
           {c.delivered.map((d) => <li class="pill">{d}</li>)}
         </ul>
       </div>
-      <div class="block" data-reveal>
-        <h2 class="h3"><span class="n">03</span> Resultatet</h2>
-        <p class:list={['result', { placeholder: isPlaceholder(c.result) }]}>{c.result}</p>
-      </div>
+      {filled(c.result) && (
+        <div class="block" data-reveal>
+          <h2 class="h3"><span class="n">03</span> Resultatet</h2>
+          <p class="result">{c.result}</p>
+        </div>
+      )}
     </div>
   </section>
 
@@ -126,7 +128,6 @@ const isPlaceholder = (s: string) => s.startsWith('[');
   .delivered { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.75rem 0 0; grid-column: 2; }
   @media (max-width: 859px) { .delivered { grid-column: auto; } }
   .result { font-size: var(--fs-lead); }
-  .result.placeholder { color: var(--accent); font-family: ui-monospace, monospace; font-size: var(--fs-sm); }
 
   .gallery-title { margin-bottom: 2.5rem; }
   .gallery { display: grid; gap: 2rem 1.5rem; }

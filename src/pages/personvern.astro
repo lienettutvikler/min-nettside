@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site } from '../data/site';
+import { site, filled } from '../data/site';
 ---
 <Base
   title="Personvernerklæring"
@@ -16,7 +16,7 @@ import { site } from '../data/site';
 
       <div class="prose">
         <h2>Behandlingsansvarlig</h2>
-        <p>{site.name} ved {site.owner}, {site.place}. Org.nr: {site.orgnr}.<br />
+        <p>{site.name} ved {site.owner}, {site.place}.{filled(site.orgnr) && ` Org.nr: ${site.orgnr}.`}<br />
         E-post: <a href={`mailto:${site.email}`}>{site.email}</a> · Telefon: <a href={site.phoneHref}>{site.phone}</a></p>
 
         <h2>Hvilke opplysninger samles inn?</h2>

@@ -2,6 +2,9 @@
 // forside, prisside, konfigurator og strukturert data samtidig.
 // Prisene ligger i ./pricing.js og deles med serverfunksjonen i /api.
 
+/** Sann når feltet er fylt ut (ikke tomt og ikke en «[… – fylles inn]»-plassholder). */
+export const filled = (s?: string) => !!s && !s.trim().startsWith('[');
+
 export const site = {
   name: 'Lie Nettutvikler',
   owner: 'Emilian Lie',
