@@ -68,6 +68,23 @@ async function icon(size, file, pad = 0.14, radius = 0.22) {
   await sharp(bg).composite([{ input: m, gravity: 'center' }]).png({ compressionLevel: 9 }).toFile(file);
 }
 await icon(32, 'public/favicon-32.png', 0.08, 0.18);
+await icon(48, 'public/favicon-48.png', 0.08, 0.18);
+// favicon.ico (Google og eldre klienter ser etter denne): ICO-container med PNG-er på 48 og 32 px
+{
+  const pngs = [fs.readFileSync('public/favicon-48.png'), fs.readFileSync('public/favicon-32.png')];
+  const sizes = [48, 32];
+  const head = Buffer.alloc(6 + 16 * pngs.length);
+  head.writeUInt16LE(0, 0); head.writeUInt16LE(1, 2); head.writeUInt16LE(pngs.length, 4);
+  let offset = head.length;
+  pngs.forEach((p, i) => {
+    const o = 6 + 16 * i;
+    head.writeUInt8(sizes[i], o); head.writeUInt8(sizes[i], o + 1);
+    head.writeUInt16LE(1, o + 4); head.writeUInt16LE(32, o + 6);
+    head.writeUInt32LE(p.length, o + 8); head.writeUInt32LE(offset, o + 12);
+    offset += p.length;
+  });
+  fs.writeFileSync('public/favicon.ico', Buffer.concat([head, ...pngs]));
+}
 await icon(180, 'public/apple-touch-icon.png', 0.14, 0);
 await icon(192, 'public/icon-192.png');
 await icon(512, 'public/icon-512.png');
