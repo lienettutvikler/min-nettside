@@ -2,7 +2,6 @@
 // Forsidens hovedgrep: skriv inn bedriftsnavnet, velg bransje, og se en nettside med ditt navn.
 // Fem ekte små nettsider i HTML/CSS. Alt skalerer med bredden på vinduet (cqi).
 import { Picture } from 'astro:assets';
-import Icon from './Icon.astro';
 import bygg from '../assets/eksempler/bygg.jpg';
 import bil from '../assets/eksempler/bil.jpg';
 import { packages, kr } from '../data/site';
@@ -24,7 +23,7 @@ const strands = Array.from({ length: 34 }, (_, i) => {
 <div class="sb" data-sb>
   <div class="sb-controls">
     <slot />
-    <a href="/start" class="btn btn-primary sb-cta" data-sb-cta>Start prosjekt <Icon name="arrow-right" /></a>
+    <a href="/start" class="btn btn-primary sb-cta" data-sb-cta>Start prosjekt</a>
     <p class="sb-note">Fast pris fra {kr(packages[0].price)} eks. mva. Du eier alt.</p>
   </div>
 

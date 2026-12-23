@@ -235,3 +235,5 @@ Prosjektet støtter nå React-komponenter i shadcn-stil, ved siden av Astro:
 - Fjernet små etiketter over seksjoner, 01/02/03-numre, ikonbokser og tofargede seksjonsoverskrifter.
 - «Premium» brukes bare om pakken, ikke om nettsidene generelt.
 - Animasjoner på forsiden: eksempelvinduet blar én runde gjennom stilene (stopper ved berøring), prosjektbildene vokser frem med scrollingen, og kortene i «Slik blir siden din til» spiller ut innholdet én gang. Alt er av ved redusert bevegelse.
+- Sideoverganger (`@view-transition`): prosjektbildet følger med fra forsiden og /arbeid inn på prosjektsiden. Den generelle inntoningen ved scroll er fjernet.
+- Pakketabellen på /priser viser alle tre pakkene på mobil.

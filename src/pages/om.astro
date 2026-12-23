@@ -59,7 +59,7 @@ const person = {
       <div>
         <h2 id="hvorfor-t" class="h2">Hvorfor jeg startet</h2>
       </div>
-      <div class="prose" data-reveal>
+      <div class="prose">
         <p>Jeg startet Lie Nettutvikler fordi jeg så mange lokale bedrifter med et godt tilbud, men en nettside som ikke viste det.</p>
         <p>Jeg vil gi små og mellomstore bedrifter det samme som de store får: et gjennomtenkt design, en rask og trygg side og tekst som forklarer hva du gjør. Til en pris som gir mening for en norsk småbedrift.</p>
         <p>Jeg er 17 og har nettopp startet. Det betyr at jeg ikke har en lang kundeliste ennå. Det betyr også at hvert prosjekt får full oppmerksomhet, og at jeg har alt å vinne på at du blir fornøyd.</p>
@@ -74,7 +74,7 @@ const person = {
       </div>
       <ol class="promises" role="list">
         {promises.map((v, i) => (
-          <li data-reveal style={`--delay:${i * 70}ms`}>
+          <li>
             <div>
               <h3 class="p-title">{v.t}</h3>
               <p class="muted">{v.d}</p>

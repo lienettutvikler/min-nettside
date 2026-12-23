@@ -8,8 +8,10 @@ interface Props {
   mobileAlt?: string;
   eager?: boolean;
   sizes?: string;
+  /** Samme navn på to sider gir en myk overgang mellom bildene */
+  transition?: string;
 }
-const { desktop, mobile, alt, mobileAlt = '', eager = false, sizes = '(min-width: 1240px) 760px, 90vw' } = Astro.props;
+const { desktop, mobile, alt, mobileAlt = '', eager = false, sizes = '(min-width: 1240px) 760px, 90vw', transition } = Astro.props;
 const loading = eager ? 'eager' : 'lazy';
 ---
 <div class:list={['mockup', { 'has-phone': !!mobile }]}>
@@ -26,12 +28,13 @@ const loading = eager ? 'eager' : 'lazy';
         fetchpriority={eager ? 'high' : undefined}
         decoding="async"
         fallbackFormat="webp"
+        style={transition && `view-transition-name:${transition}`}
       />
     </div>
     <div class="laptop-base" aria-hidden="true"></div>
   </div>
   {mobile && (
-    <div class="phone">
+    <div class="phone" style={transition && `view-transition-name:mobil-${transition}`}>
       <Picture
         src={mobile}
         alt={mobileAlt}

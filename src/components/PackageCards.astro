@@ -7,7 +7,7 @@ const H = headingLevel;
 ---
 <div class:list={['packages', { compact }]}>
   {packages.map((p, i) => (
-    <article class:list={['pkg', { featured: p.featured }]} data-reveal data-spotlight style={`--delay:${i * 90}ms`} aria-labelledby={`pkg-${p.id}`}>
+    <article class:list={['pkg', { featured: p.featured }]} data-spotlight aria-labelledby={`pkg-${p.id}`}>
       <div class="pkg-top">
         <H id={`pkg-${p.id}`} class="pkg-name">{p.name}</H>
         {p.featured && <span class="pill pill--accent">Anbefalt</span>}
@@ -21,7 +21,7 @@ const H = headingLevel;
         </ul>
       )}
       <a href={`/start?pakke=${p.id}`} class:list={['btn', p.featured ? 'btn-primary' : 'btn-secondary', 'pkg-btn']}>
-        Velg {p.name} <Icon name="arrow-right" />
+        Velg {p.name}
       </a>
     </article>
   ))}

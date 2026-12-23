@@ -8,11 +8,11 @@ const {
 } = Astro.props;
 ---
 <section class="cta-band" aria-labelledby="cta-title">
-  <div class="container cta-inner" data-reveal>
+  <div class="container cta-inner">
     <h2 id="cta-title" class="h1" set:html={title} />
     <p class="lead">{text}</p>
     <div class="cta-actions">
-      <a href="/start" class="btn btn-primary">Start prosjekt <Icon name="arrow-right" /></a>
+      <a href="/start" class="btn btn-primary">Start prosjekt</a>
       <a href={site.phoneHref} class="btn btn-secondary"><Icon name="phone" /> Ring {site.phone}</a>
     </div>
     <p class="xs muted">{site.responseTime}</p>

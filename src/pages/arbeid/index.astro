@@ -19,9 +19,9 @@ import { cases } from '../../data/cases';
   <section class="section first" aria-label="Prosjekter">
     <div class="container list">
       {cases.map((c, i) => (
-        <article class="case" data-reveal>
+        <article class="case">
           <a href={`/arbeid/${c.slug}`} class="case-media" aria-hidden="true" tabindex="-1">
-            <DeviceMockup desktop={c.desktop} mobile={c.mobile} alt="" eager={i === 0} sizes="(min-width: 1240px) 1180px, 92vw" />
+            <DeviceMockup desktop={c.desktop} mobile={c.mobile} alt="" transition={`prosjekt-${c.slug}`} eager={i === 0} sizes="(min-width: 1240px) 1180px, 92vw" />
           </a>
           <div class="case-info">
             <div>
@@ -29,7 +29,7 @@ import { cases } from '../../data/cases';
             </div>
             <dl class="case-meta">
               <div><dt>Bransje</dt><dd>{c.industry}</dd></div>
-              <div><dt>Sted</dt><dd>{c.place}</dd></div>
+              <div><dt>{c.place === 'Konseptprosjekt' ? 'Type' : 'Sted'}</dt><dd>{c.place}</dd></div>
               <div><dt>Leveranse</dt><dd>{c.kind}</dd></div>
             </dl>
             <p class="muted">{c.summary}</p>
@@ -54,6 +54,7 @@ import { cases } from '../../data/cases';
     .case-info { grid-template-columns: 1fr 1.2fr 1fr; gap: 3rem; align-items: start; }
     .case-info .link-arrow { grid-column: 3; justify-self: start; }
   }
+  .case .h2 { font-size: min(var(--fs-h2), 8.8vw); }
   .h2 a:hover { color: var(--accent); }
   .case-meta { display: grid; gap: 0.6rem; margin: 0; font-size: var(--fs-sm); }
   .case-meta div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; }

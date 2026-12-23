@@ -47,8 +47,8 @@ const faqSchema = {
       <h2 id="arbeid-title" class="h2">Utvalgt arbeid</h2>
       <div class="work-list">
         {cases.map((c, i) => (
-          <a href={`/arbeid/${c.slug}`} class="work-card" data-reveal>
-            <div class="work-media">
+          <a href={`/arbeid/${c.slug}`} class="work-card">
+            <div class="work-media" style={`view-transition-name:prosjekt-${c.slug}`}>
               <Picture src={c.desktop} alt="" formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 800, 1200, 1800]}
                 sizes={i === 0 ? '(min-width: 1240px) 1160px, 92vw' : '(min-width: 1240px) 720px, 92vw'} loading="lazy" decoding="async" />
             </div>
@@ -146,7 +146,7 @@ const faqSchema = {
     <div class="container end-in">
       <p class="lead">Fortell meg kort om bedriften din. Du får et konkret forslag og fast pris, uten forpliktelser.</p>
       <div class="end-actions">
-        <a href="/start" class="btn btn-primary">Start prosjekt <Icon name="arrow-right" /></a>
+        <a href="/start" class="btn btn-primary">Start prosjekt</a>
         <a href={site.phoneHref} class="btn btn-secondary"><Icon name="phone" /> Ring {site.phone}</a>
       </div>
       <p class="xs muted">{site.responseTime}</p>

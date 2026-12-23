@@ -10,7 +10,7 @@ import { testimonials } from '../data/site';
       </div>
       <div class="quotes">
         {testimonials.map((t, i) => (
-          <figure class="card quote" data-reveal style={`--delay:${i * 90}ms`}>
+          <figure class="card quote">
             <blockquote><p>«{t.quote}»</p></blockquote>
             <figcaption><strong>{t.name}</strong><span class="muted">{t.role}</span></figcaption>
           </figure>

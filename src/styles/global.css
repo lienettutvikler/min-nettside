@@ -345,15 +345,14 @@ select.input {
 .alert--error svg { color: var(--danger); }
 .alert a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 
-/* ---------- Skroll-animasjoner ---------- */
+/* ---------- Overganger mellom sider ----------
+   Prosjektbildet følger med fra listen og inn på prosjektsiden (samme view-transition-name).
+   Nettlesere uten støtte bytter side som vanlig. */
 @media (prefers-reduced-motion: no-preference) {
-  .js [data-reveal] {
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
-    transition-delay: var(--delay, 0ms);
-  }
-  .js [data-reveal].is-in { opacity: 1; transform: none; }
+  @view-transition { navigation: auto; }
+  ::view-transition-group(*) { animation-duration: 450ms; animation-timing-function: cubic-bezier(0.6, 0, 0.1, 1); }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 220ms; }
+  .site-header { view-transition-name: header; }
 }
 
 @media (prefers-reduced-motion: reduce) {

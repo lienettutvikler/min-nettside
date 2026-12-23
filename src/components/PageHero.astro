@@ -5,7 +5,7 @@ const { title, lead, narrow = false } = Astro.props;
 <section class="page-hero">
   <div class:list={[narrow ? 'container-narrow' : 'container']}>
     <h1 class="h1" set:html={title} />
-    {lead && <p class="lead ph-in" style="--d:2">{lead}</p>}
+    {lead && <p class="lead">{lead}</p>}
     <slot />
   </div>
 </section>
@@ -34,8 +34,4 @@ const { title, lead, narrow = false } = Astro.props;
   }
   .h1 { max-width: 18ch; }
   .lead { margin-top: 1.75rem; }
-  @media (prefers-reduced-motion: no-preference) {
-    .ph-in { animation: ph-in 800ms var(--ease) both; animation-delay: calc(var(--d) * 80ms + 40ms); }
-  }
-  @keyframes ph-in { from { opacity: 0.001; transform: translateY(12px); } }
 </style>

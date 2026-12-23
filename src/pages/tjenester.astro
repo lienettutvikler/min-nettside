@@ -44,10 +44,10 @@ const schema = {
   {services.map((s, i) => (
     <section class:list={["section", "svc", { "section--light": i % 2 === 1 }]} id={s.id} aria-labelledby={`${s.id}-t`}>
       <div class="container svc-grid">
-        <div class="svc-head" data-reveal>
+        <div class="svc-head">
           <h2 id={`${s.id}-t`} class="h2">{s.name}</h2>
         </div>
-        <div class="svc-body" data-reveal style="--delay:90ms">
+        <div class="svc-body">
           <p class="svc-what">{s.what}</p>
           <dl class="svc-meta">
             <div>

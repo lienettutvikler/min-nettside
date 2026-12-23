@@ -126,7 +126,7 @@ const faqSchema = {
       </div>
       <div class="care">
         {care.map((c, i) => (
-          <article class="card care-card" data-reveal style={`--delay:${i * 90}ms`}>
+          <article class="card care-card">
             <h3 class="care-name">{c.name}</h3>
             <p class="care-price"><span class="tabular">{kr(c.price)}</span><span class="per">/mnd eks. mva</span></p>
             <ul class="check-list" role="list">
@@ -183,6 +183,15 @@ const faqSchema = {
   .compare .featured { background: rgba(var(--accent-rgb), 0.05); }
   .compare thead th.featured .th-name { color: var(--accent); }
   .compare :global(.yes) { width: 1.15rem; height: 1.15rem; margin-inline: auto; color: var(--accent); stroke-width: 1.75; }
+  /* Mobil: alle tre pakkene synlige samtidig, uten å dra sidelengs */
+  @media (max-width: 699px) {
+    .compare { min-width: 0; table-layout: fixed; }
+    .compare thead th:first-child { width: 34%; }
+    .compare th, .compare td { padding: 0.85rem 0.25rem; font-size: var(--fs-xs); }
+    .compare th[scope='row'], .compare thead th:first-child { padding-left: 0.85rem; hyphens: auto; }
+    .th-name { font-size: clamp(0.72rem, 3.8vw, var(--fs-sm)); }
+    .th-price { font-size: 0.7rem; }
+  }
   .no { color: var(--muted); opacity: 0.6; }
 
   .price-list { margin: 0; border-top: 1px solid var(--line); }
