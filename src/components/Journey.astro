@@ -1,0 +1,156 @@
+---
+// Veien fra prat til ferdig side, vist med tingene kunden faktisk får se.
+// Kortene legger seg oppå hverandre med position: sticky. Navnet kommer fra nettsidebyggeren.
+import { packages, kr } from '../data/site';
+const pkg = packages.find((p) => p.id === 'bedrift')!;
+const half = kr(pkg.price / 2);
+---
+<ol class="journey" role="list">
+  <li class="card-j j-talk">
+    <div class="j-text">
+      <h3>Vi tar en prat</h3>
+      <p>Du forteller om bedriften og kundene dine. Du snakker med meg, ikke en prosjektleder som skal bringe det videre.</p>
+    </div>
+    <div class="chat">
+      <p class="them">Hei! Vi trenger ny nettside. Den vi har er fra 2014.</p>
+      <p class="me">Hei! Det ordner vi. Har du ti minutter i morgen, så ringer jeg?</p>
+      <p class="them">Ring etter to, da er det rolig her.</p>
+    </div>
+  </li>
+
+  <li class="card-j j-offer">
+    <div class="j-text">
+      <h3>Du får én pris</h3>
+      <p>Skriftlig, med alt som er med. Ingen timer som løper, og ingenting starter før du har sagt ja.</p>
+    </div>
+    <div class="paper">
+      <p class="paper-top"><strong>Tilbud</strong><span data-p-name>Salong Lys</span></p>
+      <dl>
+        <div><dt>Nettside, {pkg.pages.toLowerCase()}</dt><dd>{kr(pkg.price)}</dd></div>
+        <div><dt>Lokal SEO</dt><dd>Inkludert</dd></div>
+        <div><dt>Hjelp med tekst</dt><dd>Inkludert</dd></div>
+      </dl>
+      <p class="paper-sum"><span>Fast pris, eks. mva</span><strong>{kr(pkg.price)}</strong></p>
+      <p class="paper-pay">{half} ved oppstart, {half} ved lansering</p>
+    </div>
+  </li>
+
+  <li class="card-j j-build">
+    <div class="j-text">
+      <h3>Du ser den bli til</h3>
+      <p>På din egen testlenke, fra første skisse. Si fra underveis, så retter jeg. Ferdig på 1–3 uker, avhengig av pakke.</p>
+    </div>
+    <div class="compare" data-compare>
+      {['done', 'sketch'].map((v) => (
+        <div class={`site site-${v}`} aria-hidden="true">
+          <span class="s-nav"><i></i><i></i><i></i></span>
+          <span class="s-art"></span>
+          <span class="s-name" data-p-name>Salong Lys</span>
+          <span class="s-line">Klipp, farge og styling</span>
+          <span class="s-btn">Book time</span>
+        </div>
+      ))}
+      <span class="grip" aria-hidden="true"></span>
+      <input type="range" min="0" max="100" value="52" aria-label="Dra mellom skisse og ferdig nettside" data-range />
+    </div>
+  </li>
+
+  <li class="card-j j-live">
+    <div class="j-text">
+      <h3>Den er din</h3>
+      <p>Siden går live på ditt domene. Du får opplæring, og du er aldri låst til meg eller en plattform.</p>
+    </div>
+    <div class="own">
+      <p class="own-url" data-p-url>salonglys.no</p>
+      <ul role="list">
+        <li><span>Domenet</span><b>ditt</b></li>
+        <li><span>Designet</span><b>ditt</b></li>
+        <li><span>Teksten</span><b>din</b></li>
+        <li><span>Koden</span><b>din</b></li>
+      </ul>
+    </div>
+  </li>
+</ol>
+<p class="j-note">Samtalen, tilbudet og nettsiden er eksempler.</p>
+
+<style>
+  .journey { margin: 0; padding: 0; }
+  .card-j {
+    display: grid; gap: 2rem; align-content: space-between;
+    min-height: 34rem; margin-bottom: 1.25rem; padding: clamp(1.5rem, 1rem + 2.6vw, 3.5rem);
+    border-radius: 20px; overflow: hidden;
+  }
+  @media (min-height: 680px) {
+    .card-j { position: sticky; top: calc(var(--header-h) + 1rem); }
+    .card-j:nth-child(2) { top: calc(var(--header-h) + 1.75rem); }
+    .card-j:nth-child(3) { top: calc(var(--header-h) + 2.5rem); }
+    .card-j:nth-child(4) { top: calc(var(--header-h) + 3.25rem); }
+  }
+  .j-text h3 {
+    font-family: var(--display); font-weight: var(--display-w); font-stretch: var(--display-wd);
+    font-size: clamp(2.1rem, 1.3rem + 3.4vw, 4.4rem); line-height: 0.95; letter-spacing: -0.04em; text-wrap: balance;
+  }
+  .j-text p { margin-top: 1.25rem; max-width: 36ch; font-size: var(--fs-body); }
+  @media (min-width: 900px) {
+    .card-j { grid-template-columns: 1fr 1.1fr; gap: 4rem; align-items: center; align-content: stretch; min-height: 32rem; }
+    .j-text { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; }
+  }
+  .j-note { margin-top: 1.25rem; font-size: var(--fs-xs); color: var(--muted); }
+
+  .j-talk { background: #fff; }
+  .j-offer { background: #dcdad3; }
+  .j-build { background: #141415; color: #f5f5f4; }
+  .j-live { background: #c81818; color: #fff; }
+
+  /* Samtalen */
+  .chat { display: grid; gap: 0.6rem; font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem); line-height: 1.4; }
+  .chat p { max-width: 24ch; padding: 0.85rem 1.15rem; border-radius: 20px; text-wrap: pretty; }
+  .chat .them { background: #ebebe8; border-bottom-left-radius: 5px; justify-self: start; }
+  .chat .me { background: #0b0b0c; color: #f5f5f4; border-bottom-right-radius: 5px; justify-self: end; }
+
+  /* Tilbudet */
+  .paper { background: #fff; padding: clamp(1.25rem, 1rem + 1.6vw, 2.25rem); transform: rotate(-1.5deg); box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.4); font-size: var(--fs-sm); }
+  .paper-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1.5rem; }
+  .paper-top strong { font-family: var(--display); font-size: 1.5rem; letter-spacing: -0.03em; }
+  .paper-top span { overflow-wrap: anywhere; text-align: right; }
+  .paper dl > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.65rem 0; border-top: 1px solid rgba(0, 0, 0, 0.14); }
+  .paper dd { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .paper-sum { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-top: 0.9rem; border-top: 2px solid #0b0b0c; }
+  .paper-sum strong { font-family: var(--display); font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.2rem); letter-spacing: -0.035em; white-space: nowrap; }
+  .paper-pay { margin-top: 0.4rem; color: #5a5a57; font-size: var(--fs-xs); }
+
+  /* Skisse mot ferdig side */
+  .compare { --at: 52%; position: relative; container-type: inline-size; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; }
+  .compare:has(input:focus-visible) { outline: 2px solid #f02a24; outline-offset: 4px; }
+  .site { position: absolute; inset: 0; background: #eadfd6; color: #35160f; }
+  .site-sketch { clip-path: inset(0 calc(100% - var(--at)) 0 0); background: #f7f7f3; color: #3c5fd0; }
+  .site > span { position: absolute; }
+  .s-nav { left: 5cqi; top: 5cqi; display: flex; gap: 3cqi; }
+  .s-nav i { width: 9cqi; height: 1.2cqi; background: currentColor; }
+  .s-art { right: 0; top: 0; width: 42%; height: 100%; background: repeating-radial-gradient(circle at 130% 40%, #a2402a 0 1.7cqi, #dd9c7c 1.7cqi 2.1cqi); }
+  .s-name { left: 5cqi; top: 24cqi; width: 90cqi; font: italic 400 calc(var(--fit, 1) * 20cqi) / 1 'Instrument Serif', Georgia, serif; letter-spacing: -0.03em; white-space: nowrap; }
+  .site-done .s-name { color: transparent; background: linear-gradient(90deg, #35160f 53cqi, #fff3ea 53cqi); background-clip: text; -webkit-background-clip: text; padding-bottom: 5cqi; }
+  .s-line { left: 5cqi; bottom: 18cqi; font-size: 3.4cqi; }
+  .s-btn { left: 5cqi; bottom: 6cqi; padding: 1.8cqi 4cqi; border-radius: 99px; background: #35160f; color: #fff3ea; font-size: 3.2cqi; font-weight: 550; }
+  .site-sketch .s-nav i { background: none; height: 2.4cqi; box-shadow: inset 0 0 0 1.5px; }
+  .site-sketch .s-art { background: linear-gradient(to top right, transparent calc(50% - 1px), currentColor 0 calc(50% + 1px), transparent 0), linear-gradient(to bottom right, transparent calc(50% - 1px), currentColor 0 calc(50% + 1px), transparent 0); box-shadow: inset 0 0 0 1.5px; }
+  .site-sketch .s-name { color: #f7f7f3; -webkit-text-stroke: 1.5px #3c5fd0; }
+  .site-sketch .s-btn { background: none; color: inherit; box-shadow: inset 0 0 0 1.5px; }
+  .grip { position: absolute; top: 0; bottom: 0; left: var(--at); width: 3px; margin-left: -1.5px; background: #f02a24; pointer-events: none; }
+  .grip::after { content: '↔'; position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin: -1.375rem; border-radius: 50%; background: #f02a24; color: #0b0b0c; font-size: 1.15rem; }
+  .compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+
+  /* Din */
+  .own { container-type: inline-size; min-width: 0; }
+  .own-url { font-family: var(--display); font-weight: 700; font-stretch: 112%; font-size: calc(var(--fit-url, 1) * 13cqi); line-height: 1.1; letter-spacing: -0.045em; white-space: nowrap; }
+  .own ul { margin: 1.5rem 0 0; }
+  .own li { display: flex; justify-content: space-between; padding: 0.75rem 0; border-top: 1px solid rgba(255, 255, 255, 0.4); font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.35rem); }
+</style>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-compare]')!;
+  const range = box.querySelector<HTMLInputElement>('[data-range]')!;
+  const set = () => box.style.setProperty('--at', `${range.value}%`);
+  range.addEventListener('input', set);
+  set();
+</script>

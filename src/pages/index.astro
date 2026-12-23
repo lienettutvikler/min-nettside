@@ -1,21 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import DeviceMockup from '../components/DeviceMockup.astro';
-import Process from '../components/Process.astro';
+import { Picture } from 'astro:assets';
+import SiteBuilder from '../components/SiteBuilder.astro';
+import Journey from '../components/Journey.astro';
 import PackageCards from '../components/PackageCards.astro';
 import Testimonials from '../components/Testimonials.astro';
 import Faq from '../components/Faq.astro';
-import CtaBand from '../components/CtaBand.astro';
 import { faq, site } from '../data/site';
 import { cases } from '../data/cases';
 import { services } from '../data/services';
 import ScrollGradientReveal from '@/components/ui/scroll-gradient-reveal';
 import SnowOverlay from '../components/SnowOverlay';
-import IndustryShowcase from '../components/IndustryShowcase';
 
-// Teknikk og standarder som faktisk brukes på denne siden
-const stack = ['Astro', 'React', 'TypeScript', 'Tailwind CSS', 'Universell utforming (WCAG AA)', 'Lighthouse 100', 'Selvhostede fonter', 'Ingen sporingscookies', 'Mobil først', 'Teknisk SEO'];
+// Tjenestene som ikke er en ny pakke, med pris rett i listen
+const extra = services.slice(1);
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -32,61 +31,32 @@ const faqSchema = {
   <!-- Hero -->
   <section class="hero" aria-labelledby="hero-title">
     {site.snow && <SnowOverlay client:afterload />}
-    <div class="container hero-grid">
-      <p class="eyebrow hero-in" style="--d:0">Webdesign og utvikling · {site.place}</p>
+    <div class="container hero-in">
       <h1 id="hero-title" class="display hero-title">
         Nettsider som får bedriften din til å se like god ut <em>som den er.</em>
       </h1>
-      <div class="hero-foot">
-        <div class="hero-copy">
-          <p class="lead hero-in" style="--d:2">
-            Jeg heter Emilian, er 17 år og har nettopp startet Lie Nettutvikler. Jeg lager nettsider for norske bedrifter, og du snakker direkte med meg fra første samtale til lansering.
-          </p>
-          <div class="hero-actions hero-in" style="--d:3">
-            <a href="/start" class="btn btn-primary">Start prosjekt <Icon name="arrow-right" /></a>
-            <a href="/arbeid" class="btn btn-secondary">Se arbeid</a>
-          </div>
-        </div>
-        <ul class="trust hero-in" style="--d:4" role="list">
-          <li><Icon name="tag" /><span><strong>Fast pris</strong><span>Skriftlig, før noe starter.</span></span></li>
-          <li><Icon name="key" /><span><strong>Du eier alt</strong><span>Domene, design, tekst og kode.</span></span></li>
-          <li><Icon name="clock" /><span><strong>Svar innen 24 timer</strong><span>På hverdager.</span></span></li>
-        </ul>
-      </div>
+      <SiteBuilder>
+        <p class="hero-lead">Jeg heter Emilian, er 17 år og lager nettsider for norske bedrifter. Du snakker direkte med meg fra første samtale til lansering.</p>
+      </SiteBuilder>
     </div>
   </section>
 
-  <!-- Teknikkbånd -->
-  <section class="ticker" aria-label="Teknikk og standarder nettsidene bygges med">
-    <div class="ticker-viewport">
-      {[0, 1].map((n) => (
-        <ul class="ticker-track" role="list" aria-hidden={n === 1 ? 'true' : undefined}>
-          {stack.map((t) => <li>{t}</li>)}
-        </ul>
-      ))}
-    </div>
-  </section>
-
-  <!-- Utvalgt arbeid -->
+  <!-- Arbeid -->
   <section class="section work" aria-labelledby="arbeid-title">
     <div class="container">
-      <div class="section-head section-head--split">
-        <div>
-          <p class="eyebrow">Utvalgt arbeid</p>
-          <h2 id="arbeid-title" class="h2">Nylige <em>prosjekter</em></h2>
-        </div>
-        <p class="lead">Hver nettside er tegnet for bedriften den skal representere. Ingen ferdigmaler.</p>
-      </div>
+      <h2 id="arbeid-title" class="h2">Utvalgt arbeid</h2>
       <div class="work-list">
         {cases.map((c, i) => (
           <a href={`/arbeid/${c.slug}`} class="work-card" data-reveal>
             <div class="work-media">
-              <DeviceMockup desktop={c.desktop} mobile={c.mobile} alt="" sizes="(min-width: 1240px) 700px, 90vw" />
+              <Picture src={c.desktop} alt="" formats={['avif', 'webp']} fallbackFormat="webp" widths={[480, 800, 1200, 1800]}
+                sizes={i === 0 ? '(min-width: 1240px) 1160px, 92vw' : '(min-width: 1240px) 720px, 92vw'} loading="lazy" decoding="async" />
             </div>
             <div class="work-meta">
-              <span class="num xs">0{i + 1}</span>
-              <h3 class="h3">{c.name}</h3>
-              <p class="muted small">{c.industry} · {c.place}</p>
+              <div>
+                <h3 class="work-name">{c.name}</h3>
+                <p class="muted small">{c.industry}, {c.place}</p>
+              </div>
               <p class="work-summary">{c.summary}</p>
               <span class="link-arrow">Se prosjektet <Icon name="arrow-right" /></span>
             </div>
@@ -96,92 +66,36 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- Bransjeviser -->
-  <section class="section showcase" aria-label="Eksempler på nettsider for ulike bransjer">
-    <div class="container">
-      <p class="eyebrow">Prøv selv</p>
-      <IndustryShowcase client:visible />
-    </div>
-  </section>
-
-  <!-- Hvorfor -->
+  <!-- Hvorfor og hvordan -->
   <section class="section section--light" aria-labelledby="hvorfor-title">
     <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Hvorfor Lie Nettutvikler</p>
-        <h2 id="hvorfor-title" class="h2">Byråkvalitet, <em>uten byrået.</em></h2>
-      </div>
-      <div class="vs" role="table" aria-label="Sammenligning: typisk byrå og Lie Nettutvikler">
-        <div class="vs-row vs-head" role="row">
-          <span role="columnheader"><span class="visually-hidden">Tema</span></span>
-          <span role="columnheader" class="vs-them">Typisk hos større byråer</span>
-          <span role="columnheader" class="vs-me">Med meg</span>
-        </div>
-        {[
-          ['Kontakt', 'En prosjektleder mellom deg og den som bygger.', 'Du snakker direkte med meg, hele veien.'],
-          ['Pris', 'Ofte timepris, med tillegg som dukker opp underveis.', 'Fast pris, skriftlig, før noe starter.'],
-          ['Tid', 'Ofte uker i kø før arbeidet kommer i gang.', 'Levering på 1–3 uker, avhengig av pakke.'],
-          ['Eierskap', 'Siden kan være låst til byråets plattform eller avtale.', 'Du eier domene, design, tekst og kode.'],
-        ].map(([k, them, me], i) => (
-          <div class="vs-row" role="row" data-reveal style={`--delay:${i * 70}ms`}>
-            <span role="rowheader" class="vs-k">{k}</span>
-            <span role="cell" class="vs-them"><Icon name="minus" class="icon vs-ico" /><span>{them}</span></span>
-            <span role="cell" class="vs-me"><Icon name="check" class="icon vs-ico" /><span>{me}</span></span>
-          </div>
-        ))}
-      </div>
+      <h2 id="hvorfor-title" class="h2 h2--gap">Byråkvalitet, <em>uten byrået.</em></h2>
+      <Journey />
     </div>
   </section>
 
-  <!-- Tjenester -->
-  <section class="section" aria-labelledby="tjenester-title">
-    <div class="container">
-      <div class="section-head section-head--split">
-        <div>
-          <p class="eyebrow">Tjenester</p>
-          <h2 id="tjenester-title" class="h2">Alt du trenger <em>for å bli valgt</em></h2>
-        </div>
-        <p class="lead">Fra en helt ny nettside til lokal synlighet på Google, og drift når siden er lansert.</p>
-      </div>
-      <ul class="services" role="list">
-        {services.map((s, i) => (
-          <li data-reveal style={`--delay:${(i % 3) * 80}ms`}>
-            <a href={`/tjenester#${s.id}`} class="service" data-spotlight>
-              <Icon name={s.icon} class="icon service-icon" />
-              <h3 class="service-title">{s.name}</h3>
-              <p class="muted small">{s.short}</p>
-              <span class="service-arrow" aria-hidden="true"><Icon name="arrow-up-right" /></span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <p class="more"><a href="/tjenester" class="link-arrow">Se alle tjenester <Icon name="arrow-right" /></a></p>
-    </div>
-  </section>
-
-  <!-- Prosess -->
-  <section class="section section--light" aria-labelledby="prosess-title">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow">Prosess</p>
-        <h2 id="prosess-title" class="h2">Fire steg <em>fra prat til lansering</em></h2>
-      </div>
-      <Process />
-    </div>
-  </section>
-
-  <!-- Pakker -->
+  <!-- Priser og tjenester -->
   <section class="section" aria-labelledby="pakker-title">
     <div class="container">
       <div class="section-head section-head--split">
-        <div>
-          <p class="eyebrow">Priser</p>
-          <h2 id="pakker-title" class="h2">Tre pakker. <em>Fast pris.</em></h2>
-        </div>
-        <p class="lead">Alle priser er eks. mva. Du får fast pris før jeg begynner, og betaler 50 % ved oppstart og 50 % ved lansering.</p>
+        <h2 id="pakker-title" class="h2">Tre pakker. <em>Fast pris.</em></h2>
+        <p class="lead">Alle priser er eks. mva. Du betaler 50 % ved oppstart og 50 % ved lansering.</p>
       </div>
       <PackageCards compact />
       <p class="more"><a href="/priser" class="link-arrow">Se hva som er inkludert <Icon name="arrow-right" /></a></p>
+
+      <div class="extra">
+        <h2 class="h3">Har du allerede en nettside?</h2>
+        <ul role="list">
+          {extra.map((s) => (
+            <li><a href={`/tjenester#${s.id}`}>
+              <span class="extra-name">{s.name}</span>
+              <span class="muted small">{s.short}</span>
+              <span class="extra-price small">{s.price}</span>
+            </a></li>
+          ))}
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -191,7 +105,6 @@ const faqSchema = {
   <section class="section section--light" aria-labelledby="faq-title">
     <div class="container faq-wrap">
       <div>
-        <p class="eyebrow">Spørsmål og svar</p>
         <h2 id="faq-title" class="h2">Vanlige <em>spørsmål</em></h2>
         <p class="muted faq-side">Finner du ikke svaret? Ring meg på <a href={site.phoneHref}>{site.phone}</a> eller send en <a href="/kontakt">melding</a>.</p>
       </div>
@@ -228,7 +141,17 @@ const faqSchema = {
     lineHeight={0.98}
   />
 
-  <CtaBand />
+  <!-- Avslutning: overskriften står allerede i bølgen over -->
+  <section class="end" aria-label="Ta kontakt">
+    <div class="container end-in">
+      <p class="lead">Fortell meg kort om bedriften din. Du får et konkret forslag og fast pris, uten forpliktelser.</p>
+      <div class="end-actions">
+        <a href="/start" class="btn btn-primary">Start prosjekt <Icon name="arrow-right" /></a>
+        <a href={site.phoneHref} class="btn btn-secondary"><Icon name="phone" /> Ring {site.phone}</a>
+      </div>
+      <p class="xs muted">{site.responseTime}</p>
+    </div>
+  </section>
 </Base>
 
 <style>
@@ -236,129 +159,49 @@ const faqSchema = {
   .hero {
     position: relative;
     margin-top: calc(-1 * var(--header-h));
-    padding-block: calc(var(--header-h) + clamp(3.5rem, 2rem + 6vw, 7.5rem)) clamp(1rem, 0rem + 3vw, 3rem);
+    padding-block: calc(var(--header-h) + clamp(2rem, 1rem + 2.6vw, 3.25rem)) clamp(1rem, 0rem + 3vw, 3rem);
     isolation: isolate;
     overflow: hidden;
   }
-  .hero-grid { position: relative; z-index: 1; }
-  .work { border-top: none !important; }
-  .hero::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    top: -20%;
-    left: 50%;
-    width: min(1100px, 140vw);
-    aspect-ratio: 1.4;
-    transform: translateX(-35%);
-    background: radial-gradient(closest-side, rgba(var(--glow), 0.075), rgba(var(--glow), 0.02) 55%, transparent);
-    pointer-events: none;
-  }
-  .hero-title { font-size: clamp(2.6rem, 1.1rem + 6.4vw, 6.4rem); line-height: 0.94; letter-spacing: -0.042em; max-width: 16ch; }
-  .hero-foot {
-    display: grid; gap: 2.75rem;
-    margin-top: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
-    padding-top: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
-    border-top: 1px solid var(--line);
-  }
-  @media (min-width: 960px) { .hero-foot { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 4rem; align-items: start; } }
-  .hero .lead { max-width: 44ch; }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
-  .trust { display: grid; gap: 1.25rem; margin: 0; padding: 0; }
-  @media (min-width: 960px) { .trust { justify-self: end; width: min(100%, 22rem); } }
-  .trust li { display: grid; grid-template-columns: auto 1fr; gap: 0.9rem; align-items: start; }
-  .trust li > span { display: grid; gap: 0.1rem; }
-  .trust strong { font-weight: 550; font-size: var(--fs-sm); color: var(--text); }
-  .trust li > span > span { font-size: var(--fs-sm); color: var(--muted); }
-  .trust :global(svg) { width: 1.1rem; height: 1.1rem; margin-top: 0.2rem; color: var(--text); opacity: 0.7; }
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-in { animation: hero-in 900ms var(--ease) both; animation-delay: calc(var(--d) * 90ms + 60ms); }
-  }
-  @keyframes hero-in { from { opacity: 0; transform: translateY(16px); } }
-  /* H1 animeres ikke: den er LCP-elementet og skal males med en gang */
-
-  /* Teknikkbånd */
-  .ticker {
-    border-block: 1px solid var(--line); padding-block: 1.15rem; overflow: hidden;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  }
-  .ticker-viewport { display: flex; width: max-content; }
-  .ticker-track { display: flex; flex-shrink: 0; margin: 0; padding: 0; }
-  .ticker-track li {
-    display: inline-flex; align-items: center; gap: 2.25rem; padding-right: 2.25rem;
-    font-size: var(--fs-sm); color: var(--muted); white-space: nowrap;
-  }
-  .ticker-track li::after { content: ''; width: 5px; height: 5px; background: var(--accent); opacity: 0.85; }
-  @media (prefers-reduced-motion: no-preference) {
-    .ticker-viewport { animation: ticker 42s linear infinite; }
-    .ticker:hover .ticker-viewport { animation-play-state: paused; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .ticker { -webkit-mask-image: none; mask-image: none; }
-    .ticker-viewport { width: auto; flex-wrap: wrap; justify-content: center; }
-    .ticker-track[aria-hidden] { display: none; }
-    .ticker-track { flex-wrap: wrap; justify-content: center; row-gap: 0.5rem; }
-  }
-  @keyframes ticker { to { transform: translateX(-50%); } }
+  .hero-in { position: relative; z-index: 1; }
+  .hero-title { font-size: clamp(2.35rem, 0.9rem + 4.1vw, 4.1rem); line-height: 0.98; letter-spacing: -0.04em; margin-bottom: clamp(1.5rem, 0.8rem + 2.4vw, 2.75rem); }
+  .hero-lead { color: var(--muted); font-size: var(--fs-body); line-height: 1.55; text-wrap: pretty; }
 
   /* Arbeid */
-  .work-list { display: grid; gap: clamp(3.5rem, 3rem + 3vw, 6rem); }
-  .work-card { display: grid; gap: 2rem; align-items: center; }
-  @media (min-width: 900px) {
-    .work-card { grid-template-columns: 1.6fr 1fr; gap: 4rem; }
-    .work-card:nth-child(even) .work-media { order: 2; }
-  }
-  .work-media { transition: transform 700ms var(--ease); }
-  .work-card:hover .work-media { transform: translateY(-6px); }
-  .work-meta { display: grid; gap: 0.6rem; justify-items: start; }
-  .work-meta .num { color: var(--muted); }
-  .work-summary { margin: 0.75rem 0 1.25rem; max-width: 40ch; }
+  .work { border-top: none !important; }
+  .work-list { display: grid; gap: clamp(3.5rem, 2.5rem + 4vw, 6rem); margin-top: clamp(2rem, 1.5rem + 2vw, 3.25rem); }
+  .work-card { display: grid; gap: 1.5rem; }
+  .work-media { overflow: hidden; border-radius: 12px; background: var(--surface); }
+  .work-media :global(img) { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; transition: transform 900ms var(--ease); }
+  .work-card:hover .work-media :global(img) { transform: scale(1.025); }
+  .work-name { font-family: var(--display); font-weight: var(--display-w); font-stretch: var(--display-wd); font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem); line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 0.35rem; }
+  .work-summary { max-width: 46ch; }
+  .work-meta { display: grid; gap: 1rem; justify-items: start; }
   .work-card:hover .link-arrow { color: var(--accent); border-color: var(--accent); }
-
-  .showcase { padding-top: 0; }
-
-  /* Hvorfor */
-  .vs { border-top: 1px solid var(--line-strong); }
-  .vs-row { display: grid; grid-template-columns: 1fr; gap: 0.6rem; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
-  .vs-head { display: none; }
-  .vs-k { font-family: var(--display); font-weight: var(--display-w); font-stretch: var(--display-wd); font-size: var(--fs-h3); line-height: 1.1; }
-  .vs-them, .vs-me { display: flex; gap: 0.7rem; align-items: flex-start; }
-  .vs-them { color: var(--muted); }
-  .vs-me { color: var(--text); font-weight: 500; }
-  .vs :global(.vs-ico) { width: 1.1rem; height: 1.1rem; margin-top: 0.2rem; flex-shrink: 0; stroke-width: 1.75; }
-  .vs-them :global(.vs-ico) { opacity: 0.6; }
-  .vs-me :global(.vs-ico) { color: var(--accent); }
   @media (min-width: 900px) {
-    .vs-row { grid-template-columns: 11rem 1fr 1fr; gap: 3rem; align-items: baseline; padding: 1.75rem 0; }
-    .vs-head { display: grid; padding: 0 0 1rem; border-bottom: 1px solid var(--line-strong); font-size: var(--fs-xs); }
-    .vs-head .vs-them, .vs-head .vs-me { font-weight: 500; }
-    .vs-head .vs-me { color: var(--accent); }
-  }
-  @media (max-width: 899px) {
-    .vs-row:not(.vs-head) .vs-them, .vs-row:not(.vs-head) .vs-me { display: grid; grid-template-columns: auto 1fr; column-gap: 0.7rem; }
-    .vs-row:not(.vs-head) .vs-them::before, .vs-row:not(.vs-head) .vs-me::before {
-      grid-column: 1 / -1; font-size: var(--fs-xs); font-weight: 500; margin: 0.5rem 0 0.25rem;
-    }
-    .vs-row:not(.vs-head) .vs-them::before { content: 'Typisk byrå'; color: var(--muted); }
-    .vs-row:not(.vs-head) .vs-me::before { content: 'Med meg'; color: var(--accent); }
+    .work-card:first-child .work-meta { grid-template-columns: 1fr 1.4fr auto; gap: 3rem; align-items: start; }
+    .work-card:not(:first-child) { grid-template-columns: 1.65fr 1fr; gap: 3rem; align-items: end; }
   }
 
-  /* Tjenester */
-  .services { display: grid; gap: 1px; margin: 0; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
-  @media (min-width: 640px) { .services { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1000px) { .services { grid-template-columns: repeat(3, 1fr); } }
-  .services li { background: var(--bg); }
-  .service { position: relative; display: grid; gap: 0.75rem; align-content: start; height: 100%; padding: 2rem 1.75rem 2.25rem; transition: background-color 300ms var(--ease); }
-  .service:hover { background: var(--surface); }
-  .service-icon { color: var(--text); opacity: 0.75; margin-bottom: 1rem; }
-  .service-title { font-size: 1.125rem; font-weight: 500; }
-  .service-arrow { position: absolute; top: 1.75rem; right: 1.5rem; color: var(--muted); opacity: 0; transition: opacity 250ms var(--ease), color 250ms var(--ease), transform 300ms var(--ease); }
-  .service-arrow :global(svg) { width: 1.1rem; height: 1.1rem; }
-  .service:hover .service-arrow { color: var(--accent); transform: translate(2px, -2px); opacity: 1; }
-  .services li:last-child:nth-child(3n + 2) { grid-column: span 2; }
-  @media (max-width: 999px) { .services li:last-child:nth-child(3n + 2) { grid-column: auto; } }
-  @media (min-width: 640px) and (max-width: 999px) { .services li:last-child:nth-child(odd) { grid-column: span 2; } }
+  .h2--gap { margin-bottom: clamp(2rem, 1.5rem + 2.5vw, 3.75rem); }
+
+
+  /* Tjenester for deg som har en side */
+  .extra { margin-top: clamp(4rem, 3rem + 4vw, 6.5rem); }
+  .extra ul { margin: 1.5rem 0 0; border-top: 1px solid var(--line-strong); }
+  .extra li { border-bottom: 1px solid var(--line); }
+  .extra a { display: grid; gap: 0.35rem; padding: 1.35rem 0; }
+  .extra-name { font-weight: 500; transition: color 200ms var(--ease); }
+  .extra a:hover .extra-name { color: var(--accent); }
+  @media (min-width: 900px) {
+    .extra a { grid-template-columns: 1.1fr 1.4fr 1fr; gap: 2.5rem; align-items: baseline; }
+    .extra-price { text-align: right; text-wrap: balance; }
+  }
+
+  .end { padding-bottom: var(--section); }
+  .end-in { display: grid; justify-items: center; text-align: center; gap: 1.5rem; }
+  .end .lead { max-width: 46ch; }
+  .end-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
 
   .more { margin-top: 2.5rem; }
 

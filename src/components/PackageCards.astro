@@ -10,7 +10,7 @@ const H = headingLevel;
     <article class:list={['pkg', { featured: p.featured }]} data-reveal data-spotlight style={`--delay:${i * 90}ms`} aria-labelledby={`pkg-${p.id}`}>
       <div class="pkg-top">
         <H id={`pkg-${p.id}`} class="pkg-name">{p.name}</H>
-        {p.featured && <span class="pill pill--accent">Mest valgt</span>}
+        {p.featured && <span class="pill pill--accent">Anbefalt</span>}
       </div>
       <p class="pkg-price"><span class="from">fra</span> <span class="tabular">{kr(p.price)}</span></p>
       <p class="xs muted">eks. mva · {p.pages} · {p.delivery}</p>

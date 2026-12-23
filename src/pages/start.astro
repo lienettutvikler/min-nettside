@@ -47,7 +47,7 @@ const config = { packages, addons, care };
                   <span class="opt-body">
                     <span class="opt-top">
                       <span class="opt-name">{p.name}</span>
-                      {p.featured && <span class="pill pill--accent">Mest valgt</span>}
+                      {p.featured && <span class="pill pill--accent">Anbefalt</span>}
                     </span>
                     <span class="opt-price"><span class="from">fra</span> {kr(p.price)}</span>
                     <span class="opt-meta xs muted">{p.pages} · levering {p.delivery}</span>
@@ -357,6 +357,15 @@ const config = { packages, addons, care };
   if (pre && cfg.packages.some((p) => p.id === pre)) {
     form.querySelector<HTMLInputElement>(`input[name="package"][value="${pre}"]`)!.checked = true;
   }
+
+  // Navn og bransje fra nettsidebyggeren på forsiden
+  try {
+    const idea = JSON.parse(sessionStorage.getItem('lie-forslag') || 'null');
+    for (const n of ['company', 'industry']) {
+      const el = form.elements.namedItem(n) as HTMLInputElement | null;
+      if (el && !el.value && typeof idea?.[n] === 'string') el.value = idea[n];
+    }
+  } catch {}
 
   const val = (n: string) => ((form.elements.namedItem(n) as HTMLInputElement | null)?.value ?? '').trim();
   const pkg = () => cfg.packages.find((p) => p.id === (form.querySelector<HTMLInputElement>('input[name="package"]:checked')?.value))!;

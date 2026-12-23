@@ -213,8 +213,16 @@ Prosjektet støtter nå React-komponenter i shadcn-stil, ved siden av Astro:
 
 ## Desember 2026: detaljer og interaktivitet
 
-- **Bransjeviser** (`src/components/IndustryShowcase.tsx`) på forsiden. Besøkende velger bransje, og en miniatyr-nettside i ekte HTML bytter farger, skrift og innhold. Fargene glir via registrerte CSS-egenskaper (`@property`), miniatyren skalerer med containerbredden (`cqi`), og dokken er en tilgjengelig fanegruppe med piltaster. Den bytter automatisk til noen trykker, og stopper ved redusert bevegelse. Bedriftsnavnene er oppdiktet, og det står på siden. Pakkeforslaget henter pris fra `pricing.js`.
+- **Bransjeviser:** erstattet av nettsidebyggeren, se under.
 - **Sideoverganger** mellom sidene med View Transitions (bare CSS, ingen JavaScript). Headeren står stille under overgangen.
 - **Lys som følger pekeren** på tjeneste- og pakkekort (`data-spotlight`). Bare med mus, og ikke ved redusert bevegelse.
-- **Teknikkbånd** under hero med det siden faktisk er bygget med. Pauser ved hover og blir statisk ved redusert bevegelse.
+- **Teknikkbånd:** fjernet fra forsiden.
 - **Tekst om alder:** 17 år og nyoppstartet, i hero, på Om og som et nytt spørsmål med svar: «Du er 17 år. Kan jeg stole på at jobben blir gjort?»
+
+## 23. desember 2026: ny forside
+
+- **Nettsidebygger i hero** (`src/components/SiteBuilder.astro`): besøkende skriver bedriftsnavnet, velger bransje og ser en nettside med eget navn. Navn og bransje følger med til `/start` (lagres bare i fanen). Ingen React.
+- **Kortere forside:** teknikkbåndet, tjenestekortene med ikoner, etikettene over overskriftene og den doble avslutningen er fjernet. Tjenestene står som prisliste under pakkene.
+- **Fra prat til ferdig side** (`src/components/Journey.astro`): fire kort som legger seg oppå hverandre, med samtale, tilbud, skisse du kan dra til ferdig side, og eierskap. Erstatter tabellen og prosesslinjen.
+- **«Mest valgt» er endret til «Anbefalt»**, fordi det ikke finnes kundetall bak påstanden ennå.
+- Test: `node scripts/shoot-builder.cjs <utmappe>` (krever `npm run serve:local`). Bildene lages med `scripts/make-eksempler.mjs`.
