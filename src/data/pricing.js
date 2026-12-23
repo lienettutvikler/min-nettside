@@ -10,7 +10,7 @@ export const packages = [
     price: 3900,
     pages: '1 side',
     delivery: 'ca. 1 uke',
-    lead: 'Én skreddersydd side som forklarer hva du gjør, blir funnet lokalt og gjør det lett å ta kontakt.',
+    lead: 'Én skreddersydd side, laget for å bli funnet lokalt og gjøre det lett å ta kontakt.',
     features: ['1 side', 'Skreddersydd design', 'Lokal SEO-oppsett', 'Mobiltilpasset', 'Kontaktskjema', 'Google Maps', 'Animasjoner', 'Levering ca. 1 uke'],
     includes: [],
   },
