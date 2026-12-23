@@ -20,25 +20,20 @@ const contactSchema = {
   <section class="contact">
     <div class="container contact-grid">
       <div class="contact-info">
-        <p class="eyebrow">Kontakt</p>
         <h1 class="h1">La oss snakke om <em>nettsiden din.</em></h1>
         <p class="lead">Send en kort melding eller ring meg direkte. Første samtale er gratis og uforpliktende.</p>
 
         <ul class="channels" role="list">
           <li>
-            <span class="icon-badge"><Icon name="phone" /></span>
             <div><span class="xs muted">Telefon</span><a href={site.phoneHref}>{site.phone}</a></div>
           </li>
           <li>
-            <span class="icon-badge"><Icon name="mail" /></span>
             <div><span class="xs muted">E-post</span><a href={`mailto:${site.email}`}>{site.email}</a></div>
           </li>
           <li>
-            <span class="icon-badge"><Icon name="map-pin" /></span>
             <div><span class="xs muted">Sted</span><span>{site.place}, jobber med kunder i hele Norge</span></div>
           </li>
           <li>
-            <span class="icon-badge"><Icon name="clock" /></span>
             <div><span class="xs muted">Svartid</span><span>{site.responseTime}</span></div>
           </li>
         </ul>

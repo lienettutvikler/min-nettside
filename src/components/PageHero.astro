@@ -1,10 +1,9 @@
 ---
-interface Props { eyebrow: string; title: string; lead?: string; narrow?: boolean }
-const { eyebrow, title, lead, narrow = false } = Astro.props;
+interface Props { title: string; lead?: string; narrow?: boolean }
+const { title, lead, narrow = false } = Astro.props;
 ---
 <section class="page-hero">
   <div class:list={[narrow ? 'container-narrow' : 'container']}>
-    <p class="eyebrow ph-in" style="--d:0">{eyebrow}</p>
     <h1 class="h1" set:html={title} />
     {lead && <p class="lead ph-in" style="--d:2">{lead}</p>}
     <slot />

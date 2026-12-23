@@ -32,7 +32,6 @@ const person = {
   <section class="about-hero">
     <div class="container about-grid">
       <div class="about-text">
-        <p class="eyebrow">Om</p>
         <h1 class="h1">Hei, jeg er <em>Emilian.</em></h1>
         <div class="prose lead-prose">
           <p>Jeg er 17 år, bor i Hof i Vestfold og har nettopp startet Lie Nettutvikler. Jeg jobber digitalt med bedrifter i hele Norge.</p>
@@ -58,14 +57,12 @@ const person = {
   <section class="section section--light" aria-labelledby="hvorfor-t">
     <div class="container story">
       <div>
-        <p class="eyebrow">Hvorfor</p>
-        <h2 id="hvorfor-t" class="h2">Gode bedrifter fortjener <em>gode nettsider.</em></h2>
+        <h2 id="hvorfor-t" class="h2">Hvorfor jeg startet</h2>
       </div>
       <div class="prose" data-reveal>
-        <p>Jeg startet Lie Nettutvikler fordi jeg så mange lokale bedrifter med et godt tilbud, men en nettside som ikke viste det. Dyre byråer leverte ofte generiske maler. De billigste løsningene så billige ut. Ingen av delene hjelper deg å vinne kunder.</p>
+        <p>Jeg startet Lie Nettutvikler fordi jeg så mange lokale bedrifter med et godt tilbud, men en nettside som ikke viste det.</p>
         <p>Jeg vil gi små og mellomstore bedrifter det samme som de store får: et gjennomtenkt design, en rask og trygg side og tekst som forklarer hva du gjør. Til en pris som gir mening for en norsk småbedrift.</p>
         <p>Jeg er 17 og har nettopp startet. Det betyr at jeg ikke har en lang kundeliste ennå. Det betyr også at hvert prosjekt får full oppmerksomhet, og at jeg har alt å vinne på at du blir fornøyd.</p>
-        <p>Tillit bygges over tid. Derfor får du fast pris, tydelig plan og svar når du spør.</p>
       </div>
     </div>
   </section>
@@ -73,14 +70,11 @@ const person = {
   <section class="section" aria-labelledby="lofter-t">
     <div class="container promises-grid">
       <div class="promises-head">
-        <p class="eyebrow">Det du kan regne med</p>
-        <h2 id="lofter-t" class="h2">Fire løfter. <em>Ingen floskler.</em></h2>
-        <p class="muted promises-sub">Konkrete ting du kan holde meg til.</p>
+        <h2 id="lofter-t" class="h2">Det du kan regne med</h2>
       </div>
       <ol class="promises" role="list">
         {promises.map((v, i) => (
           <li data-reveal style={`--delay:${i * 70}ms`}>
-            <span class="p-num" aria-hidden="true">0{i + 1}</span>
             <div>
               <h3 class="p-title">{v.t}</h3>
               <p class="muted">{v.d}</p>
@@ -119,10 +113,8 @@ const person = {
   .story .prose { font-size: var(--fs-body); }
   .promises-grid { display: grid; gap: 3rem; }
   @media (min-width: 960px) { .promises-grid { grid-template-columns: 1fr 1.35fr; gap: 5rem; } .promises-head { position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; } }
-  .promises-sub { margin-top: 1.5rem; max-width: 34ch; }
   .promises { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-  .promises li { display: grid; grid-template-columns: 3.5rem 1fr; gap: 1rem; padding: 2rem 0; border-bottom: 1px solid var(--line); }
-  .p-num { font-family: var(--display); font-weight: var(--display-w); font-stretch: var(--display-wd); font-size: 2rem; line-height: 1; color: var(--accent); }
+  .promises li { display: grid; gap: 1rem; padding: 2rem 0; border-bottom: 1px solid var(--line); }
   .p-title { font-family: var(--display); font-weight: var(--display-w); font-stretch: var(--display-wd); font-size: var(--fs-h3); line-height: 1.15; margin-bottom: 0.6rem; }
   .promises p { max-width: 52ch; }
 </style>

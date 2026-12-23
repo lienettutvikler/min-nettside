@@ -24,24 +24,26 @@ const strands = Array.from({ length: 34 }, (_, i) => {
 <div class="sb" data-sb>
   <div class="sb-controls">
     <slot />
-    <div class="sb-field">
-      <label for="sb-name">Hva heter bedriften din?</label>
-      <input id="sb-name" class="sb-input" type="text" maxlength="28" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="Skriv navnet, og se" data-sb-name />
-    </div>
-    <fieldset class="sb-kinds">
-      <legend class="visually-hidden">Velg bransje</legend>
-      {kinds.map((k, i) => (
-        <label class="sb-kind">
-          <input type="radio" name="sb-kind" value={k.id} checked={i === 0} data-industry={k.industry} data-default={k.name} data-pkg={k.pkg} />
-          <span>{k.label}</span>
-        </label>
-      ))}
-    </fieldset>
     <a href="/start" class="btn btn-primary sb-cta" data-sb-cta>Start prosjekt <Icon name="arrow-right" /></a>
     <p class="sb-note">Fast pris fra {kr(packages[0].price)} eks. mva. Du eier alt.</p>
   </div>
 
   <figure class="sb-window">
+    <div class="sb-try">
+      <div class="sb-field">
+        <label for="sb-name">Prøv med ditt navn</label>
+        <input id="sb-name" class="sb-input" type="text" maxlength="28" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="Salong Lys" data-sb-name />
+      </div>
+      <fieldset class="sb-kinds">
+        <legend class="visually-hidden">Velg bransje</legend>
+        {kinds.map((k, i) => (
+          <label class="sb-kind">
+            <input type="radio" name="sb-kind" value={k.id} checked={i === 0} data-industry={k.industry} data-default={k.name} data-pkg={k.pkg} />
+            <span>{k.label}</span>
+          </label>
+        ))}
+      </fieldset>
+    </div>
     <div class="sb-chrome" aria-hidden="true">
       <i></i><i></i><i></i>
       <span class="sb-url" data-sb-url>salonglys.no</span>
@@ -121,19 +123,20 @@ const strands = Array.from({ length: 34 }, (_, i) => {
   .sb-controls { display: flex; flex-direction: column; align-items: flex-start; }
   .sb > * { min-width: 0; }
 
-  .sb-field { width: 100%; margin-top: 2rem; }
-  .sb-field label { display: block; font-size: var(--fs-sm); font-weight: 500; }
+  /* Frivillig lek på selve vinduet, ikke et skjema man må gjennom */
+  .sb-try { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 2rem; margin-bottom: 0.85rem; }
+  .sb-field { display: flex; align-items: baseline; gap: 0.75rem; flex: 1 1 17rem; max-width: 24rem; }
+  .sb-field label { flex: none; font-size: var(--fs-sm); color: var(--muted); }
   .sb-input {
-    width: 100%; margin-top: 0.35rem; padding: 0.45rem 0 0.6rem;
-    background: transparent; border: 0; border-bottom: 2px solid var(--text); border-radius: 0;
-    font-family: var(--display); font-weight: var(--display-w); font-stretch: var(--display-wd);
-    font-size: clamp(1.3rem, 1.2rem + 0.4vw, 1.5rem); letter-spacing: -0.02em;
+    flex: 1; min-width: 0; width: 100%; padding: 0.45rem 0;
+    background: transparent; border: 0; border-bottom: 1px solid var(--muted); border-radius: 0;
+    font-size: 1rem; font-weight: 550;
     caret-color: var(--accent); transition: border-color 200ms var(--ease);
   }
   .sb-input::placeholder { color: var(--placeholder); opacity: 1; }
   .sb-input:focus { outline: none; border-color: var(--accent); }
 
-  .sb-kinds { display: flex; flex-wrap: wrap; gap: 0.15rem 0.95rem; margin: 1rem 0 0; padding: 0; border: 0; min-width: 0; }
+  .sb-kinds { display: flex; flex-wrap: wrap; gap: 0.15rem 0.95rem; margin: 0; padding: 0; border: 0; min-width: 0; }
   .sb-kind { position: relative; cursor: pointer; font-size: var(--fs-sm); color: var(--muted); }
   .sb-kind input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
   .sb-kind span { display: block; padding: 0.55rem 0; transition: color 200ms var(--ease); text-decoration: underline 2px transparent; text-underline-offset: 6px; }
@@ -157,15 +160,8 @@ const strands = Array.from({ length: 34 }, (_, i) => {
     .sb { grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); gap: clamp(2.5rem, 4vw, 4rem); align-items: start; }
   }
 
-  /* Mobil: vinduet rett under feltet, så du ser navnet mens du skriver */
   @media (max-width: 959px) {
-    .sb { gap: 0; }
-    .sb-controls { display: contents; }
-    .sb-window { order: 1; margin-top: 0.75rem; }
-    .sb-cta { order: 2; justify-self: start; margin-top: 1.5rem; }
-    .sb-note { order: 3; }
-    .sb-field { margin-top: 1.5rem; }
-    .sb-kinds { margin-top: 0.5rem; }
+    .sb { gap: 2.5rem; }
   }
 
   /* ---------- Vinduet ---------- */
@@ -284,6 +280,7 @@ const strands = Array.from({ length: 34 }, (_, i) => {
     // Lange navn krymper i stedet for å bli kuttet
     stage.style.setProperty('--fit', String(Math.min(1, 11 / name.length)));
     stage.style.setProperty('--fit-nav', String(Math.min(1, 15 / name.length)));
+    input.placeholder = r.dataset.default!;
     url.textContent = domain(name);
 
     // Samme navn i kortene lenger ned på siden (Journey.astro)

@@ -49,11 +49,11 @@ const { c, next } = Astro.props as { c: Case; next: Case };
   <section class="section section--light" aria-label="Om prosjektet">
     <div class="container story">
       <div class="block" data-reveal>
-        <h2 class="h3"><span class="n">01</span> Utfordringen</h2>
+        <h2 class="h3">Utfordringen</h2>
         <div class="prose">{c.challenge.map((p) => <p>{p}</p>)}</div>
       </div>
       <div class="block" data-reveal>
-        <h2 class="h3"><span class="n">02</span> Løsningen</h2>
+        <h2 class="h3">Løsningen</h2>
         <div class="prose">{c.solution.map((p) => <p>{p}</p>)}</div>
         <ul class="delivered" role="list" aria-label="Leveranse">
           {c.delivered.map((d) => <li class="pill">{d}</li>)}
@@ -61,7 +61,7 @@ const { c, next } = Astro.props as { c: Case; next: Case };
       </div>
       {filled(c.result) && (
         <div class="block" data-reveal>
-          <h2 class="h3"><span class="n">03</span> Resultatet</h2>
+          <h2 class="h3">Resultatet</h2>
           <p class="result">{c.result}</p>
         </div>
       )}
@@ -124,7 +124,6 @@ const { c, next } = Astro.props as { c: Case; next: Case };
   .story { display: grid; gap: 3.5rem; max-width: 980px; }
   .block { display: grid; gap: 1.25rem; }
   @media (min-width: 860px) { .block { grid-template-columns: 16rem 1fr; gap: 3rem; } }
-  .n { display: block; font-family: var(--sans); font-size: var(--fs-xs); color: var(--accent); margin-bottom: 0.5rem; }
   .delivered { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.75rem 0 0; grid-column: 2; }
   @media (max-width: 859px) { .delivered { grid-column: auto; } }
   .result { font-size: var(--fs-lead); }
@@ -141,4 +140,5 @@ const { c, next } = Astro.props as { c: Case; next: Case };
   .next-link .h1 :global(svg) { width: 0.6em; height: 0.6em; transition: transform 400ms var(--ease); }
   .next-link:hover .h1 { color: var(--accent); }
   .next-link:hover .h1 :global(svg) { transform: translateX(8px); }
+  @media (max-width: 599px) { .next-link .h1 { font-size: clamp(1.5rem, 8vw, 2.2rem); } }
 </style>

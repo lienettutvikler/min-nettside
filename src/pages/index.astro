@@ -4,6 +4,7 @@ import Icon from '../components/Icon.astro';
 import { Picture } from 'astro:assets';
 import SiteBuilder from '../components/SiteBuilder.astro';
 import Journey from '../components/Journey.astro';
+import Speed from '../components/Speed.astro';
 import PackageCards from '../components/PackageCards.astro';
 import Testimonials from '../components/Testimonials.astro';
 import Faq from '../components/Faq.astro';
@@ -24,7 +25,7 @@ const faqSchema = {
 ---
 <Base
   title="Lie Nettutvikler – nettside for bedrift, laget personlig og raskt"
-  description="Premium nettsider for norske bedrifter. Du snakker direkte med utvikleren, får fast pris og levering på 1–3 uker. Webdesign fra Hof i Vestfold, for hele Norge."
+  description="Skreddersydde nettsider for norske bedrifter. Du snakker direkte med utvikleren, får fast pris og levering på 1–3 uker. Webdesign fra Hof i Vestfold, for hele Norge."
   og="forside"
   schema={[faqSchema]}
 >
@@ -69,10 +70,12 @@ const faqSchema = {
   <!-- Hvorfor og hvordan -->
   <section class="section section--light" aria-labelledby="hvorfor-title">
     <div class="container">
-      <h2 id="hvorfor-title" class="h2 h2--gap">Byråkvalitet, <em>uten byrået.</em></h2>
+      <h2 id="hvorfor-title" class="h2 h2--gap">Slik blir siden din til</h2>
       <Journey />
     </div>
   </section>
+
+  <Speed />
 
   <!-- Priser og tjenester -->
   <section class="section" aria-labelledby="pakker-title">
@@ -85,7 +88,7 @@ const faqSchema = {
       <p class="more"><a href="/priser" class="link-arrow">Se hva som er inkludert <Icon name="arrow-right" /></a></p>
 
       <div class="extra">
-        <h2 class="h3">Har du allerede en nettside?</h2>
+        <h2 class="h3">Mer jeg kan hjelpe med</h2>
         <ul role="list">
           {extra.map((s) => (
             <li><a href={`/tjenester#${s.id}`}>

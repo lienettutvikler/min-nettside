@@ -1,0 +1,43 @@
+---
+// Ekte måling fra den besøkendes egen nettleser (First Contentful Paint).
+// Seksjonen er skjult til tallet finnes. Ingenting lagres eller sendes.
+import Icon from './Icon.astro';
+---
+<section class="section speed" aria-labelledby="fart-title" data-speed hidden>
+  <div class="container speed-in">
+    <p class="speed-num"><span data-speed-num></span> <span class="speed-unit">sek</span></p>
+    <div>
+      <h2 id="fart-title" class="h3">Så fort dukket denne siden opp hos deg</h2>
+      <p class="muted">Målt i nettleseren din akkurat nå. Jeg bygger din side på samme måte, så kundene slipper å vente.</p>
+      <a href="https://pagespeed.web.dev/" class="link-arrow" target="_blank" rel="noopener">Test nettsiden du har i dag hos Google <Icon name="arrow-up-right" /><span class="visually-hidden"> (åpnes i ny fane)</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .speed { padding-bottom: 0; }
+  .speed-in { display: grid; gap: 2rem; }
+  .speed-num { font-family: var(--display); font-weight: var(--display-w); font-stretch: var(--display-wd); font-size: clamp(6.5rem, 3rem + 15vw, 15rem); line-height: 0.8; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .speed-unit { font-size: 0.22em; letter-spacing: -0.03em; color: var(--muted); }
+  .speed .muted { margin: 0.75rem 0 1.5rem; max-width: 44ch; }
+  @media (min-width: 900px) { .speed-in { grid-template-columns: 1.4fr 1fr; gap: 4rem; align-items: end; } }
+</style>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-speed]')!;
+  const num = box.querySelector<HTMLElement>('[data-speed-num]')!;
+  const show = (fcp: number) => {
+    // Over 3 sekunder skyldes som regel nettet eller en fane i bakgrunnen, og sier lite om siden
+    if (fcp > 3000) return;
+    const s = Math.max(fcp / 1000, 0.01);
+    num.textContent = s.toLocaleString('nb-NO', { minimumFractionDigits: s < 0.1 ? 2 : 1, maximumFractionDigits: s < 0.1 ? 2 : 1 });
+    box.hidden = false;
+  };
+  try {
+    // Målingen kan komme etter at siden er lastet, derfor en observatør
+    new PerformanceObserver((list, o) => {
+      const e = list.getEntriesByName('first-contentful-paint')[0];
+      if (e) { o.disconnect(); show(e.startTime); }
+    }).observe({ type: 'paint', buffered: true });
+  } catch {}
+</script>

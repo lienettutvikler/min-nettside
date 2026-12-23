@@ -136,7 +136,7 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
 .h2 { font-size: var(--fs-h2); line-height: 1.02; letter-spacing: -0.03em; }
 .h3 { font-size: var(--fs-h3); line-height: 1.2; letter-spacing: -0.015em; font-weight: 650; }
 .display em { font-style: normal; color: var(--accent); }
-.h1 em, .h2 em, .h3 em { font-style: normal; color: var(--muted); }
+.h1 em, .h2 em, .h3 em { font-style: normal; color: inherit; }
 .page-hero .h1 em { color: var(--accent); }
 
 .lead { font-size: var(--fs-lead); line-height: 1.55; color: var(--muted); max-width: 52ch; text-wrap: pretty; }

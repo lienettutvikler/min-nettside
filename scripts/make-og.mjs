@@ -37,7 +37,7 @@ h1 em{font-style:normal;color:#F02A24}
 </style></head><body>
 <div class="top">${logo}<span class="eyebrow">${p.eyebrow}</span></div>
 <h1>${p.title}</h1>
-<div class="bottom"><span class="url">lienettutvikler.no</span><span class="url">Premium nettsider for norske bedrifter</span></div>
+<div class="bottom"><span class="url">lienettutvikler.no</span><span class="url">Skreddersydde nettsider for norske bedrifter</span></div>
 </body></html>`;
 
 fs.mkdirSync('public/og', { recursive: true });

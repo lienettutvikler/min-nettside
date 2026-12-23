@@ -31,7 +31,6 @@ const schema = {
   schema={[schema]}
 >
   <PageHero
-    eyebrow="Tjenester"
     title="Det du trenger for å bli <em>funnet og valgt.</em>"
     lead="Fra en helt ny nettside til synlighet på Google og drift etter lansering. Her ser du hva hver tjeneste er, hvem den passer for og hva som er inkludert."
   >
@@ -46,8 +45,6 @@ const schema = {
     <section class:list={["section", "svc", { "section--light": i % 2 === 1 }]} id={s.id} aria-labelledby={`${s.id}-t`}>
       <div class="container svc-grid">
         <div class="svc-head" data-reveal>
-          <span class="num xs">0{i + 1}</span>
-          <span class="icon-badge"><Icon name={s.icon} /></span>
           <h2 id={`${s.id}-t`} class="h2">{s.name}</h2>
         </div>
         <div class="svc-body" data-reveal style="--delay:90ms">
@@ -87,7 +84,6 @@ const schema = {
   .svc-grid { display: grid; gap: 2.5rem; }
   @media (min-width: 960px) { .svc-grid { grid-template-columns: 1fr 1.25fr; gap: 5rem; } }
   .svc-head { display: grid; gap: 1.25rem; align-content: start; justify-items: start; }
-  .svc-head .num { color: var(--accent); }
   @media (min-width: 960px) { .svc-head { position: sticky; top: calc(var(--header-h) + 2rem); } }
   .svc-what { font-size: var(--fs-lead); line-height: 1.55; max-width: 52ch; }
   .svc-meta { display: grid; gap: 0; margin: 2.5rem 0; border-top: 1px solid var(--line); }

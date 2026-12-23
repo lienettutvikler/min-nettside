@@ -227,3 +227,11 @@ Prosjektet støtter nå React-komponenter i shadcn-stil, ved siden av Astro:
 - **«Mest valgt» er endret til «Anbefalt»**, fordi det ikke finnes kundetall bak påstanden ennå.
 - Test: `node scripts/shoot-builder.cjs <utmappe>` (krever `npm run serve:local`). Bildene lages med `scripts/make-eksempler.mjs`.
 - **Fangst-kobling:** `track.js` ligger i `Base.astro` og gjør bare noe for besøk med `?ref=`. Firmanavnet settes inn i H1, og koden følger med fra `/start` i varselet på e-post. Omtalt i personvernerklæringen.
+
+## Justeringer etter lansering
+
+- Forsiden: «Start prosjekt» kommer først. Navnefeltet er flyttet til selve vinduet som «Prøv med ditt navn».
+- Ny seksjon `Speed.astro`: viser hvor fort siden dukket opp hos den besøkende (First Contentful Paint). Ingenting lagres eller sendes. Vises ikke over 3 sekunder.
+- Skreddersydd design, lokal SEO og animasjoner er med i alle pakker.
+- Fjernet små etiketter over seksjoner, 01/02/03-numre, ikonbokser og tofargede seksjonsoverskrifter.
+- «Premium» brukes bare om pakken, ikke om nettsidene generelt.

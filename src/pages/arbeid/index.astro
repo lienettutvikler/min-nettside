@@ -12,7 +12,6 @@ import { cases } from '../../data/cases';
   og="arbeid"
 >
   <PageHero
-    eyebrow="Arbeid"
     title="Nettsider jeg har <em>laget.</em>"
     lead="Et lite, ærlig utvalg. Hvert prosjekt er tegnet og bygget fra bunnen av, tilpasset bransjen og kundene."
   />
@@ -26,7 +25,6 @@ import { cases } from '../../data/cases';
           </a>
           <div class="case-info">
             <div>
-              <span class="num xs">0{i + 1}</span>
               <h2 class="h2"><a href={`/arbeid/${c.slug}`}>{c.name}</a></h2>
             </div>
             <dl class="case-meta">
@@ -56,7 +54,6 @@ import { cases } from '../../data/cases';
     .case-info { grid-template-columns: 1fr 1.2fr 1fr; gap: 3rem; align-items: start; }
     .case-info .link-arrow { grid-column: 3; justify-self: start; }
   }
-  .num { color: var(--accent); display: block; margin-bottom: 0.75rem; }
   .h2 a:hover { color: var(--accent); }
   .case-meta { display: grid; gap: 0.6rem; margin: 0; font-size: var(--fs-sm); }
   .case-meta div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; }

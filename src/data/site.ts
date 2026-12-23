@@ -17,7 +17,7 @@ export const site = {
   area: 'Jobber med kunder i hele Norge',
   responseTime: 'Svar innen 24 timer på hverdager',
   orgnr: '[ORG.NR – fylles inn]',
-  year: 2026,
+  year: new Date().getFullYear(),
   /** Sesongsnø i hero på forsiden. Sett til false når vinteren er over. */
   snow: true,
 };
@@ -42,7 +42,7 @@ export const notIncluded = [
 export const faq = [
   {
     q: 'Hva koster en nettside?',
-    a: `Pakkene starter på ${kr(packages[0].price)} for en landingsside, ${kr(packages[1].price)} for en nettside med opptil 5 sider og ${kr(packages[2].price)} for Premium. Alle priser er eks. mva. Du får fast pris før jeg begynner, så du vet hva du betaler.`,
+    a: `Pakkene starter på ${kr(packages[0].price)} for én side, ${kr(packages[1].price)} for en nettside med opptil 5 sider og ${kr(packages[2].price)} for Premium. Alle priser er eks. mva. Du får fast pris før jeg begynner, så du vet hva du betaler.`,
   },
   {
     q: 'Du er 17 år. Kan jeg stole på at jobben blir gjort?',
