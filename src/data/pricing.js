@@ -11,7 +11,7 @@ export const packages = [
     pages: '1 side',
     delivery: 'ca. 1 uke',
     lead: 'En tydelig landingsside for deg som trenger å være på nett raskt og ordentlig.',
-    features: ['Landingsside (1 side)', 'Mobiltilpasset', 'Kontaktskjema', 'Grunnleggende SEO', 'Google Maps', 'Levering ca. 1 uke'],
+    features: ['Landingsside (1 side)', 'Mobiltilpasset', 'Kontaktskjema', 'Grunnleggende SEO', 'Google Maps', 'Animasjoner', 'Levering ca. 1 uke'],
     includes: [],
   },
   {
@@ -22,7 +22,7 @@ export const packages = [
     delivery: '1–2 uker',
     lead: 'En komplett nettside for bedriften som vil bli funnet lokalt og fremstå solid.',
     featured: true,
-    features: ['Opptil 5 sider', 'Alt i Start', 'Lokal SEO-oppsett', 'Google-bedriftsprofil', 'Animasjoner', 'Galleri', 'Hjelp med tekst', 'Levering 1–2 uker'],
+    features: ['Opptil 5 sider', 'Alt i Start', 'Lokal SEO-oppsett', 'Google-bedriftsprofil', 'Galleri', 'Hjelp med tekst', 'Levering 1–2 uker'],
     includes: [],
   },
   {
