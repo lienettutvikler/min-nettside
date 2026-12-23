@@ -231,7 +231,6 @@ Prosjektet støtter nå React-komponenter i shadcn-stil, ved siden av Astro:
 ## Justeringer etter lansering
 
 - Forsiden: «Start prosjekt» kommer først. Navnefeltet er flyttet til selve vinduet som «Prøv med ditt navn».
-- Ny seksjon `Speed.astro`: viser hvor fort siden dukket opp hos den besøkende (First Contentful Paint). Ingenting lagres eller sendes. Vises ikke over 3 sekunder.
 - Skreddersydd design, lokal SEO og animasjoner er med i alle pakker.
 - Fjernet små etiketter over seksjoner, 01/02/03-numre, ikonbokser og tofargede seksjonsoverskrifter.
 - «Premium» brukes bare om pakken, ikke om nettsidene generelt.
