@@ -157,7 +157,10 @@ const strands = Array.from({ length: 34 }, (_, i) => {
   .sb-window figcaption { margin-top: 0.75rem; font-size: var(--fs-xs); color: var(--muted); }
 
   @media (min-width: 960px) {
-    .sb { grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); gap: clamp(2.5rem, 4vw, 4rem); align-items: start; }
+    .sb { grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); gap: clamp(2.5rem, 4vw, 4rem); }
+    /* Teksten øverst, knappen nederst på linje med vinduet */
+    .sb-cta { margin-top: auto; }
+    .sb-controls { padding-bottom: 2rem; }
   }
 
   @media (max-width: 959px) {
@@ -312,6 +315,30 @@ const strands = Array.from({ length: 34 }, (_, i) => {
   input.addEventListener('input', () => { touched = true; render(); });
   radios.forEach((r) => r.addEventListener('change', () => { touched = true; render(); }));
   render(); // nettleseren kan ha husket feltene ved «tilbake»
+
+  // Vinduet blar gjennom stilene én runde, og gir seg så snart noen tar på det
+  const win = root.querySelector<HTMLElement>('.sb-window')!;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !input.value && radios[0].checked) {
+    let i = 0, timer = 0, seen = true;
+    const stop = () => { clearTimeout(timer); timer = -1; io.disconnect(); };
+    const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: 0.3 });
+    io.observe(stage);
+    const next = async () => {
+      if (timer < 0) return;
+      if (seen && !document.hidden) {
+        const r = radios[(i + 1) % radios.length];
+        const img = panels.find((p) => p.dataset.kind === r.value)!.querySelector('img');
+        if (img) { img.loading = 'eager'; await img.decode().catch(() => {}); }
+        if (timer < 0) return;
+        r.checked = true;
+        render();
+        if (++i === radios.length) return stop();
+      }
+      timer = window.setTimeout(next, 3200);
+    };
+    for (const ev of ['pointerenter', 'pointerdown', 'focusin']) win.addEventListener(ev, stop, { once: true });
+    addEventListener('load', () => { if (timer >= 0) timer = window.setTimeout(next, 3500); }, { once: true });
+  }
 
   addEventListener('load', () => setTimeout(() => document.fonts.load("italic 1em 'Instrument Serif'"), 1500), { once: true });
 </script>

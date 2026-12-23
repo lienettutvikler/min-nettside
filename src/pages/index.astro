@@ -183,6 +183,16 @@ const faqSchema = {
     .work-card:not(:first-child) { grid-template-columns: 1.65fr 1fr; gap: 3rem; align-items: end; }
   }
 
+  /* Bildene vokser frem med scrollingen. Uten støtte i nettleseren står de bare stille. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      /* To regler med vilje: samlet i én slår byggverktøyet dem sammen til ugyldig CSS */
+      .work-media { view-timeline: --work; animation: work-grow linear both; }
+      .work-card .work-media { animation-timeline: --work; animation-range: entry 0% cover 42%; }
+    }
+  }
+  @keyframes work-grow { from { scale: 0.82; border-radius: 36px; } }
+
   .h2--gap { margin-bottom: clamp(2rem, 1.5rem + 2.5vw, 3.75rem); }
 
 

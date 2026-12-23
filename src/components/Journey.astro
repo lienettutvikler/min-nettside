@@ -145,6 +145,44 @@ const half = kr(pkg.price / 2);
   .own-url { font-family: var(--display); font-weight: 700; font-stretch: 112%; font-size: calc(var(--fit-url, 1) * 13cqi); line-height: 1.1; letter-spacing: -0.045em; white-space: nowrap; }
   .own ul { margin: 1.5rem 0 0; }
   .own li { display: flex; justify-content: space-between; padding: 0.75rem 0; border-top: 1px solid rgba(255, 255, 255, 0.4); font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.35rem); }
+
+  /* Kortet under trekker seg litt tilbake når neste legger seg over */
+  @supports (timeline-scope: --a) {
+    @media (prefers-reduced-motion: no-preference) and (min-height: 680px) {
+      .journey { timeline-scope: --c2, --c3, --c4; }
+      .j-offer { view-timeline: --c2; }
+      .j-build { view-timeline: --c3; }
+      .j-live { view-timeline: --c4; }
+      .j-talk, .j-offer, .j-build { transform-origin: 50% 0; animation: recede linear both; animation-range: entry 10% entry 100%; }
+      .j-talk { animation-timeline: --c2; }
+      .j-offer { animation-timeline: --c3; }
+      .j-build { animation-timeline: --c4; }
+    }
+  }
+  @keyframes recede { to { scale: 0.93; } }
+
+  /* Hvert kort spiller ut innholdet sitt én gang. Klassen .anim settes av skriptet, så alt er synlig uten. */
+  .anim .chat p { opacity: 0; transform: translateY(14px) scale(0.94); transform-origin: 0 100%; }
+  .anim .chat .me { transform-origin: 100% 100%; }
+  .anim .paper { transform: translateY(45%) rotate(5deg); }
+  .anim .paper dl > div, .anim .paper-sum, .anim .paper-pay { clip-path: inset(0 100% 0 0); }
+  .anim .own-url { clip-path: inset(0 100% -20% 0); }
+  .anim .own li b { opacity: 0; transform: translateX(-1.5rem); }
+
+  .play .chat p { opacity: 1; transform: none; transition: opacity 250ms var(--ease), transform 500ms var(--ease); }
+  .play .chat p:nth-child(2) { transition-delay: 800ms; }
+  .play .chat p:nth-child(3) { transition-delay: 1700ms; }
+  .play .paper { transform: rotate(-1.5deg); transition: transform 900ms var(--ease); }
+  .play .paper dl > div, .play .paper-sum, .play .paper-pay { clip-path: inset(0); transition: clip-path 600ms var(--ease) 500ms; }
+  .play .paper dl > div:nth-child(2) { transition-delay: 650ms; }
+  .play .paper dl > div:nth-child(3) { transition-delay: 800ms; }
+  .play .paper-sum { transition-delay: 1100ms; }
+  .play .paper-pay { transition-delay: 1300ms; }
+  .play .own-url { clip-path: inset(0 0 -20% 0); transition: clip-path 1000ms steps(12); }
+  .play .own li b { opacity: 1; transform: none; transition: opacity 300ms var(--ease) 900ms, transform 500ms var(--ease) 900ms; }
+  .play .own li:nth-child(2) b { transition-delay: 1050ms; }
+  .play .own li:nth-child(3) b { transition-delay: 1200ms; }
+  .play .own li:nth-child(4) b { transition-delay: 1350ms; }
 </style>
 
 <script>
@@ -153,4 +191,32 @@ const half = kr(pkg.price / 2);
   const set = () => box.style.setProperty('--at', `${range.value}%`);
   range.addEventListener('input', set);
   set();
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const list = document.querySelector<HTMLElement>('.journey')!;
+    let held = false;
+    for (const ev of ['pointerdown', 'keydown']) range.addEventListener(ev, () => { held = true; }, { once: true });
+    // Skissen dras av den ferdige siden, og håndtaket blir stående så man kan prøve selv
+    const sweep = () => {
+      const t0 = performance.now();
+      const step = (t: number) => {
+        if (held) return;
+        const k = Math.min(1, Math.max(0, (t - t0 - 400) / 1900));
+        range.value = String(97 - 67 * (k < 0.5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2));
+        set();
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    range.value = '97';
+    set();
+    list.classList.add('anim');
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      e.target.classList.add('play');
+      if (e.target.contains(box)) sweep();
+    }), { rootMargin: '0px 0px -45% 0px' });
+    list.querySelectorAll('.card-j').forEach((c) => io.observe(c));
+  }
 </script>
