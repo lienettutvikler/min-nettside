@@ -123,6 +123,9 @@ const analytics = process.env.VERCEL === '1';
         els.forEach((el) => el.classList.add('is-in'));
       }
     </script>
+
+    <!-- Fangst: registrerer besøk fra e-poster jeg har sendt (?ref=…). Gjør ingenting for andre. Omtalt i personvern.astro. -->
+    <script is:inline src="https://fangst-lie.fly.dev/track.js" defer></script>
   </body>
 </html>
 

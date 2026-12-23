@@ -121,6 +121,7 @@ export function ownerEmail(d) {
         ['Bransje', d.industry],
         ['Nåværende nettside', d.currentSite || '–'],
         ['Ønsket oppstart', d.start || '–'],
+        ...(d.ref ? [['Kom fra Fangst-mail', `Kode ${d.ref}`]] : []),
       ]
     : [];
 

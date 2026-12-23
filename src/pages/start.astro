@@ -36,6 +36,7 @@ const config = { packages, addons, care };
 
       <div class="start-grid">
         <form class="wizard" novalidate data-wizard>
+          <input type="hidden" name="ref" />
           <!-- Steg 1: Pakke -->
           <fieldset class="step" data-step="1">
             <legend class="step-title" tabindex="-1">Hvilken pakke passer for deg?</legend>
@@ -499,6 +500,7 @@ const config = { packages, addons, care };
       phone: val('phone'),
       consent: (form.elements.namedItem('consent') as HTMLInputElement).checked,
       website: val('website'),
+      ref: val('ref'),
       clientTotal: total,
     });
     if (res.ok) {

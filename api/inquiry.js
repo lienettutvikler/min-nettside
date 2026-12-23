@@ -58,6 +58,7 @@ function validate(body) {
     d.industry = oneLine(body.industry, 80);
     d.currentSite = oneLine(body.currentSite, 200);
     d.description = str(body.description, 4000);
+    d.ref = /^[a-z0-9-]{3,24}$/i.test(body.ref || '') ? String(body.ref) : ''; // kode fra Fangst-mail
     d.start = STARTS.includes(body.start) ? body.start : 'Ikke oppgitt';
     if (d.company.length < 2) fields.company = 'Skriv inn navnet på bedriften.';
     if (d.industry.length < 2) fields.industry = 'Skriv inn bransje.';

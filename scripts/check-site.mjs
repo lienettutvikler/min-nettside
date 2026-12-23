@@ -57,7 +57,6 @@ const banned = [
   [/Idazza|Kozul/i, 'navn på annet selskap'],
   [/[A-Z]:\\|%20Lius|_D__/, 'lokal Windows-sti'],
   [/web3forms|access_key/i, 'gammel skjematjeneste'],
-  [/fangst/i, 'fangst-skript'],
   [/C0392B|1A1A2E/i, 'gammel farge'],
   [/hjelper deg (finne|sette)/, 'skrivefeil (mangler «å»)'],
   [/[0-9]{2} ?% av (alle|besøkende|kunder)|7 av 10/i, 'påstand uten kilde'],

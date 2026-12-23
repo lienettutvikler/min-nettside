@@ -60,7 +60,7 @@ De gamle filene (skjermbilder med lokale Windows-stier og andre selskapers navn,
   - **Geist** til brødtekst.
   - Etiketter over overskrifter: store bokstaver, 0,14em sperring og en rød firkant som tar opp de firkantede punktene i logoen.
 - Rødfargen er hentet fra logoen: **#F02A24** på mørk bakgrunn (4,7:1), **#C81818** på lyse paneler. Rødt brukes som signal: hovedoverskrift, logo, hover og «Mest valgt».
-- Ingen eksterne skript. **fangst-skriptet og Web3Forms er fjernet.** Cookie-banneret er også fjernet, fordi siden ikke setter noen cookies.
+- **Web3Forms er fjernet.** Fangst-skriptet ble fjernet her, men lagt inn igjen 23. desember 2026. Cookie-banneret er også fjernet, fordi siden ikke setter noen cookies.
 
 ### Designsystem
 
@@ -226,3 +226,4 @@ Prosjektet støtter nå React-komponenter i shadcn-stil, ved siden av Astro:
 - **Fra prat til ferdig side** (`src/components/Journey.astro`): fire kort som legger seg oppå hverandre, med samtale, tilbud, skisse du kan dra til ferdig side, og eierskap. Erstatter tabellen og prosesslinjen.
 - **«Mest valgt» er endret til «Anbefalt»**, fordi det ikke finnes kundetall bak påstanden ennå.
 - Test: `node scripts/shoot-builder.cjs <utmappe>` (krever `npm run serve:local`). Bildene lages med `scripts/make-eksempler.mjs`.
+- **Fangst-kobling:** `track.js` ligger i `Base.astro` og gjør bare noe for besøk med `?ref=`. Firmanavnet settes inn i H1, og koden følger med fra `/start` i varselet på e-post. Omtalt i personvernerklæringen.
