@@ -10,8 +10,8 @@ export const packages = [
     price: 3900,
     pages: '1 side',
     delivery: 'ca. 1 uke',
-    lead: 'En tydelig landingsside for deg som trenger å være på nett raskt og ordentlig.',
-    features: ['Landingsside (1 side)', 'Mobiltilpasset', 'Kontaktskjema', 'Grunnleggende SEO', 'Google Maps', 'Animasjoner', 'Levering ca. 1 uke'],
+    lead: 'Én skreddersydd side som forklarer hva du gjør, blir funnet lokalt og gjør det lett å ta kontakt.',
+    features: ['1 side', 'Skreddersydd design', 'Lokal SEO-oppsett', 'Mobiltilpasset', 'Kontaktskjema', 'Google Maps', 'Animasjoner', 'Levering ca. 1 uke'],
     includes: [],
   },
   {
@@ -20,9 +20,9 @@ export const packages = [
     price: 6900,
     pages: 'Opptil 5 sider',
     delivery: '1–2 uker',
-    lead: 'En komplett nettside for bedriften som vil bli funnet lokalt og fremstå solid.',
+    lead: 'En komplett nettside med egne sider for tjenester, bilder og Google-bedriftsprofil.',
     featured: true,
-    features: ['Opptil 5 sider', 'Alt i Start', 'Lokal SEO-oppsett', 'Google-bedriftsprofil', 'Galleri', 'Hjelp med tekst', 'Levering 1–2 uker'],
+    features: ['Opptil 5 sider', 'Alt i Start', 'Google-bedriftsprofil', 'Galleri', 'Hjelp med tekst', 'Levering 1–2 uker'],
     includes: [],
   },
   {
@@ -31,8 +31,8 @@ export const packages = [
     price: 11900,
     pages: 'Opptil 10 sider',
     delivery: '2–3 uker',
-    lead: 'Skreddersydd design og ekstra funksjoner for deg som vil skille deg tydelig ut.',
-    features: ['Opptil 10 sider', 'Skreddersydd design', 'Alt i Bedrift', 'Bookingsystem eller avansert funksjon', 'Tospråklig (NO/EN)', 'Logodesign', 'Prioritert support', 'Levering 2–3 uker'],
+    lead: 'Flere sider og ekstra funksjoner for deg som vil skille deg tydelig ut.',
+    features: ['Opptil 10 sider', 'Alt i Bedrift', 'Bookingsystem eller avansert funksjon', 'Tospråklig (NO/EN)', 'Logodesign', 'Prioritert support', 'Levering 2–3 uker'],
     includes: ['booking', 'tosprak', 'logo'], // tillegg som allerede er inkludert
   },
 ];

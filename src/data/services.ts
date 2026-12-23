@@ -8,7 +8,7 @@ export const services = [
     short: 'Skreddersydd nettside for bedriften din, bygget fra bunnen av.',
     what: 'En helt ny nettside, designet for bedriften din og bygget for fart, mobil og Google. Du får en side som forklarer hva du tilbyr og gjør det enkelt for kunder å ta kontakt.',
     who: 'Bedrifter som ikke har nettside, eller som har en side de ikke vil bygge videre på.',
-    included: ['Design tilpasset bedriften din', 'Mobiltilpasset og rask', 'Kontaktskjema og kart', 'Grunnleggende SEO', 'Opplæring ved lansering'],
+    included: ['Design tilpasset bedriften din', 'Mobiltilpasset og rask', 'Kontaktskjema og kart', 'Lokal SEO-oppsett', 'Opplæring ved lansering'],
     price: `Fra ${kr(packages[0].price)} eks. mva`,
     link: '/priser',
   },
@@ -42,7 +42,7 @@ export const services = [
     what: 'Jeg setter opp og optimaliserer Google-bedriftsprofilen din, og sørger for at nettsiden har riktige titler, beskrivelser og strukturert data, slik at Google forstår hvem du er og hvor du holder til.',
     who: 'Lokale bedrifter som vil dukke opp i kart og søk i sitt eget område.',
     included: ['Oppsett av Google-bedriftsprofil', 'Lokale søkeord i titler og tekst', 'Strukturert data (schema)', 'Sitemap og Google Search Console'],
-    price: 'Inkludert i Bedrift og Premium',
+    price: 'Lokal SEO i alle pakker, bedriftsprofil fra Bedrift',
     link: '/priser',
   },
   {
